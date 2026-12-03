@@ -460,6 +460,11 @@ body.nachtwelt .theme{display:none}
 /*K5-ANFANG*/
 /* ===== Ab Version 2.5: Kapitel 5 ===== */
 .fside .cv.hoch5{min-height:340px}
+.cv.zt6 canvas{border:1px solid #c9d3de;border-radius:12px;background:#fbfaf5}
+.plusseite .about .cv.zt6{min-height:0}
+.intro.plusseite:has(.cv.zt6){grid-template-columns:1fr}
+.zt6leg{font-size:14px;color:var(--muted);margin:2px 0 0;text-align:center}
+.zt6leg .l1{color:var(--ink)} .zt6leg .l2{color:#8d96a3} .zt6leg .l3{color:#d0503f} .zt6leg .l4{color:#3f7fe0}
 .viz .cv.gross5{flex:2.6 1 0;min-height:260px}
 .viz:has(.cv.gross5) .situ{flex:0 0 auto;padding:6px 14px}
 .viz:has(.cv.gross5) .situ p{font-size:clamp(18px,1.9vw,23px)}
@@ -1037,7 +1042,7 @@ const KAPITEL = [
 /*K4-ENDE*/
 /*K5-ANFANG*/  ,
   {id:"k5", nr:5, titel:"Wellen in der Fläche", untertitel:"Wellenwanne, Huygens, Reflexion, Brechung, Beugung, Interferenz", freigegeben:true,
-   steckbriefe:["flaeche","huygens","reflex2","brechung","beugung","interf2"], challenges:["wohin","ecke","karte"]}
+   steckbriefe:["flaeche","huygens","reflex2","brechung","beugung","interf2"], challenges:["wohin","ecke","karte"], plus:["huyzeichnen"]}
 /*K5-ENDE*/
 ];
 
@@ -3535,6 +3540,251 @@ function wasWenn5(it){ const lam=30, bau=c=>{ const l=lam*(c.lamF||1), Q=quellen
     viz:api=>{ api.situation(it.sit); const st=canvasFill(api.cv("b3 gross5")), A=bau(it.vor), B=bau(it.nach); let zeig=false;
       loop(t=>{ buehne(st); const {ctx,w,h}=st, V=vbox5(st), X=zeig?B:A; feld5Malen(st,V,X.F,t,{mittel:true}); ctx.save(); vclip5(ctx,V); linien5Malen(ctx,V,X.L,true); erreger5(ctx,V,X.Q,X.aus); ctx.restore();
         schild5(ctx,zeig?"nachher":"vorher: Laut-leise-Karte, weiß = Knotenlinien",w/2,h-8,zeig?B3.ok:B3.txt,12,"center"); }); return {reveal(){ zeig=true; }}; }}); }
+
+/* =====================================================================
+   Plus · Huygens-Zeichentisch (Kapitel 5)
+   Karopapier, Bleistift und Zirkel. Fronten laufen in Zeitschritten Δt weiter. In jedem Schritt werden auf der
+   Leitfront Zentren gesetzt, um jedes Zentrum ein Zirkelkreis mit Radius c · Δt gezogen und die Einhüllende
+   als neue Front nachgezogen.
+   Rechnung: Jede Front ist eine Linie gleicher Laufstrecke D(p) = τ (in Einheiten des ersten Mediums).
+   D kommt aus der Geometrie: Abstand zur Quelle, Umweg um eine Kante, Spiegelbild bei der Reflexion,
+   Fermat bei der Brechung, Brennpunkt beim Parabolspiegel. Deshalb berührt die gezeichnete Einhüllende die Kreise.
+   Einheit: 1 Kästchen. Blatt 36 × 24 Kästchen.
+   ===================================================================== */
+const ZT6={W:36,H:24,res:4,UN:1e9,MAX:58};
+const BL6="#2b2f36", ZI6="#7d8590", BLAU6="#1f5fbf", ROT6="#c0392b";
+const sub6=(a,b)=>[a[0]-b[0],a[1]-b[1]], len6=v=>Math.hypot(v[0],v[1]), dist6=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function schneidet6(a,b,w){ const c=[w[0],w[1]], d=[w[2],w[3]], r=sub6(b,a), s=sub6(d,c), den=r[0]*s[1]-r[1]*s[0]; if(Math.abs(den)<1e-12) return false;
+  const q=sub6(c,a), t=(q[0]*s[1]-q[1]*s[0])/den, u=(q[0]*r[1]-q[1]*r[0])/den; return t>1e-6&&t<1-1e-6&&u>-1e-9&&u<1+1e-9; }
+const sicht6=(a,b,W)=>!W.some(w=>schneidet6(a,b,w));
+// Quelle: {typ:"p", S} Punktquelle oder {typ:"l", A, B, n} lange Quelle, die nur in Richtung n sendet
+function qFuss6(q,p){ if(q.typ==="p") return q.S; const ab=sub6(q.B,q.A), L2=ab[0]*ab[0]+ab[1]*ab[1], u=klemm(((p[0]-q.A[0])*ab[0]+(p[1]-q.A[1])*ab[1])/L2,0,1); return [q.A[0]+ab[0]*u,q.A[1]+ab[1]*u]; }
+function qDist6(q,p){ if(q.typ==="l"&&((p[0]-q.A[0])*q.n[0]+(p[1]-q.A[1])*q.n[1])<-1e-6) return Infinity; return dist6(p,qFuss6(q,p)); }
+// Laufstrecke ohne Spiegelung: direkt, wenn frei sichtbar, sonst um eine Ecke (freies Wandende) herum
+function direkt6(q,W,E,xmin=-Infinity){   /* Umweg über eine Ecke nur für Punkte hinter der Wand (x > xmin) */ const dE=E.map(e=>sicht6(qFuss6(q,e),e,W)?qDist6(q,e):Infinity);
+  return p=>{ let d=Infinity; const d0=qDist6(q,p); if(d0<Infinity&&sicht6(qFuss6(q,p),p,W)) d=d0;
+    if(p[0]>xmin) for(let k=0;k<E.length;k++){ if(dE[k]===Infinity) continue; const v=dE[k]+dist6(E[k],p); if(v<d&&sicht6(E[k],p,W)) d=v; } return d; }; }
+// Reflexion an einer waagerechten Wand y = yw (von x1 bis x2): Spiegelbild der Quelle
+function spiegel6(q,yw,x1,x2){ const m=p=>[p[0],2*yw-p[1]], q2=q.typ==="p"?{typ:"p",S:m(q.S)}:{typ:"l",A:m(q.A),B:m(q.B),n:[q.n[0],-q.n[1]]};
+  return p=>{ if(p[1]>yw) return Infinity; const d=qDist6(q2,p); if(d===Infinity) return d; const f=qFuss6(q2,p), t=(yw-f[1])/(p[1]-f[1]); if(!(t>0&&t<1)) return Infinity; const x=f[0]+(p[0]-f[0])*t; return x>=x1&&x<=x2?d:Infinity; }; }
+// Brechung an der Grenze x = xb: rechts ist c kleiner (ratio = c₂/c₁). D rechts nach Fermat: kürzeste Laufzeit über einen Grenzpunkt
+function brech6(q,xb,ratio){ const n=1/ratio, B=[]; for(let y=-4;y<=28;y+=.05){ const d=qDist6(q,[xb,y]); if(d<Infinity) B.push([xb,y,d]); }
+  return p=>{ if(p[0]<=xb) return qDist6(q,p); let d=Infinity; for(const b of B){ const v=b[2]+n*Math.hypot(p[0]-b[0],p[1]-b[1]); if(v<d) d=v; } return d; }; }
+// Parabolspiegel, nach links offen: Scheitel xv, Achse y0, Brennweite f, halbe Öffnung h
+const PB6={xv:33,y0:12,f:7,h:9}; PB6.F=[PB6.xv-PB6.f,PB6.y0]; PB6.kurve=y=>PB6.xv-(y-PB6.y0)*(y-PB6.y0)/(4*PB6.f); PB6.thMax=Math.atan2(PB6.h,PB6.f-PB6.h*PB6.h/(4*PB6.f));
+const hinterSp6=p=>Math.abs(p[1]-PB6.y0)<=PB6.h&&p[0]>PB6.kurve(p[1]);
+function ztSzene6(id,typ,ratio=.6){ const L=(A,B,n)=>({typ:"l",A,B,n}), P=S=>({typ:"p",S}), senk=x=>L([x,-8],[x,32],[1,0]);   // lange Quelle reicht über das Blatt hinaus: gerade Fronten
+  const schraeg=(C,deg,hl)=>{ const a=deg*D5, n=[Math.cos(a),Math.sin(a)], d=[-n[1],n[0]]; return L([C[0]-d[0]*hl,C[1]-d[1]*hl],[C[0]+d[0]*hl,C[1]+d[1]*hl],n); };
+  const s={id,typ,W:[],rects:[],comps:[],cAt:()=>1,offen:null};
+  const wand=(x,luecken)=>{ let y=-.5; luecken.forEach(([a,b])=>{ s.W.push([x,y,x,a]); s.rects.push([x-.25,y,x+.25,a]); y=b; }); s.W.push([x,y,x,24.5]); s.rects.push([x-.25,y,x+.25,24.5]);
+    s.offen=yy=>luecken.some(([a,b])=>yy>a&&yy<b); s.xw=x; };
+  if(id==="frei"){ s.q=typ==="p"?P([8,12]):L([4,4],[4,20],[1,0]); s.comps=[direkt6(s.q,[],[])]; }
+  else if(id==="wand"){ s.q=typ==="p"?P([10,9]):schraeg([2,2],35,20); s.rects=[[-1,21,37,21.7]]; s.wandY=21; s.comps=[direkt6(s.q,[[-40,21,76,21]],[]),spiegel6(s.q,21,-40,76)]; }
+  else if(id==="parabol"){ s.parabol=true;
+    if(typ==="p"){ s.q=P(PB6.F); s.comps=[p=>hinterSp6(p)?Infinity:dist6(p,PB6.F), p=>Math.abs(p[1]-PB6.y0)<=PB6.h&&p[0]<PB6.kurve(p[1])?PB6.xv+PB6.f-p[0]:Infinity]; }
+    else { s.q=senk(3); const L0=PB6.xv+PB6.f-3;
+      s.comps=[p=>hinterSp6(p)||p[0]<3?Infinity:p[0]-3, p=>{ if(hinterSp6(p)) return Infinity; const v=sub6(p,PB6.F), r=len6(v), th=Math.atan2(v[1],v[0]);
+        if(Math.abs(th)<=PB6.thMax){ const rm=2*PB6.f/(1+Math.cos(th)); return r<rm?L0-r:Infinity; }
+        const th2=th>0?th-Math.PI:th+Math.PI; return Math.abs(th2)<=PB6.thMax?L0+r:Infinity; }]; } }
+  else if(id==="brechung"){ s.q=typ==="p"?P([7,7]):schraeg([6,9],35,16); s.xb=18; s.ratio=ratio; s.cAt=p=>p[0]>18?ratio:1; s.comps=[brech6(s.q,18,ratio)]; }
+  else if(id==="kante"){ s.q=typ==="p"?P([8,8]):senk(3); s.W=[[20,12,20,24.5]]; s.rects=[[19.75,12,20.25,24.5]]; s.offen=y=>y<12; s.xw=20; s.comps=[direkt6(s.q,s.W,[[20,11.97]],20)]; }
+  else { s.q=typ==="p"?P([7,12]):senk(3);
+    const L=id==="eng"?[[11.5,12.5]]:id==="breit"?[[7.5,16.5]]:[[9,10],[14,15]]; wand(16,L);
+    const ecken=l=>[[16,l[0]+.03],[16,l[1]-.03]], wNur=l=>[[16,-.5,16,l[0]],[16,l[1],16,24.5]];
+    s.comps=id==="doppel"?L.map(l=>direkt6(s.q,wNur(l),ecken(l),16)):[direkt6(s.q,s.W,ecken(L[0]),16)]; }
+  return s; }
+// Laufstrecken als Gitter (4 Punkte pro Kästchen); Linien gleicher Laufstrecke mit „marching squares“
+function feld6(fn,rects=[]){ const r=ZT6.res, nx=ZT6.W*r+1, ny=ZT6.H*r+1, D=new Float32Array(nx*ny), inWand=(x,y)=>rects.some(q=>x>=q[0]-1e-6&&x<=q[2]+1e-6&&y>=q[1]-1e-6&&y<=q[3]+1e-6);
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const x=i/r, y=j/r, d=inWand(x,y)?Infinity:fn([x,y]); D[j*nx+i]=d<ZT6.UN?d:ZT6.UN; } return {nx,ny,D,fn}; }
+function ketten6(seg){ const key=p=>Math.round(p[0]*1e4)+","+Math.round(p[1]*1e4), adj=new Map(), used=new Uint8Array(seg.length);
+  seg.forEach((s,i)=>[key(s[0]),key(s[1])].forEach(k=>{ if(!adj.has(k)) adj.set(k,[]); adj.get(k).push(i); }));
+  const out=[]; for(let i=0;i<seg.length;i++){ if(used[i]) continue; used[i]=1; const line=[seg[i][0],seg[i][1]];
+    for(const vorn of [true,false]){ let ende=vorn?line[line.length-1]:line[0]; for(;;){ const L=adj.get(key(ende))||[]; let nx=-1; for(const j of L) if(!used[j]){ nx=j; break; } if(nx<0) break;
+      used[nx]=1; const s=seg[nx], p=key(s[0])===key(ende)?s[1]:s[0]; if(vorn) line.push(p); else line.unshift(p); ende=p; } }
+    out.push(line); } return out; }
+function iso6(F,tau){ const {nx,ny,D}=F, r=ZT6.res, seg=[];
+  for(let j=0;j<ny-1;j++) for(let i=0;i<nx-1;i++){ const n=j*nx+i, v=[D[n],D[n+1],D[n+nx+1],D[n+nx]]; if(v[0]>=ZT6.UN||v[1]>=ZT6.UN||v[2]>=ZT6.UN||v[3]>=ZT6.UN) continue;
+    const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]], pts=[];
+    for(let e=0;e<4;e++){ const a=v[e], b=v[(e+1)%4]; if((a>tau)!==(b>tau)){ const u=(tau-a)/(b-a), p=c[e], q=c[(e+1)%4]; pts.push([(p[0]+(q[0]-p[0])*u)/r,(p[1]+(q[1]-p[1])*u)/r]); } else pts.push(null); }
+    const k=pts.filter(Boolean); if(k.length===2) seg.push(k);
+    else if(k.length===4){ const m=(v[0]+v[1]+v[2]+v[3])/4; if((m>tau)===(v[0]>tau)){ seg.push([pts[0],pts[1]]); seg.push([pts[2],pts[3]]); } else { seg.push([pts[3],pts[0]]); seg.push([pts[1],pts[2]]); } } }
+  return ketten6(seg); }
+/* ---------- Zeichentisch: Zustand ---------- */
+function mkTisch6(id,typ,o={}){ const T={id,typ,t:0,emits:[],takt:o.takt!==false,cache:new Map(),alt:null,Dt:o.Dt||1.5,ratio:o.ratio||.6};
+  T.S=ztSzene6(id,typ,T.ratio); T.F=T.S.comps.map(fn=>feld6(fn,T.S.rects)); return T; }
+const tau6=(T,e,t=T.t)=>(t-e)*T.Dt;
+function fronten6(T,k,tau){ if(tau<=1e-9) return []; const key=k+":"+tau.toFixed(3); let c=T.cache.get(key); if(!c){ c=iso6(T.F[k],tau); if(T.cache.size>500) T.cache.clear(); T.cache.set(key,c); } return c; }
+// Zentren auf einer Front (Abstand sp), mit Ausbreitungsrichtung aus dem Gefälle von D
+function zentren6(T,tau,sp=1.25){ const S=T.S, im=p=>p[0]>-.01&&p[0]<ZT6.W+.01&&p[1]>-.01&&p[1]<ZT6.H+.01, out=[];
+  if(tau<=1e-9){ if(S.q.typ==="p") return [{p:S.q.S,voll:true}]; const ab=sub6(S.q.B,S.q.A), m=Math.max(1,Math.round(len6(ab)/sp)); for(let i=0;i<=m;i++){ const p=[S.q.A[0]+ab[0]*i/m,S.q.A[1]+ab[1]*i/m]; if(im(p)) out.push({p,dir:S.q.n}); } return out; }
+  T.F.forEach((F,k)=>fronten6(T,k,tau).forEach(line=>{ let acc=sp/2; for(let i=1;i<line.length;i++){ const a=line[i-1], b=line[i], l=dist6(a,b); while(acc<=l){ const u=acc/l, p=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]; if(im(p)) out.push({p,k}); acc+=sp; } acc-=l; } }));
+  out.forEach(z=>{ if(z.k===undefined) return; const f=T.F[z.k].fn, h=.04, gx=f([z.p[0]+h,z.p[1]])-f([z.p[0]-h,z.p[1]]), gy=f([z.p[0],z.p[1]+h])-f([z.p[0],z.p[1]-h]), g=Math.hypot(gx,gy); z.dir=isFinite(g)&&g>0?[gx/g,gy/g]:null; });
+  return out; }
+// älteste Front, die noch sichtbar weiterläuft: an ihr wird konstruiert
+function leit6(T){ for(const e of T.emits.slice().sort((a,b)=>a-b)){ const t1=tau6(T,e,T.t+1); if(t1>ZT6.MAX) continue; if(tau6(T,e)<=1e-9||T.F.some((F,k)=>fronten6(T,k,t1).length)) return e; } return null; }
+/* ---------- Zeichnen wie auf Papier ---------- */
+function ztV6(st){ return vbox5(st,ZT6.W,ZT6.H,10); }
+function ztPapier6(st,V){ const {ctx,w,h}=st, s=V.s; ctx.fillStyle="#fbfaf5"; ctx.fillRect(0,0,w,h); ctx.lineWidth=1; ctx.strokeStyle="#d3dfea"; ctx.beginPath();
+  for(let x=V.ox%s;x<=w;x+=s){ const X=Math.round(x)+.5; ctx.moveTo(X,0); ctx.lineTo(X,h); } for(let y=V.oy%s;y<=h;y+=s){ const Y=Math.round(y)+.5; ctx.moveTo(0,Y); ctx.lineTo(w,Y); } ctx.stroke(); }
+function zug6(ctx,V,pts,farbe,lw,anteil=1){ if(pts.length<2) return; let L=0; for(let i=1;i<pts.length;i++) L+=dist6(pts[i-1],pts[i]); let rest=L*anteil;
+  ctx.strokeStyle=farbe; ctx.lineWidth=lw; ctx.lineJoin="round"; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(V.X(pts[0][0]),V.Y(pts[0][1]));
+  for(let i=1;i<pts.length&&rest>0;i++){ const l=dist6(pts[i-1],pts[i]); if(l<=rest){ ctx.lineTo(V.X(pts[i][0]),V.Y(pts[i][1])); rest-=l; } else { const u=rest/l; ctx.lineTo(V.X(pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u),V.Y(pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u)); rest=0; } } ctx.stroke(); }
+function schraffur6(ctx,V,r){ const x=V.X(r[0]), y=V.Y(r[1]), w=(r[2]-r[0])*V.s, h=(r[3]-r[1])*V.s; ctx.save(); ctx.fillStyle="#ebe6da"; ctx.fillRect(x,y,w,h); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  ctx.strokeStyle="#777b82"; ctx.lineWidth=1; ctx.beginPath(); for(let k=-h;k<w+h;k+=6){ ctx.moveTo(x+k,y+h); ctx.lineTo(x+k+h,y); } ctx.stroke(); ctx.restore(); ctx.strokeStyle=BL6; ctx.lineWidth=1.5; ctx.strokeRect(x,y,w,h); }
+// Zirkelkreis um ein Zentrum (Halbkreis in Ausbreitungsrichtung); hinter einer Wand wird nicht gezeichnet. Gibt den Punkt der Bleistiftspitze zurück
+function kreis6(ctx,V,T,z,r,anteil,farbe,lw){ const W=T.S.W, voll=z.voll||!z.dir, a0=voll?-Math.PI/2:Math.atan2(z.dir[1],z.dir[0])-Math.PI/2, sweep=(voll?TAU:Math.PI)*anteil, n=Math.max(6,Math.ceil(36*sweep/Math.PI));
+  ctx.strokeStyle=farbe; ctx.lineWidth=lw; ctx.beginPath(); let auf=false;
+  for(let i=0;i<=n;i++){ const a=a0+sweep*i/n, p=[z.p[0]+r*Math.cos(a),z.p[1]+r*Math.sin(a)]; if(!W.length||sicht6(z.p,p,W)){ const X=V.X(p[0]), Y=V.Y(p[1]); auf?ctx.lineTo(X,Y):ctx.moveTo(X,Y); auf=true; } else auf=false; }
+  ctx.stroke(); return [z.p[0]+r*Math.cos(a0+sweep),z.p[1]+r*Math.sin(a0+sweep)]; }
+function zirkel6(ctx,V,a,b){ const A=[V.X(a[0]),V.Y(a[1])], B=[V.X(b[0]),V.Y(b[1])], m=[(A[0]+B[0])/2,(A[1]+B[1])/2], d=Math.hypot(B[0]-A[0],B[1]-A[1]), H=[m[0],m[1]-Math.max(26,d*.9)];
+  ctx.save(); ctx.lineCap="round"; ctx.strokeStyle="#8d96a3"; ctx.lineWidth=3.2; ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(H[0],H[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+  ctx.fillStyle="#5d6672"; ctx.beginPath(); ctx.arc(H[0],H[1],4.5,0,TAU); ctx.fill(); ctx.fillRect(H[0]-2,H[1]-13,4,9); ctx.fillStyle=BL6; ctx.beginPath(); ctx.arc(B[0],B[1],2.6,0,TAU); ctx.fill(); ctx.restore(); }
+function punkt6(ctx,V,p,farbe=BL6,r=2.6){ ctx.fillStyle=farbe; ctx.beginPath(); ctx.arc(V.X(p[0]),V.Y(p[1]),r,0,TAU); ctx.fill(); }
+// o.schritt = {z: Zentren, u: Fortschritt 0..1, tauNeu: Laufstrecke der neuen Front}
+function ztMalen6(st,T,o={}){ const {ctx}=st, V=ztV6(st), S=T.S; ztPapier6(st,V); ctx.save(); ctx.beginPath(); ctx.rect(V.ox,V.oy,ZT6.W*V.s,ZT6.H*V.s); ctx.clip();
+  if(S.xb!==undefined){ ctx.fillStyle="rgba(110,150,100,.14)"; ctx.fillRect(V.X(S.xb),V.Y(0),(ZT6.W-S.xb)*V.s,ZT6.H*V.s); ctx.strokeStyle=BL6; ctx.lineWidth=1.4; ctx.setLineDash([6,5]); ctx.beginPath(); ctx.moveTo(V.X(S.xb),V.Y(0)); ctx.lineTo(V.X(S.xb),V.Y(24)); ctx.stroke(); ctx.setLineDash([]); }
+  if(T.alt&&o.alt!==false) T.alt.forEach(z=>kreis6(ctx,V,T,z,z.r,1,"rgba(125,133,144,.32)",1));
+  T.emits.forEach(e=>{ const tau=tau6(T,e); if(tau<=1e-9||tau>ZT6.MAX) return; T.F.forEach((F,k)=>fronten6(T,k,tau).forEach(l=>zug6(ctx,V,l,BL6,1.9))); });
+  if(o.extra) o.extra.forEach(f=>f(ctx,V));
+  const sc=o.schritt; if(sc){ const u=sc.u, a=klemm((u-.12)/.5,0,1), b=klemm((u-.66)/.3,0,1);
+    let spitze=null; sc.z.forEach((z,i)=>{ if(u<.12&&i/sc.z.length>u/.12) return; const r=T.Dt*S.cAt(z.p); if(a>0){ const sp=kreis6(ctx,V,T,z,r,a,ZI6,1.2); if(i===Math.floor(sc.z.length/2)) spitze=[z.p,sp]; } });
+    sc.z.forEach(z=>punkt6(ctx,V,z.p,ROT6,2.4));
+    if(b>0) T.F.forEach((F,k)=>fronten6(T,k,sc.tauNeu).forEach(l=>zug6(ctx,V,l,BLAU6,2.4,b)));
+    if(spitze&&a>0&&a<1) zirkel6(ctx,V,spitze[0],spitze[1]); }
+  S.rects.forEach(r=>schraffur6(ctx,V,r));
+  if(S.parabol){ const pts=[]; for(let y=PB6.y0-PB6.h;y<=PB6.y0+PB6.h+1e-9;y+=.25) pts.push([PB6.kurve(y),y]); ctx.strokeStyle="#777b82"; ctx.lineWidth=1; pts.forEach((p,i)=>{ if(i%2) return; ctx.beginPath(); ctx.moveTo(V.X(p[0]),V.Y(p[1])); ctx.lineTo(V.X(p[0]+.5),V.Y(p[1]-.35)); ctx.stroke(); });
+    zug6(ctx,V,pts,BL6,3.2); ctx.strokeStyle=ROT6; ctx.lineWidth=1.5; const F=[V.X(PB6.F[0]),V.Y(PB6.F[1])]; if(o.fokusText!==false){ ctx.beginPath(); ctx.moveTo(F[0]-5,F[1]-5); ctx.lineTo(F[0]+5,F[1]+5); ctx.moveTo(F[0]+5,F[1]-5); ctx.lineTo(F[0]-5,F[1]+5); ctx.stroke(); label(ctx,"F",F[0]+7,F[1]-6,ROT6,"left",700,12); } }
+  if(S.q.typ==="p"){ punkt6(ctx,V,S.q.S,BL6,4); ctx.strokeStyle=BL6; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(V.X(S.q.S[0]),V.Y(S.q.S[1]),7,0,TAU); ctx.stroke(); }
+  else { zug6(ctx,V,[S.q.A,S.q.B],BL6,4.2); const m=[(S.q.A[0]+S.q.B[0])/2,(S.q.A[1]+S.q.B[1])/2]; arrow(ctx,V.X(m[0]),V.Y(m[1]),V.X(m[0]+S.q.n[0]*1.6),V.Y(m[1]+S.q.n[1]*1.6),BL6,1.6); }
+  ctx.restore();
+  if(S.xb!==undefined){ const tx=`c₂ = ${fmt(S.ratio)} · c₁`; ctx.font=MONO(700,12); const tw=ctx.measureText(tx).width; ctx.fillStyle="rgba(251,250,245,.92)"; ctx.fillRect(V.X(S.xb)+4,V.Y(1.2)-13,tw+10,18); label(ctx,tx,V.X(S.xb)+9,V.Y(1.2),BL6,"left",700,12); }
+  return V; }
+
+/* ---------- Plus-Seite: freier Zeichentisch ---------- */
+function zeichentischViz(host){ let id="frei", typ="l", spielt=false, anim=null, tempo=1, T=null;
+  const neu=()=>{ const takt=T?T.takt:true; T=mkTisch6(id,typ,{takt}); T.emits=[0]; anim=null; }; neu();
+  const r1=el("div",{class:"k3row"}), r2=el("div",{class:"k3row"}), r3=el("div",{class:"k3row"});
+  seg5(r1,[["frei","frei"],["wand","Wand"],["parabol","Parabolspiegel"],["brechung","Brechung"],["kante","Kante"],["eng","enger Spalt"],["breit","breiter Spalt"],["doppel","Doppelspalt"]],()=>id,v=>{ id=v; neu(); });
+  seg5(r2,[["l","lange Quelle"],["p","Punktquelle"]],()=>typ,v=>{ typ=v; neu(); });
+  seg5(r2,[[true,"gleichmäßig senden"],[false,"einzeln"]],()=>T.takt,v=>{ T.takt=v; });
+  seg5(r2,[[.5,"langsam"],[1,"normal"],[2.2,"schnell"]],()=>tempo,v=>{ tempo=v; });
+  const knopf=(t,fn,cls="btn ghost")=>{ const b=el("button",{class:cls},t); b.addEventListener("click",fn); b.addEventListener("pointerdown",e=>e.stopPropagation()); r3.appendChild(b); return b; };
+  const schritt=()=>{ if(anim) return; const e=leit6(T); anim={z:e===null?[]:zentren6(T,tau6(T,e)).map(z=>Object.assign(z,{r:T.Dt*T.S.cAt(z.p)})),tauNeu:e===null?-1:tau6(T,e,T.t+1),t0:null}; };
+  knopf("Front losschicken",()=>{ if(!T.emits.includes(T.t)) T.emits.push(T.t); });
+  knopf("Δt weiter",()=>schritt(),"btn");
+  const bp=knopf("▶ Abspielen",()=>{ spielt=!spielt; bp.textContent=spielt?"❚❚ Anhalten":"▶ Abspielen"; if(spielt) schritt(); });
+  knopf("Neues Blatt",()=>{ neu(); });
+  host.append(r1,r2,r3); const cv=mkcv(host,"zt6"); cv.style.cssText="flex:none;width:min(100%,100vh);aspect-ratio:3/2;margin:0 auto"; const st=canvasFill(cv);
+  host.appendChild(el("p",{class:"zt6leg"},`<b class="l1">Bleistift</b>: Wellenfronten · <b class="l2">grau</b>: Zirkelkreise mit Radius c · Δt · <b class="l3">rot</b>: Zentren · <b class="l4">blau</b>: neue Front (Einhüllende)`)); st.c._tisch=()=>T;
+  loop(now=>{ if(anim){ if(anim.t0===null) anim.t0=now; const u=(now-anim.t0)*tempo/1.7;
+      if(u>=1){ T.alt=anim.z; T.t++; T.emits=T.emits.filter(e=>tau6(T,e)<=ZT6.MAX+2); if(T.takt&&T.t-Math.max(-99,...T.emits)>=2) T.emits.push(T.t); anim=null; if(spielt) schritt(); } }
+    const V=ztMalen6(st,T,{schritt:anim&&{z:anim.z,u:Math.min(1,(now-(anim.t0||now))*tempo/1.7),tauNeu:anim.tauNeu}});
+    const {ctx}=st; schild5(ctx,`t = ${T.t} · Δt`,V.ox+ZT6.W*V.s-8,V.oy+20,"#fff",12,"right");
+    }); }
+
+/* ---------- Übungen ---------- */
+const ZT_TXT6={breit:"Eine gerade Welle trifft auf eine Wand mit einem breiten Spalt.",doppel:"Eine gerade Welle trifft auf eine Wand mit zwei schmalen Spalten.",kante:"Eine gerade Welle läuft auf eine Mauer zu, die nur bis zur Mitte reicht."};
+const ZT_OK6={breit:"In der Mitte entsteht eine gerade Front, an den Rändern Kreisbögen: Die Welle läuft auch in den Schatten (Beugung).",doppel:"Aus jedem Spalt läuft eine eigene Kreiswelle. Hinter der Wand überlagern sie sich: Interferenz.",kante:"Oberhalb der Kante läuft die Front gerade weiter. Am Mauerende beginnt ein Kreisbogen, der in den Schatten hinter der Mauer läuft."};
+function zentrenTask6(id){ return {_id:id,run(api){ const T=mkTisch6(id,"l",{Dt:3}), xw=T.S.xw, tau0=xw-3; T.emits=[0]; T.t=tau0/T.Dt;
+  const kand=[...Array(24)].map((_,i)=>({p:[xw,i+.5],an:false,ok:T.S.offen(i+.5)})); let fertig=false, u0=null, V=null, okG=false;
+  api.situation(ZT_TXT6[id]); api.badge("Konstruieren"); api.prompt("Die Front hat die Wand erreicht. Tippe alle Punkte an, von denen jetzt <b>Elementarwellen</b> ausgehen.");
+  api.hint("Die Wand schwingt nicht mit. Ein zweites Antippen wählt einen Punkt wieder ab.");
+  const st=canvasFill(api.cv("gross5 zt6 zieh")), pr=el("button",{class:"btn"},"Prüfen"); api.actions.appendChild(pr);
+  st.c.addEventListener("pointerdown",e=>{ if(fertig||!V) return; e.preventDefault(); const r=st.c.getBoundingClientRect(), p=[V.x(e.clientX-r.left),V.y(e.clientY-r.top)]; let b=null, bd=.75; kand.forEach(k=>{ const d=dist6(k.p,p); if(d<bd){ bd=d; b=k; } }); if(b) b.an=!b.an; });
+  st.c._kand=()=>{ const r=st.c.getBoundingClientRect(); return kand.map(k=>({x:r.left+V.X(k.p[0]),y:r.top+V.Y(k.p[1]),ok:k.ok})); };
+  pr.addEventListener("click",()=>{ if(fertig) return; fertig=true; pr.disabled=true; const fehlt=kand.filter(k=>k.ok&&!k.an).length, zuviel=kand.filter(k=>!k.ok&&k.an).length; okG=!fehlt&&!zuviel; effekt3(st,okG);
+    api.feedback(okG,`${okG?"":[fehlt?`${fehlt} Punkt${fehlt>1?"e":""} in der Öffnung fehl${fehlt>1?"en":"t"}.`:"",zuviel?`${zuviel} Punkt${zuviel>1?"e liegen":" liegt"} auf der Wand, dort entsteht keine Elementarwelle.`:""].join(" ")+" "}Nur die Punkte in der Öffnung werden zu Zentren. ${ZT_OK6[id]}`); api.finish(okG); });
+  loop(now=>{ let u=null; if(fertig){ if(u0===null) u0=now; u=Math.min(1,(now-u0)/1.9); }
+    V=ztMalen6(st,T,{schritt:fertig?{z:kand.filter(k=>k.ok).map(k=>({p:k.p,dir:[1,0]})),u,tauNeu:tau0+T.Dt}:null}); const {ctx}=st; zug6(ctx,V,[[xw,0],[xw,24]],BL6,1.9);
+    kand.forEach(k=>{ const x=V.X(k.p[0]), y=V.Y(k.p[1]); ctx.lineWidth=2; if(k.an){ ctx.fillStyle=fertig&&!k.ok?"#e06a5c":ROT6; ctx.beginPath(); ctx.arc(x,y,5.5,0,TAU); ctx.fill(); }
+      else { ctx.strokeStyle=fertig&&k.ok?"#2e8b57":"#8d96a3"; ctx.beginPath(); ctx.arc(x,y,5.5,0,TAU); ctx.stroke(); } });
+    if(!fertig) schild5(ctx,"Tippe die Punkte an",st.w/2,st.h-8,"#fff",12,"center"); }); }};}
+function radiusTask6(ratio){ return {_r:ratio,run(api){ const T=mkTisch6("brechung","l",{Dt:2,ratio}), q=T.S.q, tau0=qDist6(q,[18,12])+4; T.emits=[0]; T.t=tau0/T.Dt;
+  let r=2, fertig=false, u0=null; const z=zentren6(T,tau0,1.6), soll=2*ratio, schneller=ratio>1;
+  api.situation(`Die Welle läuft in einen Bereich, in dem ${schneller?"sie schneller ist":"sie langsamer ist"}: c₂ = ${fmt(ratio)} · c₁.`); api.badge("Zirkel einstellen");
+  api.prompt("Im ersten Bereich hat der Zirkel den Radius <b>c₁ · Δt = 2 Kästchen</b>. Stell den Zirkel für die Elementarwellen im zweiten Bereich ein.");
+  api.hint("Der Radius einer Elementarwelle ist c · Δt. Δt ist überall gleich.");
+  const st=canvasFill(api.cv("gross5 zt6")), pr=el("button",{class:"btn"},"Prüfen");
+  const rng=regler5(api.body,{name:"Radius im zweiten Bereich",min:.4,max:4,step:.1,wert:2,txt:v=>`Radius: ${fmt(+(+v).toFixed(1))} Kästchen`,bei:v=>{ if(!fertig) r=v; }}); api.actions.appendChild(pr);
+  st.c._soll=()=>soll; st.c._falsch=()=>2; st.c._regler=rng;
+  pr.addEventListener("click",()=>{ if(fertig) return; fertig=true; pr.disabled=true; rng.disabled=true; const ok=Math.abs(r-soll)<=.15; effekt3(st,ok);
+    api.feedback(ok,`Radius = c₂ · Δt = ${fmt(ratio)} · c₁ · Δt = ${fmt(ratio)} · 2 Kästchen = ${fmt(+soll.toFixed(1))} Kästchen. ${schneller?"Die Elementarwellen sind größer, die Front knickt vom Lot weg.":"Die Elementarwellen sind kleiner, die Front knickt zum Lot hin."}${ok?"":` Dein Radius: ${fmt(+r.toFixed(1))} Kästchen.`}`); api.finish(ok); });
+  loop(now=>{ let u=null; if(fertig){ if(u0===null) u0=now; u=Math.min(1,(now-u0)/1.9); }
+    const V=ztMalen6(st,T,{schritt:fertig?{z,u,tauNeu:tau0+2}:null}), {ctx}=st;
+    if(!fertig){ z.forEach(zz=>{ const rr=zz.p[0]>18?r:2; kreis6(ctx,V,T,zz,rr,1,zz.p[0]>18?ROT6:ZI6,zz.p[0]>18?1.6:1.2); punkt6(ctx,V,zz.p,ROT6,2.4); }); }
+    schild5(ctx,fertig?"blau: neue Front":"rot: dein Zirkel im zweiten Bereich",st.w/2,st.h-8,"#fff",12,"center"); }); }};}
+function zeichL1(){ return shuffle(["breit","doppel","kante"].map(zentrenTask6).concat(pick([.6,.5,.75,1.5],2).map(radiusTask6))); }
+// Level 2: Wo liegt die neue Front? Auf einer gestrichelten Linie antippen (oder den Brennpunkt)
+const TIPP6=[
+  {id:"wand",typ:"l",tau:27,k:1,guides:[{x:16,a:2,b:20.5},{x:14,a:2,b:20.5},{x:18,a:2,b:20.5}],sit:"Eine gerade Welle wird an einer Wand reflektiert.",was:"die reflektierte Front"},
+  {id:"wand",typ:"p",tau:16,k:1,guides:[{x:16,a:1,b:20.5},{x:18,a:1,b:20.5},{x:14,a:1,b:20.5}],sit:"Eine Kreiswelle wird an einer Wand reflektiert.",was:"die reflektierte Front"},
+  {id:"brechung",typ:"l",tau:24,k:0,guides:[{x:23,a:0,b:24},{x:22,a:0,b:24},{x:25,a:0,b:24}],sit:"Eine gerade Welle läuft ins flache Wasser (c₂ = 0,6 · c₁). Dort ist der Zirkelradius 0,6 · 2 Kästchen = 1,2 Kästchen.",was:"die Front im flachen Wasser"},
+  {id:"kante",typ:"l",tau:22,k:0,guides:[{y:17,a:20.5,b:35},{y:16,a:20.5,b:35},{y:19,a:20.5,b:35}],sit:"Eine gerade Welle läuft an einer Mauerkante vorbei.",was:"die Front hinter der Mauer"},
+  {id:"eng",typ:"l",tau:18,k:0,guides:[{y:15,a:16.5,b:35},{y:16,a:16.5,b:35},{y:14.5,a:16.5,b:35}],sit:"Eine gerade Welle ist durch einen engen Spalt gelaufen.",was:"die Front hinter dem Spalt"},
+  {id:"parabol",typ:"l",fokus:true,emits:[0,1.5],t:15.5,sit:"Eine gerade Welle trifft auf einen Parabolspiegel und wird reflektiert."}];
+function wurzel6(fn,g,ziel){ const P=s=>g.x!==undefined?[g.x,s]:[s,g.y]; let a=g.a, fa=fn(P(a))-ziel; for(let s=g.a+.05;s<=g.b+1e-9;s+=.05){ const fs=fn(P(s))-ziel; if(isFinite(fa)&&isFinite(fs)&&fa*fs<=0&&Math.abs(fa-fs)<1){ const u=fa/(fa-fs), x=a+(s-a)*u; return P(x); } a=s; fa=fs; } return null; }
+function tippTask6(c){ return {_c:c,run(api){ const T=mkTisch6(c.id,c.typ,{Dt:2}); let ziel=null, g=null;
+  if(c.fokus){ T.emits=c.emits.slice(); T.t=c.t; ziel=PB6.F.slice(); }
+  else { T.emits=[0]; T.t=c.tau/T.Dt; for(const gg of c.guides){ const w=wurzel6(T.F[c.k].fn,gg,c.tau+2); if(w&&(gg.x!==undefined?w[1]:w[0])>gg.a+1&&(gg.x!==undefined?w[1]:w[0])<gg.b-1){ g=gg; ziel=w; break; } } }
+  const z=c.fokus?[]:zentren6(T,c.tau,1.6); let tipp=null, fertig=false, u0=null, V=null, ok=false;
+  api.situation(c.sit); api.badge("Konstruieren");
+  api.prompt(c.fokus?"Tippe den Punkt an, in dem sich die reflektierten Fronten treffen werden.":`Der Zirkelschritt ist <b>c · Δt = 2 Kästchen</b>. Wo schneidet ${c.was} nach dem nächsten Schritt die gestrichelte Linie? Tippe dort.`);
+  api.hint(c.fokus?"Konstruiere die Fronten im Kopf weiter: Wohin laufen sie zusammen?":"Zieh im Kopf um die roten Zentren Kreise mit 2 Kästchen Radius und such ihre Einhüllende.");
+  const st=canvasFill(api.cv("gross5 zt6 zieh")), pr=el("button",{class:"btn"},"Prüfen"); pr.disabled=true; api.actions.appendChild(pr);
+  st.c.addEventListener("pointerdown",e=>{ if(fertig||!V) return; e.preventDefault(); const r=st.c.getBoundingClientRect(); let p=[V.x(e.clientX-r.left),V.y(e.clientY-r.top)];
+    if(g) p=g.x!==undefined?[g.x,klemm(p[1],g.a,g.b)]:[klemm(p[0],g.a,g.b),g.y]; tipp=p; pr.disabled=false; });
+  st.c._tipp=true; st.c._ziel=()=>{ if(!V||!ziel) return null; const r=st.c.getBoundingClientRect(), off=g?(g.x!==undefined?[0,2.5]:[2.5,0]):[3,2]; return {r:[r.left+V.X(ziel[0]),r.top+V.Y(ziel[1])],f:[r.left+V.X(ziel[0]+off[0]),r.top+V.Y(ziel[1]+off[1])]}; };
+  pr.addEventListener("click",()=>{ if(fertig||!tipp) return; fertig=true; pr.disabled=true; const d=dist6(tipp,ziel); ok=d<=(c.fokus?.8:.5); effekt3(st,ok);
+    api.feedback(ok,c.fokus?"Alle reflektierten Fronten sind Kreisbögen um denselben Punkt und laufen dort zusammen: im Brennpunkt F. Danach laufen sie als Kreiswelle wieder auseinander.":`Die Einhüllende der Kreise mit 2 Kästchen Radius schneidet die Linie im markierten Punkt.${ok?"":` Dein Punkt liegt ${fmt(+d.toFixed(1))} Kästchen daneben.`}`); api.finish(ok); });
+  loop(now=>{ let u=null; if(fertig){ if(u0===null) u0=now; u=Math.min(1,(now-u0)/1.9); }
+    if(c.fokus&&fertig){ const tt=c.t+u*4.5; T.t=tt; }
+    V=ztMalen6(st,T,{schritt:fertig&&!c.fokus?{z,u,tauNeu:c.tau+2}:null,fokusText:fertig}); const {ctx}=st;
+    if(!fertig) z.forEach(zz=>punkt6(ctx,V,zz.p,ROT6,2.4));
+    if(g){ ctx.strokeStyle=ROT6; ctx.lineWidth=1.6; ctx.setLineDash([7,5]); ctx.beginPath(); if(g.x!==undefined){ ctx.moveTo(V.X(g.x),V.Y(g.a)); ctx.lineTo(V.X(g.x),V.Y(g.b)); } else { ctx.moveTo(V.X(g.a),V.Y(g.y)); ctx.lineTo(V.X(g.b),V.Y(g.y)); } ctx.stroke(); ctx.setLineDash([]); }
+    if(tipp){ ctx.strokeStyle=fertig?(ok?"#2e8b57":ROT6):BLAU6; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(V.X(tipp[0]),V.Y(tipp[1]),8,0,TAU); ctx.stroke(); }
+    if(fertig&&ziel){ ctx.fillStyle="#2e8b57"; ctx.beginPath(); ctx.arc(V.X(ziel[0]),V.Y(ziel[1]),4.5,0,TAU); ctx.fill(); }
+    if(!c.fokus){ const y=V.Y(23), x0=V.X(1); ctx.strokeStyle=BL6; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x0+2*V.s,y); ctx.moveTo(x0,y-4); ctx.lineTo(x0,y+4); ctx.moveTo(x0+2*V.s,y-4); ctx.lineTo(x0+2*V.s,y+4); ctx.stroke(); label(ctx,"c · Δt",x0+V.s,y-6,BL6,"center",700,11); } }); }};}
+function zeichL2(){ return pick(TIPP6,PRO_LEVEL).map(tippTask6); }
+// Level 3: Doppelspalt (Berg auf Berg, Berg auf Tal) und Fragen
+function doppelTask6(art){ return {_art:art,run(api){ const T=mkTisch6("doppel","l",{Dt:1.5}); T.emits=[...Array(12)].map((_,i)=>2*i); T.t=22; const tm=tau6(T,0), lam=3;
+  const lage=(k,p)=>{ const D=T.F[k].fn(p); if(!(D<=tm+.2)) return null; return ((tm-D)%lam+lam)%lam; };
+  const istBerg=r=>r!==null&&(r<.45||r>lam-.45), istTal=r=>r!==null&&Math.abs(r-lam/2)<.45;
+  const passt=p=>{ if(p[0]<16.8) return false; const a=lage(0,p), b=lage(1,p); return art==="berg"?istBerg(a)&&istBerg(b):(istBerg(a)&&istTal(b))||(istTal(a)&&istBerg(b)); };
+  const genau=p=>{ if(p[0]<17.5) return false; const a=lage(0,p), b=lage(1,p), e=x=>x!==null&&(x<.12||x>lam-.12), t=x=>x!==null&&Math.abs(x-lam/2)<.12; return art==="berg"?e(a)&&e(b):(e(a)&&t(b))||(t(a)&&e(b)); };
+  const dF={nx:T.F[0].nx,ny:T.F[0].ny,D:T.F[0].D.map((v,i)=>v<ZT6.UN&&T.F[1].D[i]<ZT6.UN&&i%T.F[0].nx>=16.5*ZT6.res?v-T.F[1].D[i]:ZT6.UN)};
+  const linienDs=(art==="berg"?[-3,0,3]:[-4.5,-1.5,1.5,4.5]).map(v=>iso6(dF,v-1e-4));
+  const alle=[]; for(let x=17.5;x<35.5;x+=.25) for(let y=.5;y<23.5;y+=.25) if(genau([x,y])) alle.push([x,y]);
+  const taps=[]; let fertig=false, V=null;
+  api.situation("Hinter dem Doppelspalt laufen zwei Kreiswellen. Gezeichnet sind ihre Wellenberge (Bleistift)."); api.badge("Konstruieren");
+  api.prompt(art==="berg"?"Tippe <b>3 Punkte</b> an, an denen <b>Berg auf Berg</b> trifft.":"Tippe <b>3 Punkte</b> an, an denen <b>Berg auf Tal</b> trifft.");
+  api.hint(art==="berg"?"Such Stellen, an denen sich ein Bogen vom oberen und einer vom unteren Spalt kreuzen.":"Ein Wellental liegt genau in der Mitte zwischen zwei Bergen derselben Welle.");
+  const st=canvasFill(api.cv("gross5 zt6 zieh"));
+  st.c._punkte=()=>{ if(!V) return null; const r=st.c.getBoundingClientRect(), wahl=[]; shuffle(alle).forEach(p=>{ if(wahl.length<3&&wahl.every(q=>dist6(p,q)>2)) wahl.push(p); }); return wahl.map(p=>[r.left+V.X(p[0]),r.top+V.Y(p[1])]); };
+  st.c.addEventListener("pointerdown",e=>{ if(fertig||!V) return; e.preventDefault(); const r=st.c.getBoundingClientRect(), p=[V.x(e.clientX-r.left),V.y(e.clientY-r.top)]; if(p[0]<0||p[0]>36||p[1]<0||p[1]>24) return;
+    taps.push({p,ok:passt(p)}); if(taps.length===3){ fertig=true; const ok=taps.every(t=>t.ok); effekt3(st,ok);
+      api.feedback(ok,`${ok?"":`${taps.filter(t=>!t.ok).length} deiner Punkte passt nicht. `}${art==="berg"?"Wo Berg auf Berg trifft, verstärken sich die Wellen. Die grünen Punkte zeigen alle solchen Stellen. Sie liegen auf den gestrichelten Linien gleichen Gangunterschieds Δs = k · λ: den Linien der Verstärkung.":"Wo Berg auf Tal trifft, löschen sich die Wellen aus. Die grünen Punkte zeigen alle solchen Stellen. Sie liegen auf den gestrichelten Knotenlinien mit Δs = (2k − 1) · λ/2."}`); api.finish(ok); } });
+  loop(()=>{ V=ztMalen6(st,T,{}); const {ctx}=st;
+    if(fertig){ ctx.save(); ctx.setLineDash([7,6]); linienDs.forEach(L=>L.forEach(l=>zug6(ctx,V,l,"rgba(46,139,87,.85)",2))); ctx.restore(); ctx.fillStyle="rgba(46,139,87,.8)"; alle.forEach(p=>{ ctx.beginPath(); ctx.arc(V.X(p[0]),V.Y(p[1]),2.2,0,TAU); ctx.fill(); }); }
+    taps.forEach(t=>{ ctx.strokeStyle=fertig?(t.ok?"#2e8b57":ROT6):BLAU6; ctx.lineWidth=2.6; ctx.beginPath(); ctx.arc(V.X(t.p[0]),V.Y(t.p[1]),8,0,TAU); ctx.stroke(); });
+    schild5(ctx,fertig?(art==="berg"?"grün: Berg auf Berg":"grün: Berg auf Tal"):`${taps.length} von 3 Punkten`,st.w/2,st.h-8,"#fff",12,"center"); }); }};}
+const ZT_MC6=[
+  {sit:"Im flachen Wasser zeichnest du die Elementarwellen mit kleinerem Zirkelradius.",q:"Warum?",ok:"Dort ist c kleiner. In derselben Zeit Δt kommt die Welle weniger weit.",f:["Dort ist die Frequenz kleiner.","Dort ist die Wellenlänge größer."],e:"Der Radius einer Elementarwelle ist c · Δt. Δt ist für alle Kreise gleich, also bestimmt c die Größe."},
+  {sit:"Eine Punktquelle sitzt im Brennpunkt eines Parabolspiegels.",q:"Wie laufen die Fronten nach der Reflexion zurück?",ok:"Als gerade Fronten: Die Welle läuft als ebene Welle zurück.",f:["Als Kreise, die wieder im Brennpunkt zusammenlaufen.","Gar nicht, der Spiegel schluckt die Welle."],e:"Es ist die Umkehrung des Sammelns: Eine ebene Welle läuft in den Brennpunkt, eine Kreiswelle aus dem Brennpunkt wird zur ebenen Welle. So arbeiten Scheinwerfer und Parabolantennen beim Senden."},
+  {sit:"Du halbierst bei der Konstruktion den Zeitschritt Δt.",q:"Was ändert sich am Ergebnis?",ok:"Nichts. Es gibt nur mehr Zwischenschritte mit kleineren Kreisen.",f:["Die Welle wird langsamer.","Die Fronten liegen dichter, λ wird kleiner."],e:"Δt ist nur die Schrittweite der Konstruktion. Zur selben Zeit liegen die Fronten an derselben Stelle. λ hängt von c und f ab, nicht von Δt."},
+  {sit:"Hinter einem sehr engen Spalt zeichnest du nur einen einzigen Zirkelkreis.",q:"Warum genügt einer?",ok:"Im Spalt hat nur ein Zentrum Platz. Seine Elementarwelle ist die neue Front.",f:["Die anderen Kreise werden an der Wand reflektiert.","Ein Kreis reicht immer, auch ohne Spalt."],e:"Elementarwellen entstehen nur an Punkten, die die Front erreicht und die mitschwingen können. Im engen Spalt ist das praktisch ein Punkt: Hinter dem Spalt läuft eine Kreiswelle."},
+  {sit:"Bei der Reflexion an einer Wand erreicht die schräge Front die Wandpunkte nacheinander.",q:"Was folgt daraus für die Konstruktion?",ok:"Die zuerst getroffenen Punkte haben schon größere Kreise. Die Einhüllende ist gekippt.",f:["Alle Kreise sind gleich groß, die Front läuft parallel zur Wand zurück.","Die Kreise werden auf der Rückseite der Wand gezeichnet."],e:"Die Kreise wachsen zeitversetzt. Ihre gemeinsame Tangente ist die reflektierte Front, sie läuft unter α′ = α zurück."},
+  {sit:"Beim Doppelspalt kreuzen sich die Kreisbögen der beiden Spalte.",q:"Wo verstärken sich die Wellen?",ok:"Wo sich ein Wellenberg des einen und ein Wellenberg des anderen Spalts kreuzen.",f:["Wo ein Wellenberg genau zwischen zwei Bögen des anderen Spalts liegt.","Nur direkt hinter den Spalten."],e:"Berg auf Berg ergibt Verstärkung. Liegt ein Berg genau zwischen zwei Bergen der anderen Welle, trifft er auf ein Tal: Auslöschung."},
+  {sit:"Bei der Brechung liegen die Fronten im langsameren Wasser enger beieinander.",q:"Warum?",ok:"f bleibt gleich, c wird kleiner, also wird λ = c / f kleiner.",f:["Die Frequenz wird größer.","Die Welle verliert an der Grenze Energie."],e:"In jedem Zeitschritt kommt die Welle im langsameren Wasser weniger weit. Die Fronten werden im gleichen Takt losgeschickt, liegen dort also dichter: λ wird kleiner."}];
+function zeichL3(){ return shuffle([doppelTask6("berg"),doppelTask6("tal")].concat(pick(ZT_MC6,3).map(mc5))); }
+Object.assign(PLUS4,{huyzeichnen:{titel:"Huygens-Zeichentisch", kurz:"Mit Zirkel und Bleistift: Wie läuft eine Welle um Ecken, durch Spalte und in den Brennpunkt?", formel:"Radius jeder Elementarwelle = c · Δt", viz:zeichentischViz,
+  text:"Hier konstruierst du Wellenfronten wie auf dem Papier. Schick eine Front los und geh in Zeitschritten Δt weiter. In jedem Schritt passiert dasselbe: Auf der Front werden Zentren gesetzt (rot), um jedes Zentrum zieht der Zirkel einen Kreis mit dem Radius c · Δt (grau), und die Einhüllende aller Kreise wird als neue Front nachgezogen (blau). Probier die Fälle aus: Wand, Parabolspiegel, Brechung, Kante, enger und breiter Spalt, Doppelspalt. Mit „gleichmäßig senden“ startet alle zwei Schritte eine neue Front. Ihr Abstand ist die Wellenlänge λ.",
+  merke:"Jede Konstruktion folgt denselben drei Schritten: Zentren setzen, Kreise mit dem Radius c · Δt ziehen, die Einhüllende zeichnen. Wo c kleiner ist, sind die Kreise kleiner. Wo eine Wand ist, entsteht kein Zentrum.",
+  falle:"Zur neuen Front gehört nur die Einhüllende in Ausbreitungsrichtung, die rückwärts laufenden Teile der Kreise nicht. Beim Spalt und bei der Kante ist die Reflexion an der Wand hier weggelassen.",
+  praxis:"Parabolantennen und Scheinwerfer nutzen den Brennpunkt: Eine ebene Welle wird im Brennpunkt gesammelt, eine Kreiswelle aus dem Brennpunkt läuft als ebene Welle zurück. Am Doppelspalt mit Licht entsteht dasselbe Muster wie hinter zwei Spalten in der Wellenwanne.",
+  levels:[{name:"Zentren und Zirkel",info:"Zentren in Öffnungen setzen und den Zirkel für die Brechung einstellen.",make:zeichL1},
+          {name:"Neue Front finden",info:"Im Kopf konstruieren und antippen, wo die nächste Front liegt.",make:zeichL2},
+          {name:"Doppelspalt und Fragen",info:"Berg auf Berg, Berg auf Tal und Fragen zur Konstruktion.",make:zeichL3}]}});
+
 /*K5-ENDE*/
 /* =====================================================================
    CHALLENGES
