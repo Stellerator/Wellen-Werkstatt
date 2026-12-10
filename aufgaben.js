@@ -217,5 +217,104 @@ window.AUFGABEN = [
       { nr: "3", text: "[[Begründe]], welche der beiden Wellen die Boote hinter der Mole stärker schaukeln lässt.", tipp: "Welche Welle läuft stärker in den geometrischen Schatten?", ansatz: "Beugung ist stark, wenn d etwa so groß wie λ oder kleiner ist.", loesung: "Die Dünung. Ihre Wellenlänge ist viel größer als die Einfahrt, sie wird stark gebeugt und erreicht auch die geschützten Liegeplätze hinter der Mole. Die kurzen Windwellen laufen fast geradeaus weiter." },
       { nr: "4", text: "Jemand schlägt vor, die Einfahrt auf 10 m zu verengen. [[Beurteile]] den Vorschlag für die Windwellen.", tipp: "Was ändert sich an {d|λ}, und was an der Menge Wasser, die hindurchschwappt?", ansatz: "Vergleiche {d|λ} vorher und nachher. Bedenke auch, wie viel Wellenenergie durch eine schmalere Öffnung kommt.", loesung: "Mit d = 10 m wird {d|λ} = 1: Die Windwellen werden jetzt stark gebeugt und laufen auch hinter die Mole. Dafür kommt durch die schmale Öffnung weniger Wellenenergie in den Hafen, die Wellen sind dort insgesamt kleiner. Ob es hinter der Mole ruhiger wird, ist deshalb nicht sicher: Der Vorschlag hilft im Hafenbecken insgesamt, verteilt die Wellen aber gleichmäßiger." },
       { nr: "5", text: "Eine Windwelle trifft im Hafen unter einem Einfallswinkel von 35° auf die gerade Kaimauer. [[Bestimme]] die Richtung der reflektierten Welle und [[begründe]] sie mit dem Huygens'schen Prinzip.", tipp: "Welches Gesetz gilt bei der Reflexion, und wie misst man die Winkel?", ansatz: "Reflexionsgesetz α = α′ (Formelsammlung S. 34). Für die Begründung: Die getroffenen Punkte der Mauer senden nacheinander Elementarwellen aus.", loesung: "α′ = α = 35°, gemessen zum Lot auf die Kaimauer. Begründung: Die Front trifft die Mauer nacheinander. Jeder getroffene Punkt sendet eine Elementarwelle zurück, die früher getroffenen sind schon größer. Alle laufen mit derselben Geschwindigkeit c, ihre Einhüllende ist eine gerade Front, die unter demselben Winkel zum Lot zurückläuft.", skizze: "reflexwand" }
+    ]},
+  /* ---------- Kapitel 6 ---------- */
+  { id: "ukwradio", kap: "k6", auch: ["k4"], titel: "Vom Schwingkreis zur UKW-Antenne",
+    kontext: "Ein Radio wird mit einem Drehkondensator abgestimmt, die Antenne ist ein Dipol. Welche Sender passen?",
+    einleitung: "Im Eingang eines UKW-Radios sitzt ein Schwingkreis aus einer Spule und einem Drehkondensator. Er schwingt nur bei der Frequenz des gewünschten Senders stark mit. Die Sendeantennen sind senkrecht stehende Dipole.",
+    material: [
+      { titel: "M 1 · Schwingkreis im Radio", inhalt: [
+        ["groessen", [["L", "Induktivität der Spule", "0,20 µH"], ["C", "Kapazität des Drehkondensators", "11 pF bis 16,5 pF"], ["f", "UKW-Bereich", "87,5 MHz bis 108 MHz"]]] ] },
+      { titel: "M 2 · Vom Schwingkreis zum Dipol", inhalt: [
+        ["skizze", "aufbiegen", "Die Platten rücken auseinander, die Spule wird zum geraden Draht."] ] }
+    ],
+    teile: [
+      { nr: "1", text: "[[Beschreibe]], wie sich die Energie im Schwingkreis während einer halben Periode umwandelt, wenn der Kondensator zu Beginn voll geladen ist.",
+        tipp: "Wo steckt die Energie, wenn der Kondensator voll ist? Wo, wenn der Strom am größten ist?",
+        ansatz: "Elektrisches Feld im Kondensator ↔ magnetisches Feld in der Spule. Nach T/4 ist der Kondensator leer.",
+        loesung: "Am Anfang steckt die ganze Energie im elektrischen Feld des Kondensators. Er entlädt sich über die Spule, der Strom baut ein magnetisches Feld auf. Nach T/4 ist der Kondensator leer, der Strom am größten, die Energie steckt ganz im magnetischen Feld. Die Spule hält den Strom in Gang und lädt den Kondensator umgekehrt auf. Nach T/2 steckt die Energie wieder ganz im elektrischen Feld, die Ladungen sind vertauscht." },
+      { nr: "2", text: "[[Berechne]] die Frequenzen, auf die das Radio bei der kleinsten und bei der größten Kapazität abgestimmt ist.",
+        tipp: "Thomson'sche Schwingungsgleichung, dann f = 1/T.",
+        ansatz: "f = {1|2π · √(L · C)} (Formelsammlung S. 32). Vorsätze: µ = 10⁻⁶, p = 10⁻¹².",
+        loesung: "C = 11 pF: f = {1|2π · √(0,20 · 10⁻⁶ H · 11 · 10⁻¹² F)} ≈ 107 MHz. C = 16,5 pF: f ≈ 87,6 MHz. Das passt zum UKW-Bereich." },
+      { nr: "3", text: "[[Berechne]], auf welche Kapazität der Drehkondensator für einen Sender mit f = 100 MHz eingestellt werden muss.",
+        tipp: "Stelle die Gleichung aus Teil 2 nach C um.",
+        ansatz: "C = {1|4π² · f² · L}",
+        loesung: "C = {1|4π² · (100 · 10⁶ Hz)² · 0,20 · 10⁻⁶ H} ≈ 12,7 · 10⁻¹² F ≈ 13 pF" },
+      { nr: "4", text: "[[Erläutere]] mit M 2, wie aus einem Schwingkreis ein Hertz'scher Dipol wird und warum erst der Dipol gut abstrahlt.",
+        tipp: "Was passiert mit L, C und der Frequenz? Wo sind die Felder im geschlossenen Schwingkreis?",
+        ansatz: "Weniger Windungen → kleineres L, Platten weiter auseinander und kleiner → kleineres C. T = 2π · √(L · C) wird kleiner.",
+        loesung: "Biegt man die Kondensatorplatten auseinander und ersetzt die Spule durch einen geraden Draht, werden L und C sehr klein, die Frequenz steigt stark. Am Ende bleibt ein gerader Stab übrig. Im geschlossenen Schwingkreis sind die Felder in Kondensator und Spule eingesperrt. Beim offenen Dipol reichen elektrisches und magnetisches Feld weit in den Raum hinaus, lösen sich ab und laufen als elektromagnetische Welle fort." },
+      { nr: "5", text: "[[Berechne]] die Länge eines Dipols, der für den Sender mit f = 100 MHz in Grundschwingung schwingt.",
+        tipp: "Bei der Grundschwingung ist der Dipol eine halbe Wellenlänge lang.",
+        ansatz: "f = {c|2ℓ} (Formelsammlung S. 33), also ℓ = {c|2f}",
+        loesung: "ℓ = {3,00 · 10⁸ m/s|2 · 100 · 10⁶ Hz} = 1,5 m. Die Wellenlänge ist λ = 3,0 m." },
+      { nr: "6", text: "[[Begründe]], wie die Empfangsantenne ausgerichtet sein sollte und an welchen Orten rund um einen einzelnen senkrechten Sendedipol kein Empfang möglich ist.",
+        tipp: "In welche Richtung schwingt das elektrische Feld? In welche Richtung strahlt ein Dipol nicht ab?",
+        ansatz: "Das E-Feld schwingt parallel zum Sendedipol. Abstrahlung am stärksten senkrecht zum Stab, längs der Achse null.",
+        loesung: "Das elektrische Feld schwingt parallel zum Sendedipol, also senkrecht. Nur in einem senkrechten Empfangsstab kann es die Elektronen hin- und hertreiben; die Empfangsantenne sollte also auch senkrecht stehen. Ein Dipol strahlt in Richtung seiner Achse nicht ab: Genau über und unter dem Sendemast ist kein Empfang möglich." }
+    ]},
+  { id: "schokolade", kap: "k6", auch: ["k3"], titel: "Lichtgeschwindigkeit mit Schokolade",
+    kontext: "Ohne Drehteller schmilzt Schokolade im Mikrowellenherd nur an einzelnen Stellen. Daraus lässt sich c bestimmen.",
+    einleitung: "Aus einem Mikrowellenherd wird der Drehteller entfernt. Eine Tafel Schokolade wird hineingelegt und einige Sekunden erwärmt. Danach sind nur an einzelnen Stellen in einer Reihe weiche Flecken entstanden.",
+    material: [
+      { titel: "M 1 · Messwerte", inhalt: [
+        ["groessen", [["f", "Frequenz laut Typenschild", "2,45 GHz"], ["x₁ … x₅", "Mitten der fünf Flecken, am Lineal abgelesen", "3,4 cm; 9,7 cm; 15,9 cm; 22,0 cm; 28,2 cm"], ["c", "Literaturwert", "2,998 · 10⁸ m/s"]]] ] }
+    ],
+    teile: [
+      { nr: "1", text: "[[Erkläre]], warum die Schokolade nur an einzelnen Stellen schmilzt.",
+        tipp: "Was passiert mit den Mikrowellen an den Metallwänden des Garraums?",
+        ansatz: "Reflexion an der Wand → hin- und rücklaufende Welle → stehende Welle mit Knoten und Bäuchen.",
+        loesung: "Die Mikrowellen werden an den Metallwänden reflektiert. Hin- und rücklaufende Welle überlagern sich zu einer stehenden Welle. An den Bäuchen schwingt das elektrische Feld am stärksten, dort wird die Schokolade warm und schmilzt. An den Knoten bleibt das Feld null, dort bleibt sie fest." },
+      { nr: "2", text: "[[Bestimme]] aus M 1 den mittleren Abstand a benachbarter Flecken und [[begründe]], warum man über alle Flecken misst.",
+        tipp: "Vom ersten bis zum letzten Fleck sind es vier Abstände.",
+        ansatz: "a = {x₅ − x₁|4}",
+        loesung: "a = {28,2 cm − 3,4 cm|4} = 6,2 cm. Die Mitte eines Flecks lässt sich nur auf einige Millimeter genau ablesen. Über vier Abstände verteilt sich dieser Ablesefehler, das Ergebnis wird genauer als mit nur einem Abstand." },
+      { nr: "3", text: "[[Berechne]] daraus die Lichtgeschwindigkeit.",
+        tipp: "Benachbarte Bäuche liegen eine halbe Wellenlänge auseinander.",
+        ansatz: "λ = 2a, c = λ · f (Formelsammlung S. 22)",
+        loesung: "λ = 2 · 6,2 cm = 12,4 cm. c = 0,124 m · 2,45 · 10⁹ Hz ≈ 3,04 · 10⁸ m/s" },
+      { nr: "4", text: "[[Vergleiche]] dein Ergebnis mit dem Literaturwert.",
+        tipp: "Berechne die relative Abweichung.",
+        ansatz: "{c_Messung − c_Literatur|c_Literatur}",
+        loesung: "{3,04 · 10⁸ m/s − 2,998 · 10⁸ m/s|2,998 · 10⁸ m/s} ≈ 0,013 = 1,3 %. Für einen Versuch mit Schokolade und Lineal ist das eine sehr gute Übereinstimmung." },
+      { nr: "5", text: "Der erste Fleck liegt 3,1 cm vor der Metallwand. [[Begründe]] diesen Abstand.",
+        tipp: "Was hat das elektrische Feld direkt an der Metallwand?",
+        ansatz: "Metallwand = Knoten des E-Feldes. Knoten und benachbarter Bauch liegen λ/4 auseinander.",
+        loesung: "Im Metall gleichen die Elektronen das elektrische Feld längs der Wand sofort aus, an der Wand ist ein Knoten. Der nächste Bauch liegt λ/4 davor. Mit λ ≈ 12,2 cm (aus c = 3,00 · 10⁸ m/s und f = 2,45 GHz) sind das etwa 3,1 cm." },
+      { nr: "6", text: "[[Erkläre]], wozu im normalen Betrieb der Drehteller dient.",
+        tipp: "Was passiert mit dem Essen, das an einem Knoten liegt?",
+        ansatz: "Bäuche und Knoten der stehenden Welle bleiben an festen Orten.",
+        loesung: "Bäuche und Knoten der stehenden Welle liegen fest. Ohne Drehung bliebe das Essen an den Knoten kalt. Der Drehteller bewegt das Essen durch Bäuche und Knoten, so wird es gleichmäßiger warm." }
+    ]},
+  /* ---------- Kapitel 7 ---------- */
+  { id: "cdgitter", kap: "k7", auch: ["k5"], titel: "Eine CD als Gitter",
+    kontext: "Eine CD schillert in allen Farben. Mit einem Laser lässt sich messen, wie dicht ihre Spuren liegen.",
+    einleitung: "Auf einer CD liegt die Datenspur als Spirale. Benachbarte Windungen haben überall denselben Abstand g. Ein roter Laserpointer wird senkrecht auf die CD gerichtet. Das zurückgeworfene Licht trifft auf einen Schirm, der parallel zur CD steht.",
+    material: [
+      { titel: "M 1 · Messung", inhalt: [
+        ["groessen", [["λ", "Wellenlänge des Laserpointers", "650 nm"], ["e", "Abstand CD – Schirm", "30,0 cm"], ["2 · a<sub>1</sub>", "Abstand der beiden Maxima 1. Ordnung", "26,6 cm"]]] ] }
+    ],
+    teile: [
+      { nr: "1", text: "[[Erkläre]], warum die CD wie ein optisches Gitter wirkt.",
+        tipp: "Was haben die Spuren einer CD mit den Spalten eines Gitters gemeinsam?",
+        ansatz: "Viele gleichartige Linien im gleichen Abstand g, jede wird zum Ausgangspunkt einer Elementarwelle.",
+        loesung: "Die Windungen der Spur liegen sehr dicht und alle im gleichen Abstand g. Jede Windung wirft Licht zurück und wird so zum Ausgangspunkt einer Elementarwelle. Wie beim Gitter verstärken sich die Wellen nur in den Richtungen, in denen der Gangunterschied benachbarter Windungen k · λ beträgt." },
+      { nr: "2", text: "[[Berechne]] den Spurabstand g aus M 1.",
+        tipp: "Erst den Winkel, dann g.",
+        ansatz: "a<sub>1</sub> = 13,3 cm, tan α<sub>1</sub> = {a<sub>1</sub>|e}, dann g · sin α<sub>1</sub> = λ (Formelsammlung S. 35).",
+        loesung: "tan α<sub>1</sub> = {13,3 cm|30,0 cm} ⇒ α<sub>1</sub> ≈ 23,9°. g = {λ|sin α<sub>1</sub>} = {650 nm|sin 23,9°} ≈ 1,60 µm" },
+      { nr: "3", text: "[[Bestimme]] die höchste Ordnung, die bei dieser Messung auftreten kann.",
+        tipp: "sin α<sub>k</sub> kann nicht größer als 1 werden.",
+        ansatz: "Weil sin α<sub>k</sub> ≤ 1 ist, gilt k ≤ {g|λ}.",
+        loesung: "{g|λ} = {1,60 µm|0,650 µm} ≈ 2,5. Die höchste Ordnung ist k = 2." },
+      { nr: "4", text: "Bei einer DVD liegen die Spuren nur 0,74 µm auseinander. [[Berechne]] den Winkel α<sub>1</sub> für denselben Laser und [[begründe]], warum bei einer DVD keine 2. Ordnung auftritt.",
+        tipp: "Gleiche Formel, kleineres g.",
+        ansatz: "sin α<sub>1</sub> = {λ|g}; für k = 2 wäre sin α<sub>2</sub> = {2λ|g}.",
+        loesung: "sin α<sub>1</sub> = {0,650 µm|0,74 µm} ≈ 0,88 ⇒ α<sub>1</sub> ≈ 61°. Für k = 2 wäre sin α<sub>2</sub> = {1,30 µm|0,74 µm} ≈ 1,76 > 1. Das ist unmöglich, es gibt keine 2. Ordnung." },
+      { nr: "5", text: "Statt mit dem Laser wird die CD mit weißem Licht beleuchtet. [[Beschreibe]], was du siehst, und [[begründe]] die Reihenfolge der Farben.",
+        tipp: "Jede Wellenlänge hat ihren eigenen Winkel.",
+        ansatz: "sin α<sub>1</sub> = {λ|g}: größeres λ, größerer Winkel.",
+        loesung: "In Richtung der direkten Spiegelung (0. Ordnung) bleibt das Licht weiß. Daneben entstehen Spektren in allen Regenbogenfarben. Violett (kleinstes λ) wird am wenigsten abgelenkt und liegt innen, rot (größtes λ) am stärksten und liegt außen." }
     ]}
 ];

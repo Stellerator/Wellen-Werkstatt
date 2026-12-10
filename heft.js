@@ -316,5 +316,147 @@ window.HEFT = [
     { id: "k5-beugung", v: "Wann wird eine Welle an einem Spalt stark gebeugt?", r: "Wenn die Spaltbreite d etwa so groß wie λ oder kleiner ist. Dann läuft dahinter fast eine Kreiswelle.", s: "beugung" },
     { id: "k5-knoten", v: "Zwei Erreger schwingen im Gleichtakt. Wo bleibt das Wasser in Ruhe?", r: "Auf Knotenlinien mit Δs = (2k − 1) · {λ|2}, k = 1, 2, 3, …", s: "kreisinterferenz" },
     { id: "k5-winkel", v: "Wie bestimmst du λ aus dem Muster zweier Erreger im Abstand g?", r: "Winkel α<sub>k</sub> der k. Knotenlinie zur Mittelsenkrechten messen, dann g · sin α<sub>k</sub> = (2k − 1) · {λ|2} (Formelsammlung S. 35)." }
+  ]},
+
+  /* ================================ Kapitel 6 ================================ */
+  { kap: "k6",
+  ichkann: [
+    "den Schwingkreis erklären und mit T = 2π · √(L · C) rechnen.",
+    "erklären, wie aus dem Schwingkreis der Hertz'sche Dipol wird.",
+    "Strom und Ladung im Dipol beschreiben und ℓ = λ/2 anwenden.",
+    "die EM-Welle beschreiben: E ⟂ B ⟂ Ausbreitung, kein Medium nötig.",
+    "Strahlung im elektromagnetischen Spektrum mit f und λ einordnen."
+  ],
+  abschnitte: [
+    { titel: "Der elektromagnetische Schwingkreis", inhalt: [
+      ["merke", "Ein Kondensator (Kapazität C) und eine Spule (Induktivität L) bilden einen <b>Schwingkreis</b>. Der geladene Kondensator entlädt sich über die Spule. Die Energie pendelt zwischen dem <b>elektrischen Feld</b> im Kondensator und dem <b>magnetischen Feld</b> in der Spule hin und her."],
+      ["skizze", "schwingkreis", "Links der Schwingkreis. Rechts vier Momente einer Periode: Die Energie steckt abwechselnd im elektrischen Feld (E) und im magnetischen Feld (B)."],
+      ["formel", "T = 2π · √(L · C)", "für die ungedämpfte Schwingung eines Schwingkreises (Thomson'sche Schwingungsgleichung).", { fs: 32 }],
+      ["nebenformel", "f = {1|2π · √(L · C)}", "für dieselbe Schwingung, wegen f = {1|T}."],
+      ["groessen", [["L", "Induktivität der Spule", "H (Henry)"], ["C", "Kapazität des Kondensators", "F (Farad)"], ["T", "Periodendauer", "s"], ["f", "Frequenz", "Hz"]]],
+      ["text", "Wie beim Federpendel: Die Ladung Q auf dem Kondensator entspricht der Auslenkung s, die Stromstärke I der Geschwindigkeit. Die Energie im elektrischen Feld entspricht der Spannenergie der Feder, die Energie im magnetischen Feld der Bewegungsenergie."],
+      ["beispiel", "Ein UKW-Radio hat eine Spule mit L = 0,10 µH. Welche Kapazität braucht der Drehkondensator, damit der Schwingkreis auf f = 100 MHz abgestimmt ist?", ["f = {1|2π · √(L · C)} nach C umstellen: C = {1|4π² · f² · L}", "C = {1|4π² · (100 · 10<sup>6</sup> Hz)² · 0,10 · 10<sup>−6</sup> H} ≈ 2,5 · 10<sup>−11</sup> F = 25 pF"]],
+      ["achtung", "Wegen der Wurzel: Wird C vervierfacht, verdoppelt sich T, und f halbiert sich. Wird C verdoppelt, wächst T nur um den Faktor √2 ≈ 1,4."]
+    ]},
+    { titel: "Vom Schwingkreis zum Dipol", inhalt: [
+      ["merke", "Ein geschlossener Schwingkreis strahlt fast keine Energie ab: Das elektrische Feld bleibt zwischen den Platten, das magnetische in der Spule, und das Bauteil ist winzig im Vergleich zu λ. Für eine hohe Frequenz müssen L und C klein werden. Am Ende bleibt nur ein gerader Stab, dessen Felder weit in den Raum greifen: der <b>Hertz'sche Dipol</b>."],
+      ["skizze", "aufbiegen", "Die Bauteile schrumpfen, der Kondensator wird aufgebogen. Beim Dipol reichen die elektrischen Feldlinien weit in den Raum."],
+      ["groessen", [["1,0 H · 10 µF", "Spule mit Eisenkern und Elko; Netzfrequenz; λ = 6000 km", "≈ 50 Hz"], ["1,0 mH · 10 nF", "flache Spule im Induktionskochfeld; λ = 6 km", "≈ 50 kHz"], ["1,0 µH · 1,0 nF", "Spule aus wenigen Windungen, etwa am Rand einer NFC-Karte; λ = 60 m", "≈ 5 MHz"], ["10 nH · 10 pF", "nur noch Draht (1 cm Draht hat etwa 10 nH); λ = 60 cm", "≈ 500 MHz"]]],
+      ["text", "Von oben nach unten steigt f um den Faktor 10<sup>7</sup>. Weil f ~ {1|√(L · C)} ist, muss L · C dafür um den Faktor (10<sup>7</sup>)² = 10<sup>14</sup> kleiner werden."],
+      ["text", "Die Zeilen zeigen Größenordnungen. Eine NFC-Karte arbeitet zum Beispiel mit 13,56 MHz, also in derselben Größenordnung wie die dritte Zeile."]
+    ]},
+    { titel: "Der Hertz'sche Dipol", inhalt: [
+      ["merke", "Im Dipol pendeln die Elektronen zwischen den Enden hin und her. An den Enden kann kein Strom weiterfließen: Dort hat der Strom einen <b>Knoten</b>, dort sammelt sich abwechselnd positive und negative Ladung. In der Mitte hat der Strom einen <b>Bauch</b>. Das ist eine stehende Welle auf dem Stab. Bei der Grundschwingung ist der Stab eine halbe Wellenlänge lang."],
+      ["skizze", "dipol", "Amplitude des Stroms (blau) und der Ladung (orange) längs des Dipols bei der Grundschwingung."],
+      ["formel", "f = {c|2ℓ}", "für die Grundschwingung eines Dipols der Länge ℓ; gleichbedeutend mit ℓ = {λ|2}.", { fs: 33 }],
+      ["text", "Das ist dieselbe Bedingung wie bei der Grundschwingung einer Saite mit zwei festen Enden (Kapitel 4). Ein Sender regt den Dipol zur Resonanz an, wenn er mit dessen Eigenfrequenz schwingt. Eine Empfangsantenne funktioniert umgekehrt: Die ankommende Welle regt die Elektronen im Stab zum Schwingen an."],
+      ["beispiel", "Eine Funk-Türklingel sendet mit f = 433 MHz. Wie lang muss ihr Dipol sein?", ["λ = {c|f} = {3,00 · 10<sup>8</sup> m/s|433 · 10<sup>6</sup> Hz} ≈ 0,69 m", "ℓ = {λ|2} ≈ 0,35 m = 35 cm"]],
+      ["achtung", "Der Dipol ist eine <b>halbe</b> Wellenlänge lang, nicht eine ganze."]
+    ]},
+    { titel: "Das Feld löst sich ab", inhalt: [
+      ["merke", "Zwischen den geladenen Enden des Dipols entsteht ein elektrisches Feld, um den Strom ein magnetisches Feld. Ein Feld breitet sich nur mit der Geschwindigkeit c aus. Wenn die Ladungen umpolen, kann das weiter entfernte Feld nicht mehr zurück: Die Feldlinien schnüren sich ab, schließen sich zu Ringen und laufen als <b>elektromagnetische Welle</b> fort."],
+      ["skizze", "abloesung", "Elektrische Feldlinien eines senkrechten Dipols in drei Momenten einer halben Periode."],
+      ["text", "Ein Dipol strahlt am stärksten senkrecht zu seinem Stab ab. In Richtung seiner Achse strahlt er nicht."],
+      ["achtung", "Die Elektronen verlassen den Stab nicht. Sie pendeln nur im Stab hin und her. Was sich ablöst und fortläuft, ist das Feld, und mit ihm die Energie."]
+    ]},
+    { titel: "Nahfeld und Fernfeld", inhalt: [
+      ["merke", "<b>Nahfeld</b> (Abstand viel kleiner als λ): Das elektrische Feld kommt von der Ladung an den Enden, das magnetische vom Strom im Stab. Ladung und Strom sind wie im Schwingkreis um T/4 verschoben, also auch E und B. Die Energie pendelt zwischen Dipol und Umgebung hin und her.<br><b>Fernfeld</b> (ab etwa λ/2): E und B schwingen im Gleichtakt. Die Welle trägt Energie fort."],
+      ["skizze", "nahfern", "E und B an einem festen Ort: links nahe am Dipol, rechts weit weg."],
+      ["text", "Warum verschwindet die Verschiebung? Die Feldanteile, die direkt an Ladung und Strom hängen, werden nach außen sehr schnell schwächer. Übrig bleibt der Anteil, in dem sich die Felder gegenseitig erzeugen. Seine beiden Felder haben dieselbe Ursache und kommen deshalb im Gleichtakt an. Bei λ/20 Abstand beträgt die Verschiebung noch fast T/4 (88°), bei λ/2 nur noch 2°."]
+    ]},
+    { titel: "Die elektromagnetische Welle", inhalt: [
+      ["merke", "In einer elektromagnetischen Welle schwingen ein elektrisches und ein magnetisches Feld. Im Fernfeld gilt: E ⟂ B, beide stehen senkrecht zur Ausbreitungsrichtung, sie schwingen im Gleichtakt. Die Welle ist eine <b>Querwelle</b> und braucht <b>kein Medium</b>: Sie läuft auch durch das Vakuum."],
+      ["skizze", "emwelle", "Momentbild einer elektromagnetischen Welle: E (blau) und B (orange) stehen senkrecht aufeinander und senkrecht zur Ausbreitungsrichtung."],
+      ["text", "Wie schnell läuft die Welle? Ein sich änderndes elektrisches Feld erzeugt ein magnetisches Feld, ein sich änderndes magnetisches Feld ein elektrisches. So erzeugen sich die beiden Felder gegenseitig immer weiter. Wie stark das geschieht, legen zwei Naturkonstanten fest, die du aus der Elektrizitätslehre kennst: die <b>elektrische Feldkonstante</b> ε<sub>0</sub> (sie steckt zum Beispiel in der Kapazität eines Plattenkondensators, C = ε<sub>0</sub> · {A|d}) und die <b>magnetische Feldkonstante</b> μ<sub>0</sub> (sie steckt in der Flussdichte einer langen Spule, B = μ<sub>0</sub> · {N · I|ℓ}). Aus ihnen allein folgt die Geschwindigkeit der Welle:"],
+      ["formel", "c = {1|√(ε<sub>0</sub> · μ<sub>0</sub>)}", "für elektromagnetische Wellen im Vakuum. c hängt weder von der Frequenz noch von der Amplitude ab, nur von den beiden Feldkonstanten.", { fs: 33 }],
+      ["groessen", [["c", "Ausbreitungsgeschwindigkeit im Vakuum", "m/s"], ["ε<sub>0</sub>", "elektrische Feldkonstante, 8,854 · 10<sup>−12</sup>", "A s / (V m)"], ["μ<sub>0</sub>", "magnetische Feldkonstante, 1,257 · 10<sup>−6</sup>", "V s / (A m)"]]],
+      ["merke", "James Clerk Maxwell sagte 1864 aus der Theorie der Felder elektromagnetische Wellen voraus und berechnete ihre Geschwindigkeit aus ε<sub>0</sub> und μ<sub>0</sub>. Heraus kam genau die gemessene Lichtgeschwindigkeit. Daraus schloss er: <b>Licht ist eine elektromagnetische Welle.</b> Heinrich Hertz wies die Wellen 1886 mit seinem Dipol nach."],
+      ["beispiel", "Berechne c aus den Feldkonstanten ε<sub>0</sub> = 8,854 · 10<sup>−12</sup> {A s|V m} und μ<sub>0</sub> = 1,257 · 10<sup>−6</sup> {V s|A m}.", ["c = {1|√(8,854 · 10<sup>−12</sup> · 1,257 · 10<sup>−6</sup>)} {m|s} ≈ 3,00 · 10<sup>8</sup> {m|s}"]],
+      ["merke", "Die Vakuumlichtgeschwindigkeit c ≈ 3,00 · 10<sup>8</sup> m/s ist eine <b>Grenzgeschwindigkeit</b>: Kein Körper und kein Signal ist schneller."],
+      ["formel", "c = λ · f", "für elektromagnetische Wellen genauso wie für mechanische. Im Vakuum ist c für alle Frequenzen gleich.", { fs: 22 }],
+      ["text", "Das elektrische Feld schwingt parallel zum Sendedipol: Die Welle ist <b>linear polarisiert</b>. Eine Empfangsantenne empfängt am besten, wenn sie parallel zum elektrischen Feld steht, steht sie senkrecht dazu, empfängt sie nichts."]
+    ]},
+    { titel: "Das elektromagnetische Spektrum", inhalt: [
+      ["merke", "Radiowellen, Mikrowellen, Infrarot, sichtbares Licht, Ultraviolett, Röntgen- und Gammastrahlung sind <b>elektromagnetische Wellen</b>. Sie unterscheiden sich nur in Frequenz und Wellenlänge. Je größer f, desto kleiner λ."],
+      ["skizze", "emspektrum", "Das elektromagnetische Spektrum, logarithmisch: Jeder Teilstrich ist ein Faktor 10. Sichtbares Licht ist nur ein schmaler Bereich."],
+      ["groessen", [["Netz", "Stromnetz; λ = 6000 km", "50 Hz"], ["Funkuhr", "Langwellensender bei Frankfurt; λ ≈ 3,9 km", "77,5 kHz"], ["UKW", "Radio; λ = 3,0 m", "100 MHz"], ["WLAN", "auch Mikrowellenherd (2,45 GHz); λ ≈ 12 cm", "2,4 GHz"], ["Licht", "von rot (780 nm) bis violett (380 nm)", "4 bis 8 · 10<sup>14</sup> Hz"], ["Röntgen", "λ ≈ 0,1 nm", "≈ 3 · 10<sup>18</sup> Hz"]]],
+      ["beispiel", "Ein roter Laserpointer leuchtet mit λ = 650 nm. Welche Frequenz hat das Licht?", ["f = {c|λ} = {3,00 · 10<sup>8</sup> m/s|650 · 10<sup>−9</sup> m} ≈ 4,6 · 10<sup>14</sup> Hz"]],
+      ["achtung", "Eine höhere Frequenz bedeutet nicht, dass die Welle schneller ist. Im Vakuum laufen alle elektromagnetischen Wellen mit c."]
+    ]}
+  ],
+  karten: [
+    { id: "k6-schwingkreis", v: "Was passiert mit der Energie in einem elektromagnetischen Schwingkreis?", r: "Sie pendelt zwischen dem elektrischen Feld im Kondensator und dem magnetischen Feld in der Spule.", s: "schwingkreis" },
+    { id: "k6-thomson", v: "Wie hängt die Periodendauer eines Schwingkreises von L und C ab?", r: "T = 2π · √(L · C) (Formelsammlung S. 32). Vierfaches C ergibt doppeltes T." },
+    { id: "k6-aufbiegen", v: "Wie wird aus einem Schwingkreis ein Hertz'scher Dipol?", r: "Für hohe f werden L und C kleiner: weniger Windungen, kleinere Platten, der Kondensator wird aufgebogen. Am Ende bleibt ein gerader Stab.", s: "aufbiegen" },
+    { id: "k6-dipol", v: "Wo hat der Strom im Dipol Knoten und Bauch, und wie lang ist der Dipol?", r: "Knoten an den Enden, Bauch in der Mitte. Grundschwingung: ℓ = {λ|2}, also f = {c|2ℓ} (Formelsammlung S. 33).", s: "dipol" },
+    { id: "k6-abloesung", v: "Was löst sich vom Dipol ab und läuft fort?", r: "Das elektromagnetische Feld (mit seiner Energie). Die Elektronen bleiben im Stab.", s: "abloesung" },
+    { id: "k6-welle", v: "Wie stehen E, B und die Ausbreitungsrichtung in einer elektromagnetischen Welle?", r: "Alle drei senkrecht zueinander. E und B schwingen im Gleichtakt. Querwelle, kein Medium nötig.", s: "emwelle" },
+    { id: "k6-c", v: "Wie groß ist c im Vakuum, und was ist daran besonders?", r: "c = {1|√(ε<sub>0</sub> · μ<sub>0</sub>)} ≈ 3,00 · 10<sup>8</sup> m/s (Formelsammlung S. 33). Gleich für alle Frequenzen, und nichts ist schneller." },
+    { id: "k6-spektrum", v: "Was unterscheidet Radiowellen, Licht und Röntgenstrahlung?", r: "Nur Frequenz und Wellenlänge. Alle sind elektromagnetische Wellen mit c = λ · f.", s: "emspektrum" }
+  ]},
+
+  /* ================================ Kapitel 7 ================================ */
+  { kap: "k7",
+  ichkann: [
+    "erklären, warum Interferenz zeigt, dass Licht eine Welle ist.",
+    "λ am Doppelspalt mit tan αₖ = aₖ/e und g · sin αₖ = k · λ bestimmen.",
+    "Doppelspalt und Gitter vergleichen und die höchste Ordnung berechnen.",
+    "das Spektrum am Gitter und Polarisation mit I = I₀ · cos² φ erklären."
+  ],
+  abschnitte: [
+    { titel: "Licht ist eine Welle", inhalt: [
+      ["merke", "Fällt Laserlicht auf zwei schmale Spalte, erscheint auf einem Schirm ein Muster aus hellen und dunklen Streifen. Dunkel wird es dort, wo Licht aus beiden Spalten ankommt und sich auslöscht. Auslöschen können sich nur Wellen: Licht ist eine <b>Welle</b>, genauer eine elektromagnetische Welle (Kapitel 6)."],
+      ["text", "Wie bei zwei Erregern in der Wellenwanne (Kapitel 5) braucht man dafür zwei Quellen, die im Gleichtakt schwingen. Eine Glühlampe sendet Licht vieler Wellenlängen aus, und ihre Atome strahlen unabhängig voneinander. Ein <b>Laser</b> sendet Licht einer einzigen Wellenlänge, dessen Wellenzüge lange im Gleichtakt bleiben. Fällt es auf zwei Spalte, werden diese zu zwei Quellen im Gleichtakt."],
+      ["achtung", "Nie in einen Laserstrahl blicken, auch nicht über einen Spiegel."]
+    ]},
+    { titel: "Interferenz am Doppelspalt", inhalt: [
+      ["merke", "Von jedem Spalt geht eine Elementarwelle aus. Auf dem Schirm ist es hell, wo die beiden Wellen mit dem Gangunterschied Δs = k · λ ankommen: Berg trifft auf Berg. Diese hellen Streifen heißen <b>Maxima</b>, k ist ihre <b>Ordnung</b>. Das Maximum 0. Ordnung liegt in der Mitte."],
+      ["skizze", "dspaltaufbau", "Laser, Doppelspalt mit Spaltabstand g, Schirm im Abstand e. Das k. Maximum liegt im Abstand aₖ vom Maximum 0. Ordnung."],
+      ["formel", "Δs = k · λ", "für helle Streifen (Maxima), k = 0, 1, 2, … (wie in Kapitel 3).", { fs: "35 (Doppelspalt)" }],
+      ["formel", "tan α<sub>k</sub> = {a<sub>k</sub>|e}", "für den Winkel zum k. Maximum, aus a<sub>k</sub> und e am Schirm gemessen. Das ist der 1. Schritt.", { fs: "35 (Doppelspalt)" }],
+      ["formel", "g · sin α<sub>k</sub> = k · λ", "für die Maxima am Doppelspalt und am Gitter. Das ist der 2. Schritt: λ aus dem Winkel.", { fs: "35 (Doppelspalt)" }],
+      ["groessen", [["g", "Spaltabstand (Mitte zu Mitte)", "m"], ["e", "Abstand Doppelspalt – Schirm", "m"], ["a<sub>k</sub>", "Abstand des k. Maximums vom Maximum 0. Ordnung", "m"], ["α<sub>k</sub>", "Winkel zum k. Maximum, zur Mittelsenkrechten gemessen", "°"], ["k", "Ordnung", "–"]]],
+      ["beispiel", "Ein roter Laser beleuchtet einen Doppelspalt mit g = 0,20 mm. Auf dem Schirm in e = 2,50 m Entfernung liegt das 1. Maximum a<sub>1</sub> = 8,1 mm neben der Mitte.", ["tan α<sub>1</sub> = {8,1 mm|2500 mm} ⇒ α<sub>1</sub> ≈ 0,186°", "λ = g · sin α<sub>1</sub> = 0,20 mm · sin 0,186° ≈ 6,5 · 10<sup>−7</sup> m = 650 nm"]],
+      ["achtung", "a<sub>k</sub> wird von der Mitte aus gemessen. Misst du vom 1. Maximum links bis zum 1. Maximum rechts, hast du 2 · a<sub>1</sub>."]
+    ]},
+    { titel: "Das optische Gitter", inhalt: [
+      ["merke", "Ein <b>optisches Gitter</b> hat sehr viele Spalte im gleichen Abstand g, der <b>Gitterkonstante</b>. Die Maxima liegen an denselben Stellen wie beim Doppelspalt mit demselben g. Sie sind aber viel heller und schärfer, dazwischen ist es fast überall dunkel. So lassen sich die Maxima genau ausmessen."],
+      ["skizze", "gittervergleich", "Helligkeit auf dem Schirm: oben Doppelspalt, unten Gitter mit gleichem g. Die Maxima liegen an denselben Stellen."],
+      ["nebenformel", "g = {1 mm|N}", "für ein Gitter mit N Spalten (Linien) pro Millimeter, wie es auf dem Gitter steht."],
+      ["text", "Es gilt dieselbe Formel g · sin α<sub>k</sub> = k · λ. Weil sin α<sub>k</sub> nicht größer als 1 werden kann, gibt es nur Ordnungen mit k ≤ {g|λ}."],
+      ["beispiel", "Ein grüner Laser (λ = 532 nm) fällt auf ein Gitter mit 600 Linien pro Millimeter. Der Schirm steht e = 1,00 m entfernt.", ["g = {1 mm|600} ≈ 1,667 µm", "sin α<sub>1</sub> = {λ|g} = {0,532 µm|1,667 µm} ≈ 0,319 ⇒ α<sub>1</sub> ≈ 18,6°", "a<sub>1</sub> = e · tan α<sub>1</sub> = 1,00 m · tan 18,6° ≈ 0,337 m", "höchste Ordnung: k ≤ {g|λ} ≈ 3,1, also k = 3"]],
+      ["achtung", "Beim Gitter sind die Winkel groß. Dann ist sin α ≠ tan α. Setzt du {a<sub>1</sub>|e} direkt für sin α ein, erhältst du im Beispiel 561 nm statt 532 nm. Deshalb immer erst α<sub>k</sub> über tan α<sub>k</sub> = {a<sub>k</sub>|e} bestimmen."]
+    ]},
+    { titel: "Weißes Licht am Gitter", inhalt: [
+      ["merke", "Weißes Licht enthält alle Wellenlängen von etwa 380 nm (violett) bis 780 nm (rot). Am Gitter hat jede Wellenlänge ihr eigenes Maximum: Je größer λ, desto größer α<sub>k</sub>. Jede Ordnung wird zu einem <b>Spektrum</b>, rot liegt außen, violett innen. Nur das Maximum 0. Ordnung bleibt weiß."],
+      ["skizze", "gitterweiss", "Weißes Licht am Gitter: In der Mitte weiß, daneben die Spektren 1. Ordnung, rot außen."],
+      ["beispiel", "Wie breit ist das Spektrum 1. Ordnung bei einem Gitter mit 600 Linien pro Millimeter?", ["violett: sin α = {0,380 µm|1,667 µm} ⇒ α ≈ 13,2°", "rot: sin α = {0,780 µm|1,667 µm} ⇒ α ≈ 27,9°"]],
+      ["text", "Eine CD zeigt Regenbogenfarben, weil ihre Spuren im Abstand von 1,6 µm wie ein Gitter wirken. Das Licht wird dort nicht durchgelassen, sondern zurückgeworfen, die Formel ist dieselbe."]
+    ]},
+    { titel: "Licht ist eine Querwelle", inhalt: [
+      ["merke", "Ein <b>Polarisationsfilter</b> lässt nur Licht durch, dessen elektrisches Feld in einer bestimmten Richtung schwingt. Dahinter ist das Licht <b>linear polarisiert</b>. Ein zweiter Filter, um den Winkel φ gedreht, lässt davon nur noch einen Teil durch. Bei φ = 90° bleibt es dunkel. Nur Querwellen lassen sich polarisieren (Kapitel 2): Licht ist eine <b>Querwelle</b>."],
+      ["skizze", "zweifilter", "Unpolarisiertes Licht, erster Filter, polarisiertes Licht, zweiter Filter um φ gedreht."],
+      ["formel", "I = I<sub>0</sub> · cos² φ", "für linear polarisiertes Licht der Intensität I<sub>0</sub> hinter einem Filter, der um φ gegen die Schwingungsrichtung gedreht ist.", { fs: 36 }],
+      ["beispiel", "Der zweite Filter ist um φ = 60° gegen den ersten gedreht. Welcher Anteil kommt durch?", ["I = I<sub>0</sub> · cos² 60° = I<sub>0</sub> · 0,5² = 0,25 · I<sub>0</sub>, also 25 %"]],
+      ["text", "Das passt zu Kapitel 6: In der elektromagnetischen Welle schwingt das elektrische Feld senkrecht zur Ausbreitungsrichtung. Sonnenbrillen mit Polarisationsfilter schlucken das Licht, das von Wasser oder nasser Straße gespiegelt wird, denn es ist überwiegend waagerecht polarisiert."],
+      ["achtung", "cos², nicht cos: Bei φ = 45° kommt die Hälfte durch, nicht 71 %."]
+    ]},
+    { titel: "Licht im Überblick: Strahl oder Welle?", inhalt: [
+      ["merke", "Im <b>Strahlenmodell</b> läuft Licht auf geraden Linien. Damit lassen sich Schatten, Reflexion und Brechung beschreiben, Beugung, Interferenz und Polarisation aber nicht. Das <b>Wellenmodell</b> erklärt alle fünf Eigenschaften. In der Tabelle steht rechts, welches Modell die Eigenschaft erfasst."],
+      ["groessen", [["Reflexion", "am Spiegel: Einfallswinkel = Reflexionswinkel", "Strahl und Welle"], ["Brechung", "schräg in Wasser oder Glas: Licht knickt zum Lot hin ab", "Strahl und Welle"], ["Beugung", "hinter einem sehr engen Spalt: Licht läuft in den Schattenraum", "nur Welle"], ["Interferenz", "Doppelspalt und Gitter: helle und dunkle Streifen", "nur Welle"], ["Polarisation", "zwei um 90° gedrehte Filter: dunkel", "nur Querwelle"]]],
+      ["text", "Dunkle Streifen am Doppelspalt entstehen dort, wo Licht aus beiden Spalten ankommt. Zwei Strahlen können sich nicht auslöschen, zwei Wellen schon (Abschnitt 7.1). Dass gekreuzte Filter alles Licht sperren, geht nur, wenn Licht quer zur Laufrichtung schwingt (Abschnitt 7.5)."],
+      ["text", "Reflexion und Brechung erklärt das Wellenmodell mit Elementarwellen, genau wie bei der Wasserwelle in Kapitel 5. Dort gehört zur Brechung zum Lot hin eine kleinere Ausbreitungsgeschwindigkeit. Das Wellenmodell sagt also voraus: In Wasser und Glas ist Licht langsamer als in Luft. Messungen bestätigen das, in Wasser ist c ≈ 2,25 · 10<sup>8</sup> m/s."],
+      ["achtung", "Das Strahlenmodell ist nicht falsch, sondern eine Vereinfachung. Es passt, solange Öffnungen und Hindernisse viel größer als die Wellenlänge sind, etwa bei Spiegeln, Linsen und Schatten. Weil λ bei Licht nur 380 nm bis 780 nm beträgt, zeigt sich die Welle erst an sehr engen Spalten und feinen Gittern."]
+    ]}
+  ],
+  karten: [
+    { id: "k7-welle", v: "Warum zeigt der Doppelspalt-Versuch, dass Licht eine Welle ist?", r: "Es gibt dunkle Stellen, an denen Licht aus beiden Spalten ankommt und sich auslöscht. Auslöschen können sich nur Wellen." },
+    { id: "k7-laser", v: "Warum nimmt man für den Doppelspalt einen Laser?", r: "Laserlicht hat eine einzige Wellenlänge, und seine Wellenzüge bleiben lange im Gleichtakt. So werden die beiden Spalte zu Quellen im Gleichtakt." },
+    { id: "k7-maxima", v: "Wie bestimmst du λ aus dem Muster eines Doppelspalts?", r: "Erst tan α<sub>k</sub> = {a<sub>k</sub>|e} (Winkel aus der Messung), dann g · sin α<sub>k</sub> = k · λ (Formelsammlung S. 35).", s: "dspaltaufbau" },
+    { id: "k7-gitter", v: "Was ändert sich, wenn du den Doppelspalt durch ein Gitter mit gleichem g ersetzt?", r: "Die Maxima bleiben an denselben Stellen, werden aber heller und viel schärfer. Dazwischen ist es fast dunkel.", s: "gittervergleich" },
+    { id: "k7-ordnung", v: "Wie viele Ordnungen kann ein Gitter höchstens zeigen?", r: "sin α<sub>k</sub> ≤ 1, also k ≤ {g|λ}. Die größte ganze Zahl darunter ist die höchste Ordnung." },
+    { id: "k7-weiss", v: "Was siehst du, wenn weißes Licht auf ein Gitter fällt?", r: "In der Mitte weiß (0. Ordnung), daneben Spektren: violett innen, rot außen, weil größeres λ einen größeren Winkel gibt.", s: "gitterweiss" },
+    { id: "k7-polar", v: "Zwei Polarisationsfilter sind um φ gegeneinander gedreht. Wie viel Licht kommt durch?", r: "I = I<sub>0</sub> · cos² φ (Formelsammlung S. 36): bei 0° alles, bei 45° die Hälfte, bei 90° nichts. Das zeigt: Licht ist eine Querwelle.", s: "zweifilter" },
+    { id: "k7-modell", v: "Welche Eigenschaften des Lichts erklärt erst das Wellenmodell, nicht schon das Strahlenmodell?", r: "Beugung, Interferenz (dunkle Streifen am Doppelspalt und Gitter) und Polarisation (Licht ist eine Querwelle). Reflexion und Brechung beschreibt schon das Strahlenmodell." }
   ]}
 ];

@@ -462,7 +462,9 @@ body.nachtwelt .theme{display:none}
 .fside .cv.hoch5{min-height:340px}
 .cv.zt6 canvas{border:1px solid #c9d3de;border-radius:12px;background:#fbfaf5}
 .plusseite .about .cv.zt6{min-height:0}
-.intro.plusseite:has(.cv.zt6){grid-template-columns:1fr}
+.intro.plusseite:has(.cv.zt6){grid-template-columns:1fr;grid-auto-rows:max-content;align-content:start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.intro.plusseite:has(.cv.zt6) .about{overflow:visible}
+.intro.plusseite:has(.cv.zt6) .about>*{flex-shrink:0}
 .zt6leg{font-size:14px;color:var(--muted);margin:2px 0 0;text-align:center}
 .zt6leg .l1{color:var(--ink)} .zt6leg .l2{color:#8d96a3} .zt6leg .l3{color:#d0503f} .zt6leg .l4{color:#3f7fe0}
 .viz .cv.gross5{flex:2.6 1 0;min-height:260px}
@@ -686,7 +688,7 @@ figure.hb.skizze figcaption{font-size:14px;line-height:1.4;color:#5d6675;margin:
 .iktab .iktief td{color:#7d8796;font-size:14.5px}
 .iktab .iktief td i{border-color:#aeb6c2}
 .ikfuss{font-size:13px;color:#7d8796;margin:12px 0 0}
-@media print{ .iktab{font-size:9.6pt;margin-top:3pt} .iktab td{padding:1.9pt 6pt;line-height:1.25} .iktab td i{width:11pt;height:11pt} .iktab thead th{padding:1pt 4pt} .iktab .ikkap th{padding:5pt 6pt 1.5pt;font-size:11pt} .ikblatt .hkopf{padding-bottom:5pt} .ikblatt .hkopf h2{font-size:17pt} .ikblatt .hknr{width:30pt;height:30pt;font-size:17pt} .ikfuss{margin-top:6pt} }
+@media print{ .iktab{font-size:8.9pt;margin-top:2pt} .iktab td{padding:.5pt 6pt;line-height:1.12} .iktab td i{width:11pt;height:11pt} .iktab thead th{padding:1pt 4pt} .iktab .ikkap th{padding:2.5pt 6pt .5pt;font-size:10pt} .iktab .iktief td{font-size:8.5pt} .ikblatt .hkopf{padding-bottom:5pt} .ikblatt .hkopf h2{font-size:17pt} .ikblatt .hknr{width:30pt;height:30pt;font-size:17pt} .ikfuss{margin-top:6pt} }
 /*HEFT-ENDE*/
 </style>
 </head>
@@ -1027,6 +1029,59 @@ const STECKBRIEFE = {
     check:{q:"Zwei Erreger im Gleichtakt sind g = 2,2 λ voneinander entfernt. Wie viele Knotenlinien gibt es?", o:["4","2","5"], h:"Welche Werte (2k − 1) · λ/2 sind kleiner als g? Jede Linie gibt es oberhalb und unterhalb der Mittelsenkrechten.",
       e:"λ/2 und 3λ/2 sind kleiner als g = 2,2 λ, 5λ/2 nicht mehr. Jede dieser Linien gibt es zweimal: 4 Knotenlinien."}}
 /*K5-ENDE*/
+/*K6-ANFANG*/  ,
+  emkreis:{titel:"Elektromagnetischer Schwingkreis", formel:"T = 2π · √(L · C)", viz:"emkreis",
+    text:"Ein geladener Kondensator (Kapazität C) entlädt sich über eine Spule (Induktivität L). Der Strom baut in der Spule ein magnetisches Feld auf. Ist der Kondensator leer, hält die Spule den Strom noch in Gang und lädt den Kondensator umgekehrt wieder auf. So pendelt die Energie zwischen dem <b>elektrischen Feld</b> im Kondensator und dem <b>magnetischen Feld</b> in der Spule. Verändere L und C und beobachte die Periodendauer.",
+    merke:"Thomson'sche Schwingungsgleichung: T = 2π · √(L · C) (Formelsammlung S. 32). Ist die Ladung maximal, fließt kein Strom. Fließt der größte Strom, ist der Kondensator leer.",
+    falle:"Wegen der Wurzel: Vierfaches C ergibt doppeltes T, nicht vierfaches. Doppeltes C ergibt nur √2 ≈ 1,4-faches T.",
+    praxis:"Ein Radio wird mit einem Drehkondensator abgestimmt: Mit C ändert sich die Frequenz, bei der der Schwingkreis mitschwingt. In einer Bankkarte mit NFC steckt ein Schwingkreis aus einer flachen Spule und einem Kondensator.",
+    check:{q:"Die Kapazität C wird vervierfacht, L bleibt gleich. Was passiert mit der Periodendauer T?", o:["T verdoppelt sich.","T vervierfacht sich.","T halbiert sich."], h:"In T = 2π · √(L · C) steht C unter der Wurzel.",
+      e:"T ~ √C. Aus 4 · C wird √4 = 2: Die Periodendauer verdoppelt sich, die Frequenz halbiert sich."}},
+  dipol:{titel:"Hertz'scher Dipol", formel:"f = c / (2ℓ)&emsp;also ℓ = λ/2", viz:"dipol",
+    text:"Macht man L und C immer kleiner, bleibt vom Schwingkreis ein gerader Stab übrig: der <b>Hertz'sche Dipol</b>. Ein Sender regt die Elektronen darin zum Hin- und Herschwingen an. An den Enden können sie nicht weiter: Dort hat der Strom einen <b>Knoten</b>, dort sammelt sich abwechselnd positive und negative Ladung. In der Mitte hat der Strom einen <b>Bauch</b>. Das ist eine stehende Welle wie auf einer Saite. Verändere die Frequenz des Senders und suche die Resonanz.",
+    merke:"Grundschwingung des Dipols: ℓ = λ/2, also f = c / (2ℓ) (Formelsammlung S. 33). Nur bei dieser Frequenz schwingt der Dipol stark.",
+    falle:"Der Dipol ist eine halbe Wellenlänge lang, nicht eine ganze. Und: Die Elektronen verlassen den Stab nicht, sie pendeln nur ein kleines Stück hin und her.",
+    praxis:"Eine Funk-Türklingel mit 433 MHz hat λ ≈ 69 cm, ihr Dipol ist also etwa 35 cm lang. WLAN-Antennen (2,4 GHz) sind nur etwa 6 cm lang.",
+    check:{q:"Ein Dipol ist 0,50 m lang. Für welche Wellenlänge ist er gebaut?", o:["1,0 m","0,50 m","0,25 m"], h:"Bei der Grundschwingung ist der Dipol eine halbe Wellenlänge lang.",
+      e:"ℓ = λ/2, also λ = 2ℓ = 1,0 m. Dazu gehört f = c / λ = 300 MHz."}},
+  emwelle:{titel:"Elektromagnetische Welle", formel:"c = 1/√(ε₀ · μ₀) ≈ 3,00 · 10⁸ m/s", viz:"emwelle",
+    text:"Die Felder des Dipols lösen sich ab und laufen als <b>elektromagnetische Welle</b> fort. „Feldlinien“ zeigt das berechnete elektrische Feld eines Dipols: Nahe am Stab schnüren sich die Linien ab und laufen als geschlossene Ringe nach außen. Unter „Nah und fern“ misst eine Sonde E und B: Im <b>Nahfeld</b> sind sie um T/4 verschoben, im <b>Fernfeld</b> schwingen sie im Gleichtakt. Unter „Welle“ siehst du das Fernfeld und kannst eine Empfangsantenne drehen.",
+    merke:"Im Fernfeld gilt: E ⟂ B, beide ⟂ zur Ausbreitungsrichtung, im Gleichtakt. Die Welle ist eine Querwelle und braucht kein Medium. c = 1/√(ε₀ · μ₀) (Formelsammlung S. 33) ist für alle Frequenzen gleich, und nichts ist schneller.",
+    falle:"Im Nahfeld sind E und B nicht im Gleichtakt. Das bekannte Bild mit E und B im Gleichtakt gilt erst ab etwa λ/2 Abstand.",
+    praxis:"Das E-Feld schwingt parallel zum Sendedipol: Die Welle ist linear polarisiert. Eine Empfangsantenne quer zum E-Feld empfängt nichts. Maxwell berechnete c aus ε₀ und μ₀ und erhielt die Lichtgeschwindigkeit: Licht ist eine elektromagnetische Welle.",
+    check:{q:"Was braucht eine elektromagnetische Welle, um sich auszubreiten?", o:["Nichts: Sie läuft auch durch das Vakuum.","Luft oder ein anderes Gas","einen Leiter, zum Beispiel einen Draht"], h:"Wie kommt das Licht der Sonne zur Erde?",
+      e:"Die Felder erzeugen sich gegenseitig, dafür braucht es keine Teilchen. Deshalb kommt das Licht der Sonne durch den leeren Weltraum zu uns."}},
+  spektrum:{titel:"Elektromagnetisches Spektrum", formel:"c = λ · f", viz:"spektrum",
+    text:"Radiowellen, Mikrowellen, Infrarot, Licht, Ultraviolett, Röntgen- und Gammastrahlung sind alle elektromagnetische Wellen. Sie laufen im Vakuum gleich schnell und unterscheiden sich nur in f und λ. Weil c = λ · f fest ist, gehört zu jeder Frequenz genau eine Wellenlänge. Zieh den Zeiger über das Lineal oder wähle ein Beispiel. Jeder Teilstrich ist ein Faktor 10.",
+    merke:"Je größer f, desto kleiner λ. Sichtbares Licht ist nur ein schmaler Bereich von 780 nm (rot) bis 380 nm (violett).",
+    falle:"Eine höhere Frequenz bedeutet nicht, dass die Welle schneller ist. Röntgenstrahlung und Radiowellen laufen im Vakuum beide mit c.",
+    praxis:"UKW-Radio: 100 MHz, λ = 3 m. WLAN und Mikrowellenherd: etwa 2,4 GHz, λ ≈ 12 cm. Roter Laser: 650 nm, f ≈ 4,6 · 10¹⁴ Hz.",
+    check:{q:"Welche Welle ist im Vakuum schneller: Röntgenstrahlung oder Radiowellen?", o:["Beide sind gleich schnell.","Röntgenstrahlung","Radiowellen"], h:"Was haben alle elektromagnetischen Wellen gemeinsam?",
+      e:"Alle elektromagnetischen Wellen laufen im Vakuum mit c ≈ 3,00 · 10⁸ m/s. Sie unterscheiden sich nur in f und λ."}}
+/*K6-ENDE*/
+/*K7-ANFANG*/  ,
+  dspalt:{titel:"Interferenz am Doppelspalt", formel:"tan αₖ = aₖ / e&emsp;g · sin αₖ = k · λ", viz:"dspalt",
+    text:"Laserlicht fällt auf zwei schmale Spalte im Abstand g. Jeder Spalt sendet eine Elementarwelle aus. Auf dem Schirm im Abstand e ist es hell, wo die Wellen mit dem Gangunterschied Δs = k · λ ankommen. Das Muster aus hellen und dunklen Streifen zeigt: Licht ist eine <b>Welle</b>. Verändere λ, g und e und beobachte den Abstand a₁ des ersten Maximums von der Mitte.",
+    merke:"Erst den Winkel aus der Messung: tan αₖ = aₖ / e. Dann die Wellenlänge: g · sin αₖ = k · λ (Formelsammlung S. 35).",
+    falle:"aₖ wird von der Mitte (0. Ordnung) aus gemessen. Der Abstand vom linken zum rechten 1. Maximum ist 2 · a₁.",
+    praxis:"Thomas Young zeigte 1802 mit diesem Versuch, dass Licht eine Welle ist. Mit einem Laser und einem Doppelspalt lässt sich λ auf wenige Nanometer genau bestimmen.",
+    check:{q:"Du nimmst statt des roten einen blauen Laser. Wie ändert sich das Muster?", o:["Die Maxima rücken zusammen.","Die Maxima rücken auseinander.","Es ändert sich nur die Farbe."], h:"Blaues Licht hat eine kleinere Wellenlänge als rotes.",
+      e:"Kleineres λ heißt nach g · sin αₖ = k · λ kleinere Winkel: Die Maxima rücken zusammen."}},
+  gitter:{titel:"Das optische Gitter", formel:"g · sin αₖ = k · λ&emsp;g = 1 mm / N", viz:"gitter",
+    text:"Ein Gitter hat sehr viele Spalte im Abstand g. Erhöhe die Zahl der Spalte: Die Maxima bleiben an ihrem Platz, werden aber schmal und hell, dazwischen wird es dunkel. Schalte auf weißes Licht: Jede Wellenlänge hat ihr eigenes Maximum, es entstehen Spektren.",
+    merke:"Gleiche Formel wie beim Doppelspalt. Weil sin αₖ ≤ 1 ist, gibt es nur Ordnungen mit k ≤ g/λ. Rot wird stärker abgelenkt als violett.",
+    falle:"Beim Gitter sind die Winkel groß, dann ist sin α deutlich kleiner als tan α. Immer erst α über tan α = a/e bestimmen, dann sin α bilden.",
+    praxis:"Spektrometer zerlegen Licht mit einem Gitter in seine Farben. Auch eine CD schillert bunt: Ihre Spuren liegen 1,6 µm auseinander und wirken wie ein Gitter.",
+    check:{q:"Du ersetzt einen Doppelspalt durch ein Gitter mit derselben Gitterkonstante g. Was passiert mit den Maxima?", o:["Sie bleiben an derselben Stelle, werden aber schärfer.","Sie rücken zusammen.","Sie rücken auseinander."], h:"Hängt g · sin αₖ = k · λ von der Zahl der Spalte ab?",
+      e:"Die Lage hängt nur von g und λ ab. Mit vielen Spalten löschen sich die Wellen neben den Maxima fast überall aus: Die Maxima werden schmal und hell."}},
+  polfilter:{titel:"Polarisation von Licht", formel:"I = I₀ · cos² φ", viz:"polfilter",
+    text:"Ein Polarisationsfilter lässt nur Licht durch, dessen elektrisches Feld in einer Richtung schwingt. Dreh den zweiten Filter: Nur der Anteil des Feldes längs seiner Durchlassrichtung kommt durch, die Amplitude ist E₀ · cos φ. Die Intensität geht mit dem Quadrat der Amplitude: I = I₀ · cos² φ.",
+    merke:"I = I₀ · cos² φ (Formelsammlung S. 36). Bei φ = 90° kommt nichts durch. Nur Querwellen lassen sich polarisieren: Licht ist eine Querwelle.",
+    falle:"cos², nicht cos: Bei φ = 45° kommt die Hälfte durch, nicht 71 %. I₀ ist die Intensität hinter dem ersten Filter.",
+    praxis:"Sonnenbrillen mit Polarisationsfilter dämpfen Licht, das von Wasser oder nasser Straße gespiegelt wird, denn es ist überwiegend waagerecht polarisiert. In LCD-Bildschirmen steuern Polarisationsfilter die Helligkeit jedes Bildpunkts.",
+    check:{q:"Zwei Polarisationsfilter sind um 45° gegeneinander gedreht. Welcher Anteil von I₀ kommt durch?", o:["50 %","71 %","0 %"], h:"I = I₀ · cos² φ und cos 45° ≈ 0,71.",
+      e:"cos² 45° = 0,71² = 0,5. Es kommt die Hälfte durch. 71 % wäre die Amplitude des elektrischen Feldes, nicht die Intensität."}}
+/*K7-ENDE*/
 };
 
 const KAPITEL = [
@@ -1044,6 +1099,14 @@ const KAPITEL = [
   {id:"k5", nr:5, titel:"Wellen in der Fläche", untertitel:"Wellenwanne, Huygens, Reflexion, Brechung, Beugung, Interferenz", freigegeben:true,
    steckbriefe:["flaeche","huygens","reflex2","brechung","beugung","interf2"], challenges:["wohin","ecke","karte"], plus:["huyzeichnen"]}
 /*K5-ENDE*/
+/*K6-ANFANG*/  ,
+  {id:"k6", nr:6, titel:"Elektromagnetische Wellen", untertitel:"Schwingkreis, Hertz'scher Dipol, elektromagnetische Welle, Spektrum", freigegeben:true,
+   steckbriefe:["emkreis","dipol","emwelle","spektrum"], challenges:["thomson","antenne"], plus:["mikro"]}
+/*K6-ENDE*/
+/*K7-ANFANG*/  ,
+  {id:"k7", nr:7, titel:"Licht als Welle", untertitel:"Doppelspalt, Gitter, Spektrum, Polarisation", freigegeben:true,
+   steckbriefe:["dspalt","gitter","polfilter"], challenges:["laser"]}
+/*K7-ENDE*/
 ];
 
 const PRO_LEVEL = 5, HUERDE = 4;   // 5 Aufgaben, bestanden mit 4 Treffern im ersten Versuch
@@ -1541,6 +1604,17 @@ const VIZ = {
   beugung(side){ viz5Beug(side); },
   interf2(side){ viz5Interf(side); }
 /*K5-ENDE*/
+/*K6-ANFANG*/  ,
+  emkreis(side){ viz6Kreis(side); },
+  dipol(side){ viz6Dipol(side); },
+  emwelle(side){ viz6Welle(side); },
+  spektrum(side){ viz6Spektrum(side); }
+/*K6-ENDE*/
+/*K7-ANFANG*/  ,
+  dspalt(side){ vizK7Spalt(side); },
+  gitter(side){ vizK7Gitter(side); },
+  polfilter(side){ vizK7Pol(side); }
+/*K7-ENDE*/
 };
 
 /* =====================================================================
@@ -3617,9 +3691,17 @@ function fronten6(T,k,tau){ if(tau<=1e-9) return []; const key=k+":"+tau.toFixed
 // Zentren auf einer Front (Abstand sp), mit Ausbreitungsrichtung aus dem Gefälle von D
 function zentren6(T,tau,sp=1.25){ const S=T.S, im=p=>p[0]>-.01&&p[0]<ZT6.W+.01&&p[1]>-.01&&p[1]<ZT6.H+.01, out=[];
   if(tau<=1e-9){ if(S.q.typ==="p") return [{p:S.q.S,voll:true}]; const ab=sub6(S.q.B,S.q.A), m=Math.max(1,Math.round(len6(ab)/sp)); for(let i=0;i<=m;i++){ const p=[S.q.A[0]+ab[0]*i/m,S.q.A[1]+ab[1]*i/m]; if(im(p)) out.push({p,dir:S.q.n}); } return out; }
-  T.F.forEach((F,k)=>fronten6(T,k,tau).forEach(line=>{ let acc=sp/2; for(let i=1;i<line.length;i++){ const a=line[i-1], b=line[i], l=dist6(a,b); while(acc<=l){ const u=acc/l, p=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]; if(im(p)) out.push({p,k}); acc+=sp; } acc-=l; } }));
+  let best=-1; T.F.forEach((F,k)=>fronten6(T,k,tau).forEach(line=>{ const P=ordnen6(line), L=[0]; for(let i=1;i<P.length;i++) L.push(L[i-1]+dist6(P[i-1],P[i])); const Lg=L[L.length-1]; if(!(Lg>1e-6)) return;
+    const zu=dist6(P[0],P[P.length-1])<1e-6, n=Math.floor(Lg/2/sp+1e-9); let i=1;   /* Zentren symmetrisch zur Mitte des Frontstücks: gleiche Lage in jedem Schritt */
+    for(let j=-n;j<=n;j++){ const sj=Lg/2+j*sp; if(zu&&j===n&&sj>=Lg-1e-6) continue; while(i<P.length-1&&L[i]<sj) i++; const a=P[i-1], b=P[i], l=L[i]-L[i-1], u=l>0?(sj-L[i-1])/l:0, p=[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+      if(im(p)){ const z={p,k}; if(j===0&&Lg>best){ out.forEach(q=>delete q.mitte); z.mitte=true; best=Lg; } out.push(z); } } }));
   out.forEach(z=>{ if(z.k===undefined) return; const f=T.F[z.k].fn, h=.04, gx=f([z.p[0]+h,z.p[1]])-f([z.p[0]-h,z.p[1]]), gy=f([z.p[0],z.p[1]+h])-f([z.p[0],z.p[1]-h]), g=Math.hypot(gx,gy); z.dir=isFinite(g)&&g>0?[gx/g,gy/g]:null; });
   return out; }
+// Linienzug mit fester Lage: geschlossene Fronten beginnen links (Mitte also rechts, in Laufrichtung) und laufen im Uhrzeigersinn, offene beginnen am oberen (bei gleicher Höhe linken) Ende
+function ordnen6(line){ let P=line.slice(); const n=P.length; if(n<3) return P;
+  if(dist6(P[0],P[n-1])<1e-6){ P.pop(); const cy=P.reduce((m,p)=>m+p[1],0)/P.length; let i0=0; P.forEach((p,i)=>{ if(p[0]<P[i0][0]-1e-6||(Math.abs(p[0]-P[i0][0])<=1e-6&&Math.abs(p[1]-cy)<Math.abs(P[i0][1]-cy))) i0=i; }); P=P.slice(i0).concat(P.slice(0,i0));
+    let A=0; for(let i=0;i<P.length;i++){ const a=P[i], b=P[(i+1)%P.length]; A+=a[0]*b[1]-b[0]*a[1]; } if(A<0) P=[P[0]].concat(P.slice(1).reverse()); P.push(P[0]); return P; }
+  const a=P[0], b=P[n-1]; if(a[1]>b[1]+1e-6||(Math.abs(a[1]-b[1])<=1e-6&&a[0]>b[0])) P.reverse(); return P; }
 // älteste Front, die noch sichtbar weiterläuft: an ihr wird konstruiert
 function leit6(T){ for(const e of T.emits.slice().sort((a,b)=>a-b)){ const t1=tau6(T,e,T.t+1); if(t1>ZT6.MAX) continue; if(tau6(T,e)<=1e-9||T.F.some((F,k)=>fronten6(T,k,t1).length)) return e; } return null; }
 /* ---------- Zeichnen wie auf Papier ---------- */
@@ -3647,7 +3729,7 @@ function ztMalen6(st,T,o={}){ const {ctx}=st, V=ztV6(st), S=T.S; ztPapier6(st,V)
   T.emits.forEach(e=>{ const tau=tau6(T,e); if(tau<=1e-9||tau>ZT6.MAX) return; T.F.forEach((F,k)=>fronten6(T,k,tau).forEach(l=>zug6(ctx,V,l,BL6,1.9))); });
   if(o.extra) o.extra.forEach(f=>f(ctx,V));
   const sc=o.schritt; if(sc){ const u=sc.u, a=klemm((u-.12)/.5,0,1), b=klemm((u-.66)/.3,0,1);
-    let spitze=null; sc.z.forEach((z,i)=>{ if(u<.12&&i/sc.z.length>u/.12) return; const r=T.Dt*S.cAt(z.p); if(a>0){ const sp=kreis6(ctx,V,T,z,r,a,ZI6,1.2); if(i===Math.floor(sc.z.length/2)) spitze=[z.p,sp]; } });
+    let spitze=null; sc.z.forEach((z,i)=>{ if(u<.12&&i/sc.z.length>u/.12) return; const r=T.Dt*S.cAt(z.p); if(a>0){ const sp=kreis6(ctx,V,T,z,r,a,ZI6,1.2); if(z.mitte||(!sc.z.some(q=>q.mitte)&&i===Math.floor(sc.z.length/2))) spitze=[z.p,sp]; } });
     sc.z.forEach(z=>punkt6(ctx,V,z.p,ROT6,2.4));
     if(b>0) T.F.forEach((F,k)=>fronten6(T,k,sc.tauNeu).forEach(l=>zug6(ctx,V,l,BLAU6,2.4,b)));
     if(spitze&&a>0&&a<1) zirkel6(ctx,V,spitze[0],spitze[1]); }
@@ -3674,7 +3756,7 @@ function zeichentischViz(host){ let id="frei", typ="l", spielt=false, anim=null,
   knopf("Δt weiter",()=>schritt(),"btn");
   const bp=knopf("▶ Abspielen",()=>{ spielt=!spielt; bp.textContent=spielt?"❚❚ Anhalten":"▶ Abspielen"; if(spielt) schritt(); });
   knopf("Neues Blatt",()=>{ neu(); });
-  host.append(r1,r2,r3); const cv=mkcv(host,"zt6"); cv.style.cssText="flex:none;width:min(100%,100vh);aspect-ratio:3/2;margin:0 auto"; const st=canvasFill(cv);
+  host.append(r1,r2,r3); const cv=mkcv(host,"zt6"); cv.style.cssText="flex:none;width:min(100%,100vh);height:auto;aspect-ratio:3/2;margin:0 auto"; const st=canvasFill(cv);
   host.appendChild(el("p",{class:"zt6leg"},`<b class="l1">Bleistift</b>: Wellenfronten · <b class="l2">grau</b>: Zirkelkreise mit Radius c · Δt · <b class="l3">rot</b>: Zentren · <b class="l4">blau</b>: neue Front (Einhüllende)`)); st.c._tisch=()=>T;
   loop(now=>{ if(anim){ if(anim.t0===null) anim.t0=now; const u=(now-anim.t0)*tempo/1.7;
       if(u>=1){ T.alt=anim.z; T.t++; T.emits=T.emits.filter(e=>tau6(T,e)<=ZT6.MAX+2); if(T.takt&&T.t-Math.max(-99,...T.emits)>=2) T.emits.push(T.t); anim=null; if(spielt) schritt(); } }
@@ -3786,6 +3868,465 @@ Object.assign(PLUS4,{huyzeichnen:{titel:"Huygens-Zeichentisch", kurz:"Mit Zirkel
           {name:"Doppelspalt und Fragen",info:"Berg auf Berg, Berg auf Tal und Fragen zur Konstruktion.",make:zeichL3}]}});
 
 /*K5-ENDE*/
+/*K6-ANFANG*/
+/* =====================================================================
+   KAPITEL 6 · Elektromagnetische Wellen (Schwingkreis, Hertz'scher Dipol, Nah- und Fernfeld, Spektrum)
+   Schreibweise wie in der Formelsammlung: T = 2π · √(L · C) (S. 32), f = c / (2ℓ) und c = 1/√(ε₀ · μ₀) (S. 33).
+   Die Kapitel 1 bis 5 benutzen nichts davon.
+   ===================================================================== */
+const CK6=3e8;
+// Zahl mit Vorsatz, zwei bis drei gültige Ziffern: 25 pF, 2,5 µH, 50 Hz, 127 pF
+function siK6(v,u){ const P=[[1e9,"G"],[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"],[1e-12,"p"]], a=Math.abs(v);
+  let [f,p]=P.find(([f])=>a>=f*.9995)||P[P.length-1]; let x=v/f; if(Math.abs(x)>=999.5&&f<1e9){ const k=P.findIndex(q=>q[0]===f)-1; [f,p]=P[k]; x=v/f; }
+  return fmt(x.toFixed(Math.abs(x)>=9.95?0:1))+" "+p+u; }
+// Länge: ab 1 m in m, sonst in cm
+const lenK6=m=>m>=.995?fmt(m.toFixed(m>=9.95?0:1))+" m":fmt((m*100).toFixed(m*100>=9.95?0:1))+" cm";
+// a · 10^b mit zwei gültigen Ziffern
+function sciK6(v,u){ const e=Math.floor(Math.log10(Math.abs(v))+1e-9), m=v/Math.pow(10,e); const hoch=String(e).split("").map(z=>"⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(z)]||"⁻").join("");
+  return fmt(m.toFixed(1))+" · 10"+hoch+(u?" "+u:""); }
+const degK6=v=>Math.round(v*180/Math.PI);
+
+/* ---------- Steckbrief 1 · Schwingkreis: Ladung, Strom, Energie in E- und B-Feld ---------- */
+function kreisBildK6(st,q,i,o={}){ const {ctx,w,h}=st, xa=w*.14, xb=w*.46, ya=h*.13, yb=h*.74, ym=(ya+yb)/2, pw=Math.min(56,w*.1), sp=9;
+  ctx.strokeStyle=B3.metall; ctx.lineWidth=3; ctx.lineJoin="round";
+  ctx.beginPath(); ctx.moveTo(xa,ym-sp); ctx.lineTo(xa,ya); ctx.lineTo(xb,ya); ctx.lineTo(xb,ym-48); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xb,ym+48); ctx.lineTo(xb,yb); ctx.lineTo(xa,yb); ctx.lineTo(xa,ym+sp); ctx.stroke();
+  ctx.save(); ctx.globalAlpha=.65*i*i; const g=ctx.createRadialGradient(xb,ym,4,xb,ym,70); g.addColorStop(0,B3.b); g.addColorStop(1,"rgba(255,116,102,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(xb+6,ym,46,76,0,0,TAU); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(xb,ym-48); for(let k=0;k<6;k++) ctx.arc(xb,ym-48+k*16+8,8,-Math.PI/2,Math.PI/2); ctx.strokeStyle=B3.metall; ctx.lineWidth=3; ctx.stroke();
+  const pl=(y,v)=>{ ctx.fillStyle=v>.05?B3.b:v<-.05?B3.a:B3.metall; ctx.fillRect(xa-pw/2,y-3,pw,6); if(Math.abs(v)>.12) label(ctx,v>0?"+ +":"− −",xa,y+(y<ym?-10:22),v>0?B3.b:B3.a,"center",700,15); };
+  pl(ym-sp,q); pl(ym+sp,-q);
+  if(Math.abs(q)>.08){ ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(q)*1.3); [-pw/3,0,pw/3].forEach(dx=>arrow(ctx,xa+dx,q>0?ym-sp+4:ym+sp-4,xa+dx,q>0?ym+sp-2:ym-sp+2,B3.a,2)); ctx.restore(); }
+  if(Math.abs(i)>.08){ const s=Math.sign(i), L=18+16*Math.abs(i), xm=(xa+xb)/2; ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(i)*1.4); arrow(ctx,xm-s*L/2,ya,xm+s*L/2,ya,B3.mark,3); arrow(ctx,xm+s*L/2,yb,xm-s*L/2,yb,B3.mark,3); ctx.restore(); }
+  label(ctx,"C",xa-pw/2-10,ym+5,B3.txt,"right",700,15); label(ctx,"L",xb+30,ym-52,B3.txt,"left",700,15);
+  if(o.balken!==false){ const by=yb, H=yb-ya-20, bw=Math.min(34,w*.06), x1=w*.64, x2=w*.8;
+    ctx.fillStyle="rgba(150,180,220,.12)"; ctx.fillRect(x1,by-H,bw,H); ctx.fillRect(x2,by-H,bw,H);
+    ctx.fillStyle=B3.a; ctx.fillRect(x1,by-H*q*q,bw,H*q*q); ctx.fillStyle=B3.b; ctx.fillRect(x2,by-H*i*i,bw,H*i*i);
+    label(ctx,"E-Feld",x1+bw/2,by+18,B3.a,"center",700,12); label(ctx,"B-Feld",x2+bw/2,by+18,B3.b,"center",700,12); label(ctx,"Energie",(x1+x2+bw)/2,ya-2,B3.dim,"center",700,12); } }
+function viz6Kreis(side){ let lf=1, cf=1, ph=0, tl=null;
+  regler5(side,{name:"Induktivität",min:1,max:4,step:1,wert:1,txt:v=>`L = ${v} · L₀`,bei:v=>{ lf=v; }});
+  regler5(side,{name:"Kapazität",min:1,max:4,step:1,wert:1,txt:v=>`C = ${v} · C₀`,bei:v=>{ cf=v; }});
+  const U=uhr4(side), st=canvasFill(mkcv(side,"b3 hoch"));
+  szene4(st,U,t=>{ const T=2.4*Math.sqrt(lf*cf); if(tl===null) tl=t; ph+=Math.max(0,t-tl)*TAU/T; tl=t;
+    buehne(st); kreisBildK6(st,Math.cos(ph),Math.sin(ph)); const {ctx,w,h}=st, k=Math.sqrt(lf*cf);
+    schild5(ctx,`T = 2π · √(L · C) = ${k===1?"T₀":fmt(+k.toFixed(2))+" · T₀"}`,w/2,h-12,B3.mark,13,"center");
+    legende3(st,[["Strom",B3.mark,0]]); }); }
+
+/* ---------- Steckbrief 2 · Dipol: Elektronen pendeln, stehende Welle des Stroms, Resonanz ---------- */
+function dipolBildK6(st,o){ const {ctx,w,h}=st, x0=w*.1, x1=w*.9, y=o.y||h*.42, L=x1-x0, s=Math.sin(o.ph), c=Math.cos(o.ph), A=o.amp===undefined?1:o.amp, U=u=>x0+u*L;
+  if(o.huelle){ const pI=[],pQ=[]; for(let k=0;k<=80;k++){ const u=k/80; pI.push([U(u),y-56*A*Math.sin(Math.PI*u)]); pQ.push([U(u),y+48*A*Math.abs(Math.cos(Math.PI*u))]); }
+    strich(ctx,pI,B3.a,2.4,[7,5],.9); strich(ctx,pQ,B3.b,2.4,[7,5],.9); label(ctx,"Strom",U(.5),y-62*A-6,B3.a,"center",700,12); label(ctx,"Ladung",U(.08),y+48*A+18,B3.b,"left",700,12); }
+  ctx.strokeStyle=B3.metall; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(U(.49),y); ctx.moveTo(U(.51),y); ctx.lineTo(x1,y); ctx.stroke(); ctx.lineCap="butt";
+  if(o.sender!==false){ ctx.strokeStyle=B3.dim; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(U(.49),y); ctx.lineTo(U(.49),y+34); ctx.moveTo(U(.51),y); ctx.lineTo(U(.51),y+34); ctx.stroke();
+    ctx.beginPath(); ctx.arc(U(.5),y+46,12,0,TAU); ctx.stroke(); label(ctx,"~",U(.5),y+52,B3.dim,"center",700,16); label(ctx,"Sender",U(.5)+20,y+51,B3.dim,"left",600,11); }
+  const qe=A*s;   // Ladung am rechten Ende (links umgekehrt)
+  [[x0,-qe],[x1,qe]].forEach(([x,q])=>{ if(Math.abs(q)<.05) return; ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(q)); const g=ctx.createRadialGradient(x,y,2,x,y,26); g.addColorStop(0,q>0?B3.b:B3.a); g.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,26,0,TAU); ctx.fill(); ctx.restore();
+    label(ctx,q>0?"+":"−",x,y-16,q>0?B3.b:B3.a,"center",800,17); });
+  if(o.elek){ ctx.fillStyle="#9fd0ff"; for(let k=1;k<36;k++){ const u=k/36, dx=-.03*L*A*Math.sin(Math.PI*u)*c; ctx.beginPath(); ctx.arc(U(u)+dx,y+(k%2?-1.5:1.5),2.3,0,TAU); ctx.fill(); } }
+  if(o.strom){ for(const u of [.2,.35,.65,.8]){ const v=A*Math.sin(Math.PI*u)*c; if(Math.abs(v)<.1) continue; ctx.save(); ctx.globalAlpha=Math.min(1,Math.abs(v)*1.3); arrow(ctx,U(u)-v*16,y-14,U(u)+v*16,y-14,B3.mark,2.4); ctx.restore(); } }
+  return {x0,x1,y,U}; }
+function viz6Dipol(side){ let art="elek", r=1; const row=el("div",{class:"k3row"}); side.appendChild(row);
+  seg5(row,[["elek","Elektronen"],["sl","Strom und Ladung"]],()=>art,v=>{ art=v; });
+  regler5(side,{name:"Frequenz des Senders",min:.5,max:1.5,step:.05,wert:1,txt:v=>`f = ${fmt(v.toFixed(2))} · f₀`,bei:v=>{ r=v; }});
+  const U=uhr4(side), st=canvasFill(mkcv(side,"b3 hoch"));
+  szene4(st,U,t=>{ buehne(st); const {ctx,w,h}=st, A=.12/Math.sqrt(Math.pow(1-r*r,2)+Math.pow(.12*r,2));
+    dipolBildK6(st,{ph:TAU*.7*t,amp:Math.min(1,A),elek:art==="elek",strom:art==="sl",huelle:art==="sl"});
+    const by=h-44, bw=w*.5; ctx.fillStyle="rgba(150,180,220,.15)"; ctx.fillRect(w*.25,by,bw,10); ctx.fillStyle=A>.8?B3.ok:B3.mark; ctx.fillRect(w*.25,by,bw*Math.min(1,A),10);
+    label(ctx,"Stärke der Schwingung",w/2,by-6,B3.dim,"center",700,11);
+    schild5(ctx,Math.abs(r-1)<.01?"Resonanz: f = f₀ = c / (2ℓ), der Dipol ist λ/2 lang":"keine Resonanz: Der Dipol schwingt nur schwach",w/2,h-10,Math.abs(r-1)<.01?B3.ok:B3.txt,12,"center"); }); }
+
+/* ---------- Steckbrief 3 · Feldlinien, Nah- und Fernfeld, Welle ---------- */
+// Elektrisches Feld eines schwingenden Dipols (exakt): Feldlinien = Höhenlinien von Q = sin²θ · (cos(ωt − kr)/(kr) − sin(ωt − kr))
+function feldlinienK6(st,t,lamPx){ const {ctx,w,h}=st, s=1, nx=Math.ceil(w/s), ny=Math.ceil(h/s), cx=w/2, cy=h/2, k=TAU/lamPx, wt=TAU*t/3, D=.42, rmin=.07*lamPx;
+  if(!st._f6||st._f6.width!==nx||st._f6.height!==ny){ st._f6=document.createElement("canvas"); st._f6.width=nx; st._f6.height=ny; st._f6x=st._f6.getContext("2d"); st._f6i=st._f6x.createImageData(nx,ny); st._f6q=new Int32Array(nx*ny); }
+  const Lv=st._f6q, img=st._f6i, d=img.data;
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const x=i*s-cx, y=j*s-cy, r=Math.hypot(x,y), n=j*nx+i; if(r<rmin){ Lv[n]=1e9; continue; } const kr=k*r, s2=x*x/(r*r); Lv[n]=Math.floor(s2*(Math.cos(wt-kr)/kr-Math.sin(wt-kr))/D+.5); }
+  for(let j=0;j<ny;j++) for(let i=0;i<nx;i++){ const n=j*nx+i, a=Lv[n], o=n*4, rand=a===1e9; const an=m=>m>=0&&m<nx*ny&&Lv[m]!==a&&Lv[m]!==1e9, linie=!rand&&((i<nx-1&&an(n+1))||(i>0&&an(n-1))||(j<ny-1&&an(n+nx))||(j>0&&an(n-nx)));
+    d[o]=79; d[o+1]=168; d[o+2]=255; d[o+3]=linie?235:0; }
+  st._f6x.putImageData(img,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(st._f6,0,0,nx*s,ny*s);
+  const q=Math.cos(wt); ctx.strokeStyle=B3.metall; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(cx,cy-.06*lamPx); ctx.lineTo(cx,cy+.06*lamPx); ctx.stroke();
+  if(Math.abs(q)>.15){ label(ctx,q>0?"+":"−",cx+12,cy-.06*lamPx+4,q>0?B3.b:B3.a,"left",800,14); label(ctx,q>0?"−":"+",cx+12,cy+.06*lamPx+8,q>0?B3.a:B3.b,"left",800,14); }
+  ctx.save(); ctx.strokeStyle=B3.mark; ctx.globalAlpha=.6; ctx.setLineDash([5,6]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,lamPx/TAU,0,TAU); ctx.stroke(); ctx.restore();
+  label(ctx,"r = λ/2π",cx+lamPx/TAU*.72+6,cy-lamPx/TAU*.72,B3.mark,"left",700,11); }
+// Phase von E und B im Abstand r (in λ) senkrecht zum Dipol; liefert die Phasen in Bogenmaß
+function nahFernK6(rl){ const x=TAU*rl, aE=Math.atan2(-1/(x*x),1/(x*x*x)-1/x), aB=Math.atan2(-1/(x*x),-1/x); let d=aE-aB; while(d>Math.PI) d-=TAU; while(d<-Math.PI) d+=TAU; return {aE,aB,d}; }
+function viz6Welle(side){ let art="linien", rl=.05, phi=0; const row=el("div",{class:"k3row"}); side.appendChild(row);
+  seg5(row,[["linien","Feldlinien"],["nf","Nah und fern"],["welle","Welle"]],()=>art,v=>{ art=v; box.style.display=v==="nf"?"":"none"; box2.style.display=v==="welle"?"":"none"; });
+  const box=el("div"), box2=el("div"); side.append(box,box2); box.style.display="none"; box2.style.display="none";
+  regler5(box,{name:"Abstand der Sonde",min:.03,max:1.2,step:.01,wert:rl,txt:v=>`r = ${fmt(v.toFixed(2))} λ`,bei:v=>{ rl=v; }});
+  regler5(box2,{name:"Drehung der Empfangsantenne",min:0,max:90,step:5,wert:0,txt:v=>`φ = ${v}°`,bei:v=>{ phi=v; }});
+  const U=uhr4(side), st=canvasFill(mkcv(side,"b3 hoch"));
+  szene4(st,U,t=>{ buehne(st); const {ctx,w,h}=st;
+    if(art==="linien"){ const lam=Math.min(w,h*1.4)*.62; feldlinienK6(st,t,lam); schild5(ctx,"elektrische Feldlinien eines schwingenden Dipols (berechnet)",w/2,h-10,B3.txt,12,"center"); return; }
+    if(art==="nf"){ const P=nahFernK6(rl), x0=34, x1=w-24, yk=h*.2, X=r=>x0+(x1-x0)*r/1.2;
+      ctx.strokeStyle=B3.metall; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(x0,yk-18); ctx.lineTo(x0,yk+18); ctx.stroke(); lot5(ctx,[x0,yk],[x1,yk],B3.dim);
+      [[1/TAU,"λ/2π"],[.5,"λ/2"],[1,"λ"]].forEach(([r,tx])=>{ ctx.fillStyle=B3.dim; ctx.fillRect(X(r)-1,yk-6,2,12); label(ctx,tx,X(r),yk+22,B3.dim,"center",700,11); });
+      ctx.fillStyle=B3.mark; ctx.beginPath(); ctx.arc(X(rl),yk,7,0,TAU); ctx.fill(); label(ctx,"Sonde",X(rl),yk-14,B3.mark,"center",700,11);
+      const ga=h*.42, gb=h*.82, ym=(ga+gb)/2, A=(gb-ga)/2-6, xs=28, xe=w-18, wt=TAU*.6*t, kurve=(a,amp,farbe)=>{ const p=[]; for(let k=0;k<=120;k++){ const u=k/120; p.push([xs+u*(xe-xs),ym-amp*A*Math.cos(TAU*2*u-wt-a)]); } leucht(ctx,p,farbe,2.6,.9); };
+      ctx.strokeStyle=B3.achse; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(xs,ym); ctx.lineTo(xe,ym); ctx.stroke();
+      kurve(P.aE,1,B3.a); kurve(P.aB,.65,B3.b); legende3(st,[["E",B3.a,0],["B",B3.b,0]],ga-8);
+      const dg=Math.abs(degK6(P.d)), zone=dg>60?"Nahfeld":dg<5?"Fernfeld":"Übergang";
+      schild5(ctx,`Verschiebung zwischen E und B: ${dg}° · ${zone}`,w/2,h-10,dg<5?B3.ok:B3.mark,13,"center"); return; }
+    const y=h*.48, xa=24, xe=w*.72, lam=(xe-xa)/2.2, wt=TAU*.5*t, E=x=>.34*h*Math.sin(TAU*(x-xa)/lam-wt), B=x=>.24*h*Math.sin(TAU*(x-xa)/lam-wt);
+    for(let x=xa;x<=xe;x+=10){ ctx.strokeStyle=rgba3(B3.a,.35); ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-E(x)); ctx.stroke(); ctx.strokeStyle=rgba3(B3.b,.35); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-.3*B(x),y+.5*B(x)); ctx.stroke(); }
+    const pE=[],pB=[]; for(let x=xa;x<=xe;x+=3){ pE.push([x,y-E(x)]); pB.push([x-.3*B(x),y+.5*B(x)]); } leucht(ctx,pE,B3.a,2.8); leucht(ctx,pB,B3.b,2.6);
+    arrow(ctx,xa-6,y,xe+24,y,B3.txt,1.6); label(ctx,"c",xe+28,y+5,B3.txt,"left",700,14);
+    const xr=w*.87, a=phi*Math.PI/180, R=Math.min(h*.3,70), amp=Math.cos(a)*Math.cos(a), sig=Math.abs(Math.sin(TAU*(xe-xa)/lam-wt));
+    ctx.save(); const g=ctx.createRadialGradient(xr,y,2,xr,y,R*1.1); g.addColorStop(0,rgba3(B3.mark,.55*amp*sig)); g.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(xr,y,R*1.1,0,TAU); ctx.fill(); ctx.restore();
+    ctx.strokeStyle=B3.metall; ctx.lineWidth=6; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(xr-R*Math.sin(a),y-R*Math.cos(a)); ctx.lineTo(xr+R*Math.sin(a),y+R*Math.cos(a)); ctx.stroke(); ctx.lineCap="butt";
+    label(ctx,"Empfänger",xr,y+R+20,B3.txt,"center",700,12); legende3(st,[["E",B3.a,0],["B",B3.b,0]]);
+    schild5(ctx,`Empfang ~ cos² φ = ${Math.round(100*amp)} %`,w/2,h-10,amp>.5?B3.ok:B3.mark,13,"center"); }); }
+
+/* ---------- Steckbrief 4 · Spektrum: logarithmisches Lineal ---------- */
+const BANDK6=[[1,4,"Wechselstrom","#2a3446"],[4,9,"Radiowellen","#24406a"],[9,11.5,"Mikrowellen","#2c5080"],[11.5,14.58,"Infrarot","#6a3326"],[14.58,14.9,"Licht",null],[14.9,16.5,"Ultraviolett","#4b3a78"],[16.5,19.5,"Röntgen","#3a4658"],[19.5,21,"Gamma","#2e3846"]];
+const BSPK6=[["Netz",50,"Stromnetz"],["Funkuhr",77.5e3,"Langwellensender für Funkuhren"],["UKW",1e8,"UKW-Radio"],["WLAN",2.4e9,"WLAN, Mikrowellenherd (2,45 GHz)"],["Wärme",3.2e13,"Wärmestrahlung deiner Haut (λ ≈ 9 µm)"],["Licht",5.45e14,"grünes Licht"],["UV",1e15,"UV-Strahlung der Sonne"],["Röntgen",3e18,"Röntgenbild beim Arzt"]];
+function spekBildK6(st,lgf){ const {ctx,w,h}=st, x0=18, x1=w-18, X=v=>x0+(v-1)*(x1-x0)/20, y1=h*.24, y2=h*.42, lg=Math.log10(CK6);
+  BANDK6.forEach(([a,b,t,f])=>{ if(f){ ctx.fillStyle=f; ctx.fillRect(X(a),y1,X(b)-X(a),y2-y1); } else { const g=ctx.createLinearGradient(X(a),0,X(b),0); ["#d7263d","#f28c28","#f5d63d","#3aa655","#2a6fdb","#7b3fbf"].forEach((c,i)=>g.addColorStop(i/5,c)); ctx.fillStyle=g; ctx.fillRect(X(a),y1,X(b)-X(a),y2-y1); }
+    ctx.strokeStyle="rgba(150,180,220,.35)"; ctx.strokeRect(X(a)+.5,y1+.5,X(b)-X(a)-1,y2-y1-1); ctx.font=MONO(700,11); if(X(b)-X(a)>ctx.measureText(t).width+8) label(ctx,t,(X(a)+X(b))/2,(y1+y2)/2+4,B3.txt,"center",700,11);
+    else { const xm=(X(a)+X(b))/2, yy=y2+(t==="Licht"?44:56); ctx.fillStyle=B3.dim; ctx.fillRect(xm-.5,y2,1,yy-y2-10); label(ctx,t,xm,yy,t==="Licht"?B3.mark:B3.txt,"center",700,11); } });
+  for(let v=1;v<=21;v++){ ctx.fillStyle=B3.dim; ctx.fillRect(X(v),y1-5,1,5); if(v%4===2) label(ctx,`10${["²","⁶","¹⁰","¹⁴","¹⁸"][(v-2)/4]} Hz`,X(v),y1-9,B3.dim,"center",700,11); }
+  [[6,"1000 km"],[3,"1 km"],[0,"1 m"],[-3,"1 mm"],[-6,"1 µm"],[-9,"1 nm"],[-12,"1 pm"]].forEach(([e,t])=>{ const x=X(lg-e); ctx.fillStyle=B3.dim; ctx.fillRect(x,y2,1,5); label(ctx,t,x,y2+17,B3.dim,"center",700,11); });
+  label(ctx,"f →",x0,y1-24,B3.txt,"left",700,12); label(ctx,"← λ",x0,y2+34,B3.txt,"left",700,12);
+  if(lgf!==null){ const x=X(lgf); ctx.save(); ctx.globalAlpha=.9; ctx.strokeStyle=B3.mark; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y1-2); ctx.lineTo(x,y2+2); ctx.stroke(); ctx.fillStyle=B3.mark; ctx.beginPath(); ctx.moveTo(x,y1-1); ctx.lineTo(x-7,y1-13); ctx.lineTo(x+7,y1-13); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  return {X,x:px=>1+(px-x0)*20/(x1-x0),y1,y2}; }
+function viz6Spektrum(side){ let lgf=8; const row=el("div",{class:"k3row"}); side.appendChild(row);
+  const b=el("div",{class:"seg eng"}); BSPK6.forEach(([n,f])=>{ const k=el("button",{"aria-pressed":"false"},n); k.addEventListener("click",()=>{ lgf=Math.log10(f); [...b.children].forEach(x=>x.setAttribute("aria-pressed",String(x===k))); }); b.appendChild(k); }); row.appendChild(b);
+  const st=canvasFill(mkcv(side,"b3 hoch zieh")); let G=null;
+  ziehbar(st.c,(x)=>{ if(G) lgf=klemm(G.x(x),1,21); [...b.children].forEach(k=>k.setAttribute("aria-pressed","false")); });
+  loop(()=>{ buehne(st); const {ctx,w,h}=st; G=spekBildK6(st,lgf); const f=Math.pow(10,lgf), lam=CK6/f, band=BANDK6.find(([a,b2])=>lgf>=a&&lgf<b2)||BANDK6[BANDK6.length-1], bsp=BSPK6.find(([,bf])=>Math.abs(Math.log10(bf)-lgf)<.02);
+    const fT=f<1e12?siK6(f,"Hz"):sciK6(f,"Hz"), lT=lam>=1e-3?(lam>=1e3?siK6(lam,"m"):lenK6(lam)):(lam>=1e-6?fmt((lam*1e6).toFixed(lam>=1e-5?0:1))+" µm":lam>=1e-9?fmt((lam*1e9).toFixed(0))+" nm":sciK6(lam,"m"));
+    schild5(ctx,`f = ${fT}   λ = ${lT}`,w/2,h*.78,B3.mark,15,"center");
+    label(ctx,bsp?bsp[2]:(band[2]==="Licht"?"sichtbares Licht":band[2]),w/2,h*.78+24,B3.txt,"center",700,13);
+    label(ctx,"Zieh den Zeiger. c = λ · f bleibt immer gleich.",w/2,h-10,B3.dim,"center",600,11); }); }
+
+/* =====================================================================
+   Challenge A · Elektromagnetischer Schwingkreis (Vorhersagen und rechnen)
+   ===================================================================== */
+// Faktor als Wort: „verdoppelt sich“, „sinkt auf ein Viertel“ …
+function fakK6(v){ const W=[[1,"bleibt gleich"],[2,"verdoppelt sich"],[3,"verdreifacht sich"],[4,"vervierfacht sich"],[9,"wird 9-mal so groß"],[16,"wird 16-mal so groß"],[.5,"halbiert sich"],[1/3,"sinkt auf ein Drittel"],[.25,"sinkt auf ein Viertel"],[1/9,"sinkt auf ein Neuntel"],[1/16,"sinkt auf ein Sechzehntel"],[Math.SQRT2,"wird √2 ≈ 1,4-mal so groß"],[Math.SQRT1_2,"sinkt auf 1/√2 ≈ 0,71"],[8,"wird 8-mal so groß"],[1/8,"sinkt auf ein Achtel"]];
+  const t=W.find(([a])=>Math.abs(a-v)<1e-6); return t?t[1]:"ändert sich um den Faktor "+fmt(+v.toFixed(2)); }
+const FAKK6=[{t:"Die Kapazität C wird vervierfacht, L bleibt gleich.",l:1,c:4},{t:"Die Induktivität L wird vervierfacht, C bleibt gleich.",l:4,c:1},{t:"Der Drehkondensator wird so gedreht, dass C auf ein Viertel sinkt.",l:1,c:.25},
+  {t:"In die Spule wird ein Eisenkern geschoben: L wird 9-mal so groß.",l:9,c:1},{t:"L und C werden beide verdoppelt.",l:2,c:2},{t:"L wird vervierfacht, C auf ein Viertel verkleinert.",l:4,c:.25},
+  {t:"Die Kapazität C wird verdoppelt, L bleibt gleich.",l:1,c:2},{t:"Die Spule wird gegen eine mit einem Viertel der Induktivität getauscht.",l:.25,c:1},{t:"L und C werden beide vervierfacht.",l:4,c:4}];
+function faktorTaskK6(it){ const nachT=it.frage==="T", k=Math.sqrt(it.l*it.c), soll=nachT?k:1/k, lin=nachT?it.l*it.c:1/(it.l*it.c);
+  const op=opts4([{t:`${nachT?"T":"f"} ${fakK6(soll)}.`,ok:true},{t:`${nachT?"T":"f"} ${fakK6(lin)}.`,fb:"Die Wurzel fehlt: L und C stehen in T = 2π · √(L · C) unter der Wurzel."},{t:`${nachT?"T":"f"} ${fakK6(1/soll)}.`,fb:"Richtung vertauscht: Größeres L · C heißt längere Periodendauer und kleinere Frequenz."},{t:`${nachT?"T":"f"} ${fakK6(soll===1?2:1)}.`,fb:soll===1?"Die beiden Änderungen heben sich auf: L · C bleibt gleich.":"L · C ändert sich, also ändert sich auch "+(nachT?"T":"f")+"."}]);
+  return mcTask({q:`Was passiert mit der ${nachT?"Periodendauer T":"Frequenz f"}?`,badge:"Erst vorhersagen",opts:op,
+    erkl:`Das Produkt L · C ${fakK6(it.l*it.c)}. Wegen T ~ √(L · C) gilt: T ${fakK6(k)}${nachT?"":`, also f = 1/T ${fakK6(1/k)}`}.`,
+    viz:api=>{ api.situation("Ein Schwingkreis schwingt ungedämpft. "+it.t); const st=canvasFill(api.cv("b3 gross5")); let zeig=false;
+      loop(()=>{ buehne(st); const {ctx,w,h}=st, xs=40, xe=w-20, y1=h*.3, y2=h*.72, A=h*.14, N=3, kurve=(y,T,farbe,txt)=>{ const p=[]; for(let i=0;i<=240;i++){ const u=i/240; p.push([xs+u*(xe-xs),y-A*Math.cos(TAU*N*u/T)]); } leucht(ctx,p,farbe,2.6); ctx.strokeStyle=B3.achse; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(xs,y); ctx.lineTo(xe,y); ctx.stroke(); label(ctx,txt,xs-8,y-A-8,farbe,"left",700,12); };
+        kurve(y1,1,B3.dim,"vorher: Q(t)");
+        if(zeig) kurve(y2,k,B3.a,"nachher: Q(t)"); else label(ctx,"nachher: ?",w/2,y2,B3.dim,"center",700,16);
+        schild5(ctx,zeig?(nachT?`T ${fakK6(k)}`:`T ${fakK6(k)}, f ${fakK6(1/k)}`):"Erst vorhersagen, dann zeigt sich die neue Schwingung.",w/2,h-10,zeig?B3.mark:B3.txt,12,"center"); });
+      return {reveal(){ zeig=true; }}; }}); }
+function thomsonL1(){ return pick(FAKK6,PRO_LEVEL).map(it=>faktorTaskK6(Object.assign({frage:Math.random()<.5?"T":"f"},it))); }
+
+// Level 2 · Thomson-Gleichung: f, C, L oder T berechnen; die falschen Antworten sind typische Fehler
+const RECHK6=[{art:"f",L:1,C:10e-6,sit:"Eine Spule mit Eisenkern (L = 1,0 H) und ein Elektrolytkondensator (C = 10 µF) bilden einen Schwingkreis."},
+  {art:"f",L:1e-3,C:10e-9,sit:"Unter dem Glas eines Induktionskochfelds liegt eine flache Spule mit L = 1,0 mH. Sie bildet mit einem Kondensator (C = 10 nF) einen Schwingkreis."},
+  {art:"C",L:.1e-6,f:100e6,sit:"Ein UKW-Radio hat im Eingangskreis eine Spule mit L = 0,10 µH. Du willst den Sender auf f = 100 MHz hören."},
+  {art:"C",L:.1e-6,f:88e6,sit:"Dasselbe UKW-Radio (L = 0,10 µH) soll einen Sender auf f = 88 MHz empfangen."},
+  {art:"L",C:56e-12,f:13.56e6,sit:"Eine NFC-Bankkarte arbeitet mit f = 13,56 MHz. Ihr Kondensator hat C = 56 pF."},
+  {art:"C",L:200e-6,f:1e6,sit:"Ein Mittelwellenradio hat eine Spule mit L = 200 µH. Es soll auf f = 1,0 MHz abgestimmt werden."},
+  {art:"T",L:.5,C:40e-6,sit:"Ein Schwingkreis besteht aus einer Spule mit L = 0,50 H und einem Kondensator mit C = 40 µF."}];
+function rechTaskK6(it){ const P=4*Math.PI*Math.PI; let soll,d,q,erkl,u;
+  if(it.art==="f"){ u="Hz"; soll=1/(2*Math.PI*Math.sqrt(it.L*it.C)); d=[[1/Math.sqrt(it.L*it.C),"2π vergessen."],[1/(2*Math.PI*it.L*it.C),"Wurzel vergessen: L · C steht unter der Wurzel."],[soll*1e3,"Prüfe die Vorsätze: m = 10⁻³, µ = 10⁻⁶, n = 10⁻⁹."]];
+    q="Mit welcher Frequenz schwingt er?"; erkl=`f = 1 / (2π · √(L · C)) = 1 / (2π · √(${siK6(it.L,"H")} · ${siK6(it.C,"F")})) ≈ ${siK6(soll,u)}.`; }
+  else if(it.art==="T"){ u="s"; soll=2*Math.PI*Math.sqrt(it.L*it.C); d=[[Math.sqrt(it.L*it.C),"2π vergessen."],[2*Math.PI*it.L*it.C,"Wurzel vergessen."],[soll*1e3,"Prüfe die Vorsätze: µ = 10⁻⁶."]];
+    q="Wie groß ist die Periodendauer T?"; erkl=`T = 2π · √(L · C) = 2π · √(${siK6(it.L,"H")} · ${siK6(it.C,"F")}) ≈ ${siK6(soll,u)}.`; }
+  else if(it.art==="C"){ u="F"; soll=1/(P*it.f*it.f*it.L); d=[[1/(P*it.f*it.L),"f muss quadriert werden: C = 1 / (4π² · f² · L)."],[1/(it.f*it.f*it.L),"4π² vergessen."],[soll*1e3,"Prüfe die Vorsätze: p = 10⁻¹², n = 10⁻⁹."]];
+    q="Auf welche Kapazität C musst du den Kondensator einstellen?"; erkl=`f = 1 / (2π · √(L · C)) nach C umstellen: C = 1 / (4π² · f² · L) = 1 / (4π² · (${siK6(it.f,"Hz")})² · ${siK6(it.L,"H")}) ≈ ${siK6(soll,u)}.`; }
+  else { u="H"; soll=1/(P*it.f*it.f*it.C); d=[[1/(P*it.f*it.C),"f muss quadriert werden: L = 1 / (4π² · f² · C)."],[1/(it.f*it.f*it.C),"4π² vergessen."],[soll*1e3,"Prüfe die Vorsätze: p = 10⁻¹², µ = 10⁻⁶."]];
+    q="Welche Induktivität L braucht die Spule?"; erkl=`L = 1 / (4π² · f² · C) = 1 / (4π² · (${siK6(it.f,"Hz")})² · ${siK6(it.C,"F")}) ≈ ${siK6(soll,u)}.`; }
+  return mcTask({sit:it.sit,q,hint:"Formelsammlung S. 32: T = 2π · √(L · C), f = 1/T.",badge:"Rechnen",opts:opts4([{t:siK6(soll,u),ok:true}].concat(d.map(([v,fb])=>({t:siK6(v,u),fb})))),erkl}); }
+function thomsonL2(){ return pick(RECHK6,PRO_LEVEL).map(rechTaskK6); }
+
+// Level 3 · Energie im Schwingkreis: im Q-t-Diagramm den passenden Zeitpunkt antippen (t in Perioden)
+const ENEK6=[{q:"Tippe auf einen Zeitpunkt, an dem die Energie <b>ganz im elektrischen Feld</b> des Kondensators steckt.",z:[0,.5,1,1.5,2],e:"Die Energie steckt ganz im elektrischen Feld, wenn die Ladung Q maximal ist: an den Bergen und Tälern von Q(t). Dann fließt kein Strom."},
+  {q:"Tippe auf einen Zeitpunkt, an dem die Energie <b>ganz im magnetischen Feld</b> der Spule steckt.",z:[.25,.75,1.25,1.75],e:"Der Kondensator ist leer (Q = 0), der Strom ist am größten: Die ganze Energie steckt im magnetischen Feld der Spule."},
+  {q:"Tippe auf einen Zeitpunkt, an dem der <b>Strom am größten</b> ist.",z:[.25,.75,1.25,1.75],e:"Der Strom ist am größten, wo Q(t) am steilsten ist: bei den Nulldurchgängen von Q. Der Strom ist die Änderung der Ladung."},
+  {q:"Tippe auf einen Zeitpunkt, an dem <b>kein Strom</b> fließt.",z:[0,.5,1,1.5,2],e:"Kein Strom fließt, wo Q(t) waagerecht verläuft: an den Bergen und Tälern. Dort steckt die ganze Energie im elektrischen Feld."},
+  {q:"Tippe auf einen Zeitpunkt, an dem die Energie <b>je zur Hälfte</b> in beiden Feldern steckt.",z:[.125,.375,.625,.875,1.125,1.375,1.625,1.875],e:"Die Energie im elektrischen Feld ist proportional zu Q². Halbe Energie heißt Q = Q<sub>max</sub> / √2 ≈ 0,71 · Q<sub>max</sub>: bei T/8, 3T/8, 5T/8 …"}];
+function energieTaskK6(it){ return {run(api){ let tap=null, fertig=false, ok=false;
+  api.situation("Ein Schwingkreis schwingt ungedämpft. Das Diagramm zeigt die Ladung Q(t) auf dem Kondensator über zwei Perioden."); api.badge("Antippen");
+  api.prompt(it.q); api.hint("Die Energie im elektrischen Feld hängt von Q ab, die im magnetischen Feld vom Strom I. Der Strom ist die Änderung von Q.");
+  const st=canvasFill(api.cv("b3 gross5 zieh")), pr=el("button",{class:"btn"},"Prüfen"); pr.disabled=true; api.actions.appendChild(pr);
+  const geo=()=>{ const {w,h}=st, xs=46, xe=w-24, y=h*.48, A=h*.28; return {xs,xe,y,A,X:u=>xs+(xe-xs)*u/2,U:x=>2*(x-xs)/(xe-xs)}; };
+  ziehbar(st.c,(x)=>{ if(fertig) return; const g=geo(); tap=klemm(g.U(x),0,2); pr.disabled=false; });
+  st.c._ziel=()=>{ const r=st.c.getBoundingClientRect(), g=geo(), a=it.z.find(v=>v>.1&&v<1.9), f=it.z.some(v=>Math.abs(v-.0625)<.07)?.3:a+.15; return {r:[r.left+g.X(a),r.top+g.y],f:[r.left+g.X(f),r.top+g.y]}; };
+  pr.addEventListener("click",()=>{ if(fertig||tap===null) return; fertig=true; pr.disabled=true; ok=it.z.some(v=>Math.abs(v-tap)<=1/24); effekt3(st,ok);
+    api.feedback(ok,it.e+(ok?"":` Dein Zeitpunkt: Q = ${fmt((Math.cos(TAU*tap)).toFixed(2))} · Q<sub>max</sub>, I = ${fmt((Math.abs(Math.sin(TAU*tap))).toFixed(2))} · I<sub>max</sub>.`)); api.finish(ok); });
+  loop(()=>{ buehne(st); const {ctx,w,h}=st, g=geo(), p=[];
+    ctx.strokeStyle=B3.achse; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(g.xs,g.y); ctx.lineTo(g.xe+8,g.y); ctx.moveTo(g.xs,g.y-g.A-14); ctx.lineTo(g.xs,g.y+g.A+14); ctx.stroke();
+    for(let k=1;k<=4;k++){ const x=g.X(k/2); ctx.fillStyle=B3.dim; ctx.fillRect(x-1,g.y-5,2,10); label(ctx,["T/2","T","3T/2","2T"][k-1],x,g.y+22,B3.dim,"center",700,11); }
+    label(ctx,"Q",g.xs-10,g.y-g.A-4,B3.a,"right",700,13); label(ctx,"t",g.xe+12,g.y+5,B3.dim,"left",700,13);
+    for(let i=0;i<=240;i++){ const u=2*i/240; p.push([g.X(u),g.y-g.A*Math.cos(TAU*u)]); } leucht(ctx,p,B3.a,2.8);
+    if(fertig){ const pi=[]; for(let i=0;i<=240;i++){ const u=2*i/240; pi.push([g.X(u),g.y+.7*g.A*Math.sin(TAU*u)]); } strich(ctx,pi,B3.b,2,[6,5],.85); legende3(st,[["Ladung Q",B3.a,0],["Strom I",B3.b,1]]);
+      it.z.forEach(v=>{ ctx.fillStyle=rgba3(B3.ok,.85); ctx.beginPath(); ctx.arc(g.X(v),g.y-g.A*Math.cos(TAU*v),6,0,TAU); ctx.fill(); }); }
+    if(tap!==null){ const x=g.X(tap); ctx.strokeStyle=fertig?(ok?B3.ok:B3.bad):B3.mark; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(x,g.y-g.A-10); ctx.lineTo(x,g.y+g.A+10); ctx.stroke();
+      if(fertig){ const q=Math.cos(TAU*tap), i=Math.sin(TAU*tap), bw=16, bh=46, bx=w-96, by=h-40; ctx.fillStyle="rgba(7,14,26,.8)"; ctx.fillRect(bx-10,by-bh-24,98,bh+44); label(ctx,"Energie",bx+38,by-bh-10,B3.dim,"center",700,11);
+        ctx.fillStyle="rgba(150,180,220,.15)"; ctx.fillRect(bx,by-bh,bw,bh); ctx.fillRect(bx+46,by-bh,bw,bh); ctx.fillStyle=B3.a; ctx.fillRect(bx,by-bh*q*q,bw,bh*q*q); ctx.fillStyle=B3.b; ctx.fillRect(bx+46,by-bh*i*i,bw,bh*i*i);
+        label(ctx,"E-Feld",bx+bw/2,by+14,B3.a,"center",700,11); label(ctx,"B-Feld",bx+46+bw/2,by+14,B3.b,"center",700,11); } }
+    schild5(ctx,tap===null?"Tippe ins Diagramm":fertig?"grüne Punkte: passende Zeitpunkte":"Zum Ändern nochmal tippen",fertig?(w-110)/2:w/2,h-10,B3.txt,12,"center"); }); }};}
+function thomsonL3(){ return shuffle(ENEK6).map(energieTaskK6); }
+
+/* =====================================================================
+   Challenge B · Hertz'scher Dipol (Antennenbauer)
+   ===================================================================== */
+const STABK6=[{q:"Tippe auf eine Stelle des Dipols, an der der <b>Strom immer null</b> ist.",z:"ende",e:"An den Enden können die Elektronen nicht weiter: Dort ist der Strom immer null, ein Knoten."},
+  {q:"Tippe auf die Stelle des Dipols, an der der <b>Strom am stärksten</b> schwingt.",z:"mitte",e:"In der Mitte ist der Strombauch: Dort fließen alle Elektronen durch, die zwischen den beiden Hälften pendeln."},
+  {q:"Tippe auf eine Stelle des Dipols, an der sich die <b>meiste Ladung</b> sammelt.",z:"ende",e:"Die Elektronen stauen sich an den Enden. Dort ist abwechselnd ein Überschuss (−) und ein Mangel (+)."},
+  {q:"Tippe auf die Stelle des Dipols, an der <b>nie Ladung</b> sitzt.",z:"mitte",e:"In der Mitte fließen die Elektronen nur durch, sie stauen sich dort nicht: Die Ladung bleibt null."}];
+function stabTaskK6(it){ return {run(api){ let tap=null, fertig=false, ok=false, t0=0;
+  api.situation("Ein Hertz'scher Dipol schwingt in seiner Grundschwingung. Er wird in der Mitte von einem Sender angeregt."); api.badge("Antippen");
+  api.prompt(it.q); api.hint("Denk an die stehende Welle einer Saite mit zwei festen Enden.");
+  const st=canvasFill(api.cv("b3 gross5 zieh")), pr=el("button",{class:"btn"},"Prüfen"); pr.disabled=true; api.actions.appendChild(pr); let G=null;
+  ziehbar(st.c,(x)=>{ if(fertig||!G) return; tap=klemm((x-G.x0)/(G.x1-G.x0),0,1); pr.disabled=false; });
+  const gut=u=>it.z==="ende"?(u<.1||u>.9):Math.abs(u-.5)<.1;
+  st.c._ziel=()=>{ const r=st.c.getBoundingClientRect(); return {r:[r.left+G.U(it.z==="ende"?.03:.5),r.top+G.y],f:[r.left+G.U(it.z==="ende"?.5:.04),r.top+G.y]}; };
+  pr.addEventListener("click",()=>{ if(fertig||tap===null) return; fertig=true; pr.disabled=true; ok=gut(tap); t0=performance.now(); effekt3(st,ok); api.feedback(ok,it.e+" Der Strom hat in der Mitte einen Bauch und an den Enden Knoten, die Ladung umgekehrt."); api.finish(ok); });
+  loop(t=>{ buehne(st); const {ctx,w,h}=st; G=dipolBildK6(st,{ph:fertig?TAU*.6*t:Math.PI/2*0,amp:fertig?1:0,huelle:fertig,elek:fertig,strom:fertig,y:h*.45});
+    if(tap!==null){ const x=G.U(tap); ctx.strokeStyle=fertig?(ok?B3.ok:B3.bad):B3.mark; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(x,G.y,15,0,TAU); ctx.stroke(); }
+    schild5(ctx,fertig?"blau gestrichelt: Strom  rot gestrichelt: Ladung":"Tippe auf den Stab",w/2,h-10,B3.txt,12,"center"); }); }};}
+const LANGK6={sit:"Bei der Grundschwingung eines Dipols …",q:"Wie lang ist der Dipol im Vergleich zur Wellenlänge?",opts:[{t:"ℓ = λ/2",ok:true},{t:"ℓ = λ",fb:"Auf den Stab passt nur eine halbe Welle: Knoten – Bauch – Knoten."},{t:"ℓ = λ/4",fb:"Zwischen Knoten und Knoten liegt λ/2, nicht λ/4."},{t:"ℓ = 2λ",fb:"Das wäre eine Oberschwingung mit vier Bäuchen."}],erkl:"Knoten an beiden Enden, ein Bauch in der Mitte: Auf den Stab passt eine halbe Wellenlänge, ℓ = λ/2 (wie bei der Grundschwingung einer Saite)."};
+function antenneL1(){ return shuffle(STABK6.map(stabTaskK6).concat([mcTask(LANGK6)])); }
+
+// Level 2 · Länge und Frequenz
+const ANTK6=[{sit:"Eine Funk-Türklingel sendet mit f = 433 MHz.",f:433e6},{sit:"Funk-Sensoren im Haus senden mit f = 868 MHz.",f:868e6},{sit:"Ein Fernsehsender sendet mit f = 600 MHz.",f:600e6},
+  {sit:"Ein UKW-Sender sendet mit f = 100 MHz.",f:100e6},{sit:"Ein WLAN-Router sendet mit f = 2,4 GHz.",f:2.4e9},
+  {sit:"Ein Dipol ist 1,0 m lang.",l:1},{sit:"Ein Dipol ist 50 cm lang.",l:.5},{sit:"Die Antenne eines Funkgeräts ist ein Dipol von 2,0 m Länge.",l:2}];
+function antTaskK6(it){ const nachL=!!it.f, f=it.f||CK6/(2*it.l), lam=CK6/f, l=lam/2;
+  const opts=nachL?[{t:lenK6(l),ok:true},{t:lenK6(lam),fb:"Das ist λ. Der Dipol ist nur λ/2 lang."},{t:lenK6(lam/4),fb:"Das ist λ/4. Der Dipol ist λ/2 lang."},{t:lenK6(l*10),fb:"Prüfe die Vorsätze: M = 10⁶, G = 10⁹."}]
+    :[{t:siK6(f,"Hz"),ok:true},{t:siK6(CK6/it.l,"Hz"),fb:"Mit f = c/ℓ hast du ℓ = λ angenommen. Es gilt ℓ = λ/2, also f = c/(2ℓ)."},{t:siK6(CK6/(4*it.l),"Hz"),fb:"Es gilt λ = 2ℓ, nicht 4ℓ."},{t:siK6(CK6*2*it.l,"Hz"),fb:"c steht im Zähler, ℓ im Nenner: f = c/(2ℓ)."}];
+  const erkl=nachL?`λ = c / f = 3,00 · 10⁸ m/s : ${siK6(f,"Hz")} ≈ ${lenK6(lam)}. Der Dipol ist halb so lang: ℓ = λ/2 ≈ ${lenK6(l)}.`:`ℓ = λ/2, also λ = 2ℓ = ${lenK6(lam)} und f = c / (2ℓ) = 3,00 · 10⁸ m/s : ${lenK6(lam)} ≈ ${siK6(f,"Hz")} (Formelsammlung S. 33).`;
+  return mcTask({q:nachL?"Wie lang muss der Dipol sein?":"Für welche Frequenz ist er gebaut (Grundschwingung)?",badge:"Rechnen",hint:"Formelsammlung S. 33: f = c / (2ℓ). Rechne mit c = 3,00 · 10⁸ m/s.",opts:opts4(opts),erkl,
+    viz:api=>{ api.situation(it.sit); const st=canvasFill(api.cv("b3 gross5")); let zeig=false;
+      loop(t=>{ buehne(st); const {ctx,w,h}=st, s=Math.min(w*.8/lam,h*.6/Math.max(lam*.4,.05)), xm=w/2, y=h*.6, L=l*s;
+        if(zeig){ const p=[]; for(let i=0;i<=200;i++){ const x=xm-lam*s/2+lam*s*i/200; p.push([x,h*.28-26*Math.sin(TAU*(x-(xm-lam*s/2))/(lam*s)-TAU*.5*t)]); } leucht(ctx,p,B3.a,2.4,.8);
+          darrow(ctx,xm-lam*s/2,h*.28+40,xm+lam*s/2,h*.28+40,B3.a,1.8); label(ctx,`λ = ${lenK6(lam)}`,xm,h*.28+58,B3.a,"center",700,13);
+          ctx.strokeStyle=B3.metall; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(xm-L/2,y+20); ctx.lineTo(xm+L/2,y+20); ctx.stroke(); ctx.lineCap="butt";
+          darrow(ctx,xm-L/2,y+44,xm+L/2,y+44,B3.mark,1.8); label(ctx,`ℓ = λ/2 = ${lenK6(l)}`,xm,y+64,B3.mark,"center",700,13); }
+        else { label(ctx,"?",xm,y,B3.dim,"center",800,40); }
+        schild5(ctx,zeig?"Der Dipol ist eine halbe Wellenlänge lang.":"Erst rechnen, dann zeigt sich die Antenne.",w/2,h-10,B3.txt,12,"center"); });
+      return {reveal(){ zeig=true; }}; }}); }
+function antenneL2(){ const a=pick(ANTK6.filter(x=>x.f),3), b=pick(ANTK6.filter(x=>x.l),2); return shuffle(a.concat(b)).map(antTaskK6); }
+
+// Level 3 · Empfang: Häuser um einen waagerechten Dipol (von oben gesehen), dazu Polarisation
+function hausTaskK6(art){ return {run(api){ const ax=one([0,30,60,90,120,150])*Math.PI/180, H=shuffle([0,45,90,135]).map(d=>({d,a:ax+d*Math.PI/180+(Math.random()<.5?Math.PI:0)})); let wahl=null, fertig=false, ok=false, G=null;
+  const ziel=H.find(x=>x.d===(art==="nichts"?0:90));
+  api.situation("Ein Sender hat einen waagerechten Dipol. Du siehst ihn von oben, um ihn herum stehen vier Häuser, alle gleich weit entfernt."); api.badge("Antippen");
+  api.prompt(art==="nichts"?"Tippe auf das Haus, das <b>gar nichts</b> empfängt.":"Tippe auf das Haus mit dem <b>besten Empfang</b>."); api.hint("In welche Richtung strahlt ein Dipol nicht ab?");
+  const st=canvasFill(api.cv("b3 gross5 zieh")), pr=el("button",{class:"btn"},"Prüfen"); pr.disabled=true; api.actions.appendChild(pr);
+  const pos=x=>[G.cx+G.R*Math.cos(x.a),G.cy+G.R*Math.sin(x.a)];
+  ziehbar(st.c,(x,y)=>{ if(fertig||!G) return; let b=null,bd=1e9; H.forEach(q=>{ const p=pos(q), d=Math.hypot(p[0]-x,p[1]-y); if(d<bd){ bd=d; b=q; } }); if(bd<60){ wahl=b; pr.disabled=false; } });
+  st.c._ziel=()=>{ const r=st.c.getBoundingClientRect(), p=pos(ziel), f=pos(H.find(x=>x!==ziel)); return {r:[r.left+p[0],r.top+p[1]],f:[r.left+f[0],r.top+f[1]]}; };
+  pr.addEventListener("click",()=>{ if(fertig||!wahl) return; fertig=true; pr.disabled=true; ok=wahl===ziel; effekt3(st,ok);
+    api.feedback(ok,"Ein Dipol strahlt am stärksten senkrecht zu seinem Stab ab und in Richtung seiner Achse gar nicht. Die Stärke geht mit sin² des Winkels zur Achse: 0° → 0 %, 45° → 50 %, 90° → 100 %."); api.finish(ok); });
+  loop(()=>{ buehne(st); const {ctx,w,h}=st, cx=w/2, cy=h*.47, R=Math.min(w,h)*.36; G={cx,cy,R};
+    if(fertig){ ctx.save(); ctx.beginPath(); for(let i=0;i<=180;i++){ const b=TAU*i/180, r=R*.95*Math.pow(Math.sin(b-ax),2); const x=cx+r*Math.cos(b), y=cy+r*Math.sin(b); i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.fillStyle=rgba3(B3.mark,.18); ctx.fill(); ctx.strokeStyle=B3.mark; ctx.lineWidth=2; ctx.stroke(); ctx.restore(); }
+    const L=R*.28; ctx.strokeStyle=B3.metall; ctx.lineWidth=7; ctx.lineCap="round"; ctx.beginPath(); ctx.moveTo(cx-L*Math.cos(ax),cy-L*Math.sin(ax)); ctx.lineTo(cx+L*Math.cos(ax),cy+L*Math.sin(ax)); ctx.stroke(); ctx.lineCap="butt";
+    H.forEach(q=>{ const [x,y]=pos(q); ctx.fillStyle=wahl===q?(fertig?(ok?B3.ok:B3.bad):B3.mark):"#c9d6e8"; ctx.beginPath(); ctx.moveTo(x-14,y+12); ctx.lineTo(x-14,y-4); ctx.lineTo(x,y-16); ctx.lineTo(x+14,y-4); ctx.lineTo(x+14,y+12); ctx.closePath(); ctx.fill();
+      if(fertig) label(ctx,Math.round(100*Math.pow(Math.sin(q.d*Math.PI/180),2))+" %",x,y+30,B3.txt,"center",700,12); });
+    schild5(ctx,fertig?"gelb: Stärke der Abstrahlung in jede Richtung":"Tippe auf ein Haus",w/2,h-10,B3.txt,12,"center"); }); }};}
+const POLK6=[{sit:"Der Sendemast hat senkrechte Dipole.",q:"Wie hältst du deine Empfangsantenne (einen Stab) für den besten Empfang?",ok:"senkrecht, parallel zum Sendedipol",f:["waagerecht, quer zum Sendedipol","egal, die Lage spielt keine Rolle"],e:"Das elektrische Feld schwingt parallel zum Sendedipol, hier senkrecht. Nur in einem parallelen Stab treibt es die Elektronen hin und her."},
+  {sit:"Deine Empfangsantenne steht so, dass der Empfang am besten ist.",q:"Um welchen Winkel musst du sie drehen, damit der Empfang null wird?",ok:"um 90°",f:["um 180°","um 45°"],e:"Bei 90° steht der Stab senkrecht zum elektrischen Feld, das Feld kann die Elektronen nicht längs des Stabs bewegen. Bei 180° ist der Stab wieder parallel."},
+  {sit:"Ein Haus liegt genau in Richtung der Achse des Sendedipols.",q:"Warum ist dort kein Empfang?",ok:"In Richtung seiner Achse strahlt ein Dipol nicht ab.",f:["Dort ist die Welle schneller als anderswo.","Dort kommt nur das Magnetfeld an."],e:"Ein Dipol strahlt am stärksten senkrecht zum Stab, in Achsrichtung gar nicht. Die Geschwindigkeit ist in allen Richtungen c."},
+  {sit:"Die Empfangsantenne ist um φ = 60° gegen das elektrische Feld gedreht.",q:"Welcher Anteil der Leistung kommt noch an?",ok:"cos² 60° = 25 %",f:["cos 60° = 50 %","sin² 60° = 75 %"],e:"Wie beim Polarisationsfilter (Formelsammlung S. 36): Es kommt der Anteil cos² φ an. cos 60° = 0,5, also 0,25 = 25 %."}];
+function antenneL3(){ return shuffle([hausTaskK6("nichts"),hausTaskK6(one(["nichts","best"])),hausTaskK6("best")].concat(pick(POLK6,2).map(mc5))); }
+
+/* =====================================================================
+   Plus · Mikrowellen-Labor: stehende Welle vor der Metallwand, Schokoladen-Versuch c = 2 · a · f
+   ===================================================================== */
+// Garraum von der Seite: Schokolade von 0 bis xw (cm), Metallwand bei xw. Knoten des E-Feldes an der Wand.
+function garraumK6(st,o){ const {ctx,w,h}=st, pl=30, pr=40, xw=o.xw, X=cm=>pl+(w-pl-pr)*cm/(xw+1), y=h*.42, lam=o.lam, bauch=cm=>Math.abs(Math.sin(TAU*(xw-cm)/lam));
+  ctx.fillStyle="#6a7890"; ctx.fillRect(X(xw),h*.1,12,h*.5); ctx.strokeStyle=B3.metall; ctx.strokeRect(X(xw)+.5,h*.1+.5,11,h*.5-1); label(ctx,"Metall",X(xw)+6,h*.1-6,B3.dim,"center",700,11);
+  if(o.welle){ const p=[],q=[]; for(let i=0;i<=300;i++){ const cm=xw*i/300; p.push([X(cm),y-50*Math.sin(TAU*(xw-cm)/lam)*Math.cos(o.ph)]); q.push([X(cm),y-50*bauch(cm)]); } strich(ctx,q,B3.dim,1.4,[5,5],.7); leucht(ctx,p,B3.a,2.6); }
+  if(o.schoko){ ctx.fillStyle="#5a3422"; ctx.fillRect(X(0),y+44,X(xw-.3)-X(0),16);
+    (o.flecken||[]).forEach(cm=>{ const g=ctx.createRadialGradient(X(cm),y+52,1,X(cm),y+52,14); g.addColorStop(0,"#d9a066"); g.addColorStop(1,"rgba(217,160,102,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(X(cm),y+52,14,9,0,0,TAU); ctx.fill(); }); }
+  const yl=y+80; ctx.fillStyle="#e9e2c8"; ctx.fillRect(X(0),yl,X(xw)-X(0),22); ctx.fillStyle="#3a3324";
+  for(let cm=0;cm<=xw;cm+=.5){ const x=X(cm), lang=cm%5===0, mit=cm%1===0; ctx.fillRect(x,yl,1,lang?12:mit?8:4); if(lang&&cm<xw-1) label(ctx,String(cm),x,yl+21,"#3a3324","center",700,10); }
+  label(ctx,"cm",X(xw)+16,yl+16,B3.dim,"left",700,11);
+  return {X,cm:px=>(px-pl)*(xw+1)/(w-pl-pr),y}; }
+function mikroViz(host){ let art="welle", t0=performance.now(); const row=el("div",{class:"k3row"}); host.appendChild(row);
+  seg5(row,[["welle","stehende Welle"],["schoko","Schokolade"]],()=>art,v=>{ art=v; t0=performance.now(); });
+  const U=uhr4(host), cv=mkcv(host,"b3"); cv.style.cssText="flex:none;height:260px"; const st=canvasFill(cv), lam=12.2, xw=33;
+  szene4(st,U,t=>{ buehne(st); const {ctx,w,h}=st;
+    if(art==="welle"){ garraumK6(st,{xw,lam,welle:true,ph:TAU*.8*t}); schild5(ctx,"Knoten an der Metallwand, Abstand zweier Knoten: λ/2 ≈ 6,1 cm",w/2,h-10,B3.txt,12,"center"); return; }
+    const z=klemm((performance.now()-t0)/6000,0,1), fl=[]; for(let cm=xw-lam/4;cm>0;cm-=lam/2) fl.push(cm);
+    garraumK6(st,{xw,lam,schoko:true,flecken:z>.3?fl:[],welle:z<.3,ph:TAU*.8*t});
+    schild5(ctx,z<.3?"Die Schokolade liegt still, kein Drehteller …":"Geschmolzen ist sie an den Bäuchen des elektrischen Feldes",w/2,h-10,z<.3?B3.txt:B3.mark,12,"center"); }); }
+// Level 1 · Wo schmilzt die Schokolade zuerst, wo bleibt sie fest? (f = 2,45 GHz, λ ≈ 12,2 cm)
+function schmelzTaskK6(art){ return {run(api){ const lam=12.2, xw=one([28,30,32,34]), Z=[]; for(let cm=xw-(art==="bauch"?lam/4:lam/2);cm>.5;cm-=lam/2) Z.push(cm); let tap=null, fertig=false, ok=false, G=null;
+  api.situation(`Ein Mikrowellenherd arbeitet mit f = 2,45 GHz. Ohne Drehteller liegt eine Tafel Schokolade bis zur Metallwand bei ${xw} cm. Rechne mit c = 3,00 · 10⁸ m/s.`); api.badge("Vorhersagen");
+  api.prompt(art==="bauch"?"Tippe auf eine Stelle, an der die Schokolade <b>zuerst schmilzt</b>.":"Tippe auf eine Stelle (nicht an der Wand), an der die Schokolade <b>am längsten fest bleibt</b>.");
+  api.hint("Vor der Metallwand entsteht eine stehende Welle. An der Wand ist ein Knoten des elektrischen Feldes. Berechne zuerst λ.");
+  const st=canvasFill(api.cv("b3 gross5 zieh")), pr=el("button",{class:"btn"},"Prüfen"); pr.disabled=true; api.actions.appendChild(pr);
+  ziehbar(st.c,(x)=>{ if(fertig||!G) return; tap=klemm(G.cm(x),0,xw-.3); pr.disabled=false; });
+  st.c._ziel=()=>{ const r=st.c.getBoundingClientRect(); return {r:[r.left+G.X(Z[1]||Z[0]),r.top+G.y+52],f:[r.left+G.X((Z[1]||Z[0])+lam/4),r.top+G.y+52]}; };
+  pr.addEventListener("click",()=>{ if(fertig||tap===null) return; fertig=true; pr.disabled=true; ok=Z.some(z=>Math.abs(z-tap)<=1); effekt3(st,ok);
+    api.feedback(ok,`λ = c / f = 3,00 · 10⁸ m/s : 2,45 GHz ≈ 12,2 cm. An der Wand ist ein Knoten. ${art==="bauch"?`Der erste Bauch liegt λ/4 ≈ 3,1 cm vor der Wand, also bei ${fmt((xw-lam/4).toFixed(1))} cm, die weiteren je λ/2 ≈ 6,1 cm davor.`:`Die Knoten liegen je λ/2 ≈ 6,1 cm auseinander: bei ${fmt((xw-lam/2).toFixed(1))} cm, ${fmt((xw-lam).toFixed(1))} cm, …`} Dein Punkt: ${fmt(tap.toFixed(1))} cm.`); api.finish(ok); });
+  loop(t=>{ buehne(st); const {ctx,w,h}=st; G=garraumK6(st,{xw,lam,schoko:true,welle:fertig,ph:TAU*.8*t,flecken:fertig?[]:[]});
+    if(fertig) Z.forEach(z=>{ ctx.fillStyle=rgba3(B3.ok,.9); ctx.beginPath(); ctx.arc(G.X(z),G.y+52,6,0,TAU); ctx.fill(); });
+    if(tap!==null){ ctx.strokeStyle=fertig?(ok?B3.ok:B3.bad):B3.mark; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(G.X(tap),G.y+30); ctx.lineTo(G.X(tap),G.y+74); ctx.stroke(); }
+    schild5(ctx,tap===null?"Tippe auf die Schokolade":`${fmt(tap.toFixed(1))} cm`,w/2,h-10,B3.mark,12,"center"); }); }};}
+function mikroL1(){ return shuffle(["bauch","bauch","bauch","knoten","knoten"]).map(schmelzTaskK6); }
+// Level 2 · Messen: Flecken am Lineal ablesen, über mehrere Abstände mitteln, c oder f bestimmen
+const MESSK6=[{sit:"Schokolade ohne Drehteller. Das Typenschild nennt f = 2,45 GHz.",f:2.45e9,n:4,frag:"c"},{sit:"Schokolade ohne Drehteller, f = 2,45 GHz laut Typenschild.",f:2.45e9,n:5,frag:"c"},
+  {sit:"Ein alter Mikrowellenherd ohne Typenschild. Rechne mit c = 3,00 · 10⁸ m/s.",f:2.45e9,n:4,frag:"f"},{sit:"Ein Industrieofen für Lebensmittel arbeitet mit f = 915 MHz. Die geschmolzenen Stellen einer großen Platte Schokolade:",f:915e6,n:3,frag:"c"},
+  {sit:"Ein Ofen eines unbekannten Herstellers. Rechne mit c = 3,00 · 10⁸ m/s.",f:2.45e9,n:5,frag:"f"}];
+function messTaskK6(it){ const a=CK6/it.f/2*100, x0=+(1.5+Math.random()*2).toFixed(1), xs=[...Array(it.n)].map((_,i)=>+(x0+i*a+(Math.random()-.5)*.4).toFixed(1)), xw=Math.ceil(xs[it.n-1]+a/2+.5);
+  const am=(xs[it.n-1]-xs[0])/(it.n-1), cR=2*am/100*it.f, fR=CK6/(2*am/100), ges=xs[it.n-1]-xs[0];
+  const opts=it.frag==="c"?[{t:sciK6(cR,"m/s"),ok:true},{t:sciK6(am/100*it.f,"m/s"),fb:"Benachbarte Flecken liegen λ/2 auseinander, nicht λ."},{t:sciK6(2*ges/100*it.f,"m/s"),fb:"Erst die Gesamtstrecke durch die Zahl der Abstände teilen."},{t:sciK6(4*am/100*it.f,"m/s"),fb:"Der Abstand benachbarter Flecken ist λ/2, also λ = 2a."}]
+    :[{t:siK6(fR,"Hz"),ok:true},{t:siK6(CK6/(am/100),"Hz"),fb:"Benachbarte Flecken liegen λ/2 auseinander: λ = 2a."},{t:siK6(CK6/(2*ges/100),"Hz"),fb:"Erst die Gesamtstrecke durch die Zahl der Abstände teilen."},{t:siK6(CK6/(4*am/100),"Hz"),fb:"λ = 2a, nicht 4a."}];
+  const erkl=`Über alle Flecken gemessen: a = (${fmt(xs[it.n-1].toFixed(1))} cm − ${fmt(xs[0].toFixed(1))} cm) : ${it.n-1} ≈ ${fmt(am.toFixed(2))} cm = λ/2. ${it.frag==="c"?`c = 2 · a · f = 2 · ${fmt((am/100).toFixed(4))} m · ${siK6(it.f,"Hz")} ≈ ${sciK6(cR,"m/s")}.`:`f = c / (2 · a) = 3,00 · 10⁸ m/s : ${fmt((2*am/100).toFixed(4))} m ≈ ${siK6(fR,"Hz")}.`} Über mehrere Abstände zu messen ist genauer als über einen.`;
+  return mcTask({q:it.frag==="c"?"Lies die Flecken am Lineal ab. Wie groß ist c?":"Lies die Flecken am Lineal ab. Mit welcher Frequenz arbeitet der Ofen?",badge:"Messen und rechnen",hint:"Benachbarte Schmelzstellen liegen um a = λ/2 auseinander. Miss vom ersten bis zum letzten Fleck und teile durch die Zahl der Abstände.",opts:opts4(opts),erkl,
+    viz:api=>{ api.situation(it.sit); const st=canvasFill(api.cv("b3 gross5"));
+      loop(()=>{ buehne(st); const G=garraumK6(st,{xw,lam:2*a,schoko:true,flecken:xs}); xs.forEach(x=>{ st.ctx.fillStyle=B3.mark; st.ctx.fillRect(G.X(x)-.5,G.y+40,1,44); }); }); return {}; }}); }
+function mikroL2(){ return shuffle(MESSK6).map(messTaskK6); }
+const MIKK6=[{sit:"Ein Herd würde mit doppelter Frequenz arbeiten.",q:"Was passiert mit den Schmelzstellen?",ok:"Sie liegen halb so weit auseinander.",f:["Sie liegen doppelt so weit auseinander.","Sie bleiben, wo sie sind."],e:"λ = c / f halbiert sich, also auch der Abstand λ/2 benachbarter Bäuche."},
+  {sit:"Im Herd dreht sich normalerweise ein Teller.",q:"Wozu dient der Drehteller?",ok:"Das Essen wandert durch Bäuche und Knoten und wird gleichmäßiger warm.",f:["Er erzeugt die Mikrowellen.","Er verhindert die Reflexion an den Wänden."],e:"Die stehende Welle hat feste Bäuche und Knoten. Ohne Drehung würde das Essen an den Knoten kalt bleiben."},
+  {sit:"An der Metallwand des Garraums …",q:"… hat das elektrische Feld …",ok:"einen Knoten.",f:["einen Bauch.","je nach Frequenz einen Knoten oder einen Bauch."],e:"Im Metall gleichen die Elektronen jedes elektrische Feld längs der Wand sofort aus. An der Wand ist das E-Feld deshalb immer null: ein Knoten."},
+  {sit:"Der erste geschmolzene Fleck liegt 3,1 cm vor der Metallwand.",q:"Warum gerade dort?",ok:"Dort liegt der erste Bauch, λ/4 vor dem Knoten an der Wand.",f:["Dort ist die Wand am heißesten.","Dort liegt der erste Knoten des E-Feldes."],e:"Zwischen Knoten und benachbartem Bauch liegt λ/4. Mit λ ≈ 12,2 cm sind das etwa 3,1 cm."},
+  {sit:"Du misst den Abstand nur zwischen zwei benachbarten Flecken statt über fünf Flecken.",q:"Was ist die Folge?",ok:"Das Ergebnis wird ungenauer.",f:["Das Ergebnis wird genauer.","Das Ergebnis ändert sich gar nicht."],e:"Die Mitte eines Flecks kannst du nur auf einige Millimeter genau ablesen. Über vier Abstände verteilt sich dieser Fehler auf die vierfache Strecke."},
+  {sit:"Statt Schokolade nimmst du eine Scheibe trockenes Brot.",q:"Was beobachtest du nach kurzer Zeit?",ok:"Kaum Flecken: Trockenes Brot wird in der Mikrowelle nur wenig warm.",f:["Genau dieselben Flecken wie bei der Schokolade.","Das Brot wird überall gleichmäßig warm."],e:"Mikrowellen erwärmen vor allem Wasser und Fett. Trockenes Brot nimmt wenig Energie auf. Schokolade mit viel Fett zeigt die Flecken gut."}];
+function mikroL3(){ return pick(MIKK6,PRO_LEVEL).map(mc5); }
+Object.assign(PLUS4,{mikro:{titel:"Mikrowellen-Labor", kurz:"Mit Schokolade und Lineal die Lichtgeschwindigkeit messen.", formel:"c = 2 · a · f&emsp;a: Abstand benachbarter Schmelzstellen = λ/2", viz:mikroViz,
+  text:"Im Mikrowellenherd werden die Wellen an den Metallwänden reflektiert. Hin- und rücklaufende Welle bilden eine <b>stehende Welle</b> (wie in Kapitel 3). An der Metallwand ist ein Knoten des elektrischen Feldes. An den Bäuchen ist das Feld am stärksten: Dort wird Schokolade zuerst weich. Ohne Drehteller entstehen so Flecken im Abstand a = λ/2. Mit der Frequenz vom Typenschild folgt c = λ · f = 2 · a · f.",
+  merke:"Benachbarte Bäuche (oder Knoten) einer stehenden Welle liegen λ/2 auseinander. Die Metallwand ist ein Knoten des E-Feldes, der erste Bauch liegt λ/4 davor.",
+  falle:"Der Abstand benachbarter Flecken ist λ/2, nicht λ. Miss über mehrere Flecken und teile durch die Zahl der Abstände, das ist genauer.",
+  praxis:"Haushaltsherde arbeiten mit f = 2,45 GHz, also λ ≈ 12,2 cm. Der Drehteller sorgt dafür, dass das Essen durch Bäuche und Knoten wandert und gleichmäßiger warm wird.",
+  levels:[{name:"Wo schmilzt es?",info:"Mit λ und dem Knoten an der Wand vorhersagen, wo die Schokolade schmilzt.",make:mikroL1},
+          {name:"Messen und rechnen",info:"Flecken am Lineal ablesen, c oder f bestimmen.",make:mikroL2},
+          {name:"Was, wenn …?",info:"Frequenz, Drehteller, Metallwand, Messgenauigkeit.",make:mikroL3}]}});
+/*K6-ENDE*/
+/*K7-ANFANG*/
+/* =====================================================================
+   KAPITEL 7 · Licht als Welle (Doppelspalt, Gitter, Spektrum, Polarisation)
+   Immer exakt: erst tan αₖ = aₖ/e, dann g · sin αₖ = k · λ (Formelsammlung S. 35); I = I₀ · cos² φ (S. 36).
+   Eigene Namen enden auf K7.
+   ===================================================================== */
+const DK7=Math.PI/180;
+// Farbe einer Wellenlänge in nm (Näherung für die Anzeige)
+function farbeK7(nm,a=1){ let r=0,g=0,b=0; if(nm<440){ r=(440-nm)/60; b=1; } else if(nm<490){ g=(nm-440)/50; b=1; } else if(nm<510){ g=1; b=(510-nm)/20; } else if(nm<580){ r=(nm-510)/70; g=1; } else if(nm<645){ r=1; g=(645-nm)/65; } else r=1;
+  const f=nm<420?.35+.65*(nm-380)/40:nm>700?.35+.65*(780-nm)/80:1; return `rgba(${Math.round(255*r*f)},${Math.round(255*g*f)},${Math.round(255*b*f)},${a})`; }
+// Helligkeit hinter N Spalten im Abstand g (beides in m) am Ort a auf dem Schirm im Abstand e (exakt über den Winkel)
+function hellK7(a,e,g,lam,N){ const s=Math.sin(Math.atan(a/e)), u=g*s/lam, q=Math.sin(Math.PI*u); if(Math.abs(q)<1e-9) return 1; const v=Math.sin(N*Math.PI*u)/(N*q); return v*v; }
+const nmK7=v=>Math.round(v*1e9)+" nm", cmK7=v=>fmt((v*100).toFixed(1))+" cm", mmK7=v=>fmt((v*1000).toFixed(v*1000>=9.95?0:1))+" mm";
+// Schirm mit Muster und Lineal; o: {e,g,lam (m oder "weiss"),N,halb (halbe Breite in m), lineal: "mm"|"cm", y, hoehe}
+function schirmK7(st,o){ const {ctx,w}=st, x0=24, x1=w-24, X=a=>(x0+x1)/2+a*(x1-x0)/(2*o.halb), y=o.y, H=o.hoehe||46;
+  ctx.fillStyle="#05080f"; ctx.fillRect(x0,y,x1-x0,H);
+  const L=o.lam==="weiss"?[400,430,460,490,520,550,580,610,640,670,700]:[o.lam*1e9];
+  ctx.save(); ctx.globalCompositeOperation="lighter";
+  for(const nm of L){ for(let px=x0;px<x1;px+=1){ const a=(px-(x0+x1)/2)*2*o.halb/(x1-x0), I=o.einzel?Math.exp(-a*a/(2*Math.pow(o.halb*.45,2))):hellK7(a,o.e,o.g,nm*1e-9,o.N||2); if(I<.02) continue; ctx.fillStyle=farbeK7(nm,Math.min(1,I*(L.length>1?.45:1))); ctx.fillRect(px,y,1.2,H); } }
+  ctx.restore(); ctx.strokeStyle=B3.metall; ctx.lineWidth=1; ctx.strokeRect(x0+.5,y+.5,x1-x0-1,H-1);
+  if(o.lineal){ const yl=y+H+4, mm=o.lineal==="mm", sch=mm?.001:.01, gross=mm?10:10; ctx.fillStyle="#e9e2c8"; ctx.fillRect(x0,yl,x1-x0,22); ctx.fillStyle="#3a3324";
+    const n=Math.floor(o.halb/sch); for(let i=-n;i<=n;i++){ const x=X(i*sch), lang=i%gross===0, halbS=i%5===0; ctx.fillRect(x,yl,1,lang?12:halbS?8:4); if(lang&&Math.abs(i)<n) label(ctx,String(Math.abs(i)),x,yl+21,"#3a3324","center",700,10); }
+    label(ctx,mm?"mm":"cm",x1-2,yl+21,"#3a3324","right",700,10); }
+  return {X,x0,x1}; }
+
+/* ---------- Steckbrief 1 · Doppelspalt ---------- */
+function vizK7Spalt(side){ let lam=650e-9, g=.25e-3, e=2;
+  regler5(side,{name:"Wellenlänge",min:400,max:700,step:10,wert:650,txt:v=>`λ = ${v} nm`,bei:v=>{ lam=v*1e-9; }});
+  regler5(side,{name:"Spaltabstand",min:.1,max:.5,step:.05,wert:.25,txt:v=>`g = ${fmt(v.toFixed(2))} mm`,bei:v=>{ g=v*1e-3; }});
+  regler5(side,{name:"Abstand zum Schirm",min:1,max:3,step:.5,wert:2,txt:v=>`e = ${fmt(v.toFixed(1))} m`,bei:v=>{ e=v; }});
+  const st=canvasFill(mkcv(side,"b3 hoch"));
+  loop(()=>{ buehne(st); const {ctx,w,h}=st, a1=e*Math.tan(Math.asin(lam/g));
+    // Aufbau von oben (nicht maßstäblich)
+    const xs=60, xq=w-50, ym=h*.3, k1=Math.min(h*.18,22+a1*2600);
+    ctx.fillStyle=farbeK7(lam*1e9,.35); ctx.fillRect(14,ym-5,xs-14,10);
+    ctx.strokeStyle=B3.metall; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(xs,ym-48); ctx.lineTo(xs,ym-6); ctx.moveTo(xs,ym-2); ctx.lineTo(xs,ym+2); ctx.moveTo(xs,ym+6); ctx.lineTo(xs,ym+48); ctx.stroke();
+    ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xq,ym-52); ctx.lineTo(xq,ym+52); ctx.stroke();
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=B3.dim; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(xs,ym); ctx.lineTo(xq,ym); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle=farbeK7(lam*1e9); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(xs,ym); ctx.lineTo(xq,ym-k1); ctx.stroke();
+    label(ctx,"α₁",xs+44,ym-6,B3.mark,"left",700,12); darrow(ctx,xq+16,ym,xq+16,ym-k1,B3.txt,1.4); label(ctx,"a₁",xq+20,ym-k1/2+4,B3.txt,"left",700,12);
+    label(ctx,"Doppelspalt",xs,ym-54,B3.dim,"center",700,11); label(ctx,"Schirm",xq,ym-58,B3.dim,"center",700,11);
+    // Schirm in Originalgröße mit mm-Lineal
+    schirmK7(st,{e,g,lam,N:2,halb:.04,lineal:"mm",y:h*.6,hoehe:40});
+    label(ctx,"Schirm in Originalgröße, ±40 mm um die Mitte",w/2,h*.6-8,B3.dim,"center",700,11);
+    schild5(ctx,`α₁ = ${fmt((Math.asin(lam/g)/DK7).toFixed(3))}°   a₁ = e · tan α₁ = ${mmK7(a1)}`,w/2,h-10,B3.mark,13,"center"); }); }
+
+/* ---------- Steckbrief 2 · Gitter ---------- */
+function vizK7Gitter(side){ let N=2, weiss=false; const row=el("div",{class:"k3row"}); side.appendChild(row);
+  seg5(row,[[2,"2 Spalte"],[3,"3"],[5,"5"],[10,"10"],[40,"40"]],()=>N,v=>{ N=v; },true);
+  const row2=el("div",{class:"k3row"}); side.appendChild(row2); seg5(row2,[[false,"roter Laser"],[true,"weißes Licht"]],()=>weiss,v=>{ weiss=v; });
+  const st=canvasFill(mkcv(side,"b3 hoch")), g=1e-3/300, e=1;
+  loop(()=>{ buehne(st); const {ctx,w,h}=st, lam=650e-9;
+    const S=schirmK7(st,{e,g,lam:weiss?"weiss":lam,N,halb:.8,lineal:"cm",y:h*.14,hoehe:44});
+    label(ctx,"Schirm in e = 1,00 m, Gitter mit 300 Linien pro mm",w/2,h*.14-8,B3.dim,"center",700,11);
+    const yb=h*.84, H=h*.3; ctx.strokeStyle=B3.achse; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(S.x0,yb); ctx.lineTo(S.x1,yb); ctx.stroke();
+    const L=weiss?[420,520,650]:[650]; L.forEach(nm=>{ const p=[]; for(let px=S.x0;px<=S.x1;px+=1.5){ const a=(px-(S.x0+S.x1)/2)*1.6/(S.x1-S.x0); p.push([px,yb-H*hellK7(a,e,g,nm*1e-9,N)]); } leucht(ctx,p,farbeK7(nm),2,.7); });
+    for(let k=-3;k<=3;k++){ const s=k*650e-9/g; if(Math.abs(s)>=1) continue; const x=S.X(e*Math.tan(Math.asin(s))); if(x<S.x0||x>S.x1) continue; label(ctx,"k = "+String(k).replace("-","−"),x,yb+16,B3.dim,"center",700,11); }
+    label(ctx,"Helligkeit",S.x0,yb-H-4,B3.dim,"left",700,11);
+    schild5(ctx,weiss?"weiß: in jeder Ordnung ein Spektrum, rot außen":`${N} Spalte: ${N<5?"breite Maxima":"schmale, helle Maxima"} an denselben Stellen`,w/2,h-8,B3.txt,12,"center"); }); }
+
+/* ---------- Steckbrief 3 · Polarisationsfilter ---------- */
+function polBildK7(st,phi,o={}){ const {ctx,w,h}=st, y=h*(o.y||.34), R=Math.min(44,h*.16), xs=[w*.12,w*.32,w*.52,w*.72,w*.9];
+  ctx.strokeStyle="rgba(231,162,60,.45)"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(10,y); ctx.lineTo(w-10,y); ctx.stroke();
+  [0,45,90,135].forEach(d=>{ const t=d*DK7; darrow(ctx,xs[0]-24*Math.cos(t),y-24*Math.sin(t),xs[0]+24*Math.cos(t),y+24*Math.sin(t),B3.a,2); });
+  const filter=(cx,th)=>{ ctx.fillStyle="rgba(200,215,235,.12)"; ctx.beginPath(); ctx.arc(cx,y,R,0,TAU); ctx.fill(); ctx.strokeStyle=B3.metall; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.lineWidth=1.3; for(let d=-R+8;d<=R-8;d+=8){ const hh=Math.sqrt(R*R-d*d)-2, c=Math.cos(th), s=Math.sin(th), mx=cx+d*c, my=y+d*s; ctx.beginPath(); ctx.moveTo(mx-hh*s,my+hh*c); ctx.lineTo(mx+hh*s,my-hh*c); ctx.stroke(); } };
+  filter(xs[1],0); darrow(ctx,xs[2],y+30,xs[2],y-30,B3.a,2.4); filter(xs[3],phi);
+  const A=30*Math.cos(phi); if(Math.abs(A)>1.5) darrow(ctx,xs[4]-A*Math.sin(phi),y+A*Math.cos(phi),xs[4]+A*Math.sin(phi),y-A*Math.cos(phi),B3.a,2.4);
+  label(ctx,"Filter 1",xs[1],y+R+16,B3.dim,"center",700,11); label(ctx,"Filter 2",xs[3],y+R+16,B3.dim,"center",700,11); label(ctx,"E₀",xs[2]+8,y-24,B3.a,"left",700,12);
+  if(Math.abs(A)>1.5) label(ctx,"E₀ · cos φ",xs[4],y+R+16,B3.a,"center",700,11); return {y,R,xs}; }
+function vizK7Pol(side){ let phi=30*DK7;
+  regler5(side,{name:"Drehwinkel des zweiten Filters",min:0,max:180,step:5,wert:30,txt:v=>`φ = ${v}°`,bei:v=>{ phi=v*DK7; }});
+  const st=canvasFill(mkcv(side,"b3 hoch"));
+  loop(()=>{ buehne(st); const {ctx,w,h}=st; polBildK7(st,phi);
+    const gx0=40, gx1=w-30, gy=h*.88, gh=h*.22, X=p=>gx0+(gx1-gx0)*p/Math.PI, p=[];
+    ctx.strokeStyle=B3.achse; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(gx0,gy); ctx.lineTo(gx1,gy); ctx.moveTo(gx0,gy); ctx.lineTo(gx0,gy-gh-8); ctx.stroke();
+    for(let i=0;i<=180;i++){ const q=i*DK7; p.push([X(q),gy-gh*Math.cos(q)**2]); } leucht(ctx,p,B3.mark,2.2,.8);
+    [0,45,90,135,180].forEach(d=>label(ctx,d+"°",X(d*DK7),gy+14,B3.dim,"center",700,10)); label(ctx,"I/I₀",gx0-6,gy-gh-2,B3.mark,"right",700,11);
+    ctx.fillStyle=B3.mark; ctx.beginPath(); ctx.arc(X(phi),gy-gh*Math.cos(phi)**2,6,0,TAU); ctx.fill();
+    schild5(ctx,`I = I₀ · cos² ${Math.round(phi/DK7)}° = ${Math.round(100*Math.cos(phi)**2)} % von I₀`,X(Math.PI/2),gy-gh*.62,B3.mark,13,"center"); }); }
+
+/* =====================================================================
+   Challenge · Laserlabor
+   ===================================================================== */
+// Level 1 · Was ändert sich? Erst vorhersagen, dann vorher und nachher vergleichen (Doppelspalt, e = 2,0 m)
+const WAS_K7=[{t:"Statt des roten Lasers (650 nm) nimmst du einen blauen (450 nm).",n:{lam:450e-9},ok:"Die Maxima rücken zusammen.",fb:"Kleineres λ, also nach g · sin αₖ = k · λ kleinere Winkel."},
+  {t:"Statt des grünen Lasers (532 nm) nimmst du einen roten (650 nm).",v:{lam:532e-9},n:{lam:650e-9},ok:"Die Maxima rücken auseinander.",fb:"Größeres λ, also größere Winkel."},
+  {t:"Du nimmst einen Doppelspalt mit doppeltem Spaltabstand g.",n:{g:.5e-3},ok:"Die Maxima rücken zusammen, auf etwa den halben Abstand.",fb:"Bei doppeltem g halbiert sich sin αₖ, bei kleinen Winkeln auch aₖ."},
+  {t:"Du nimmst einen Doppelspalt mit halbem Spaltabstand g.",n:{g:.125e-3},ok:"Die Maxima rücken auseinander, auf etwa den doppelten Abstand.",fb:"Bei halbem g verdoppelt sich sin αₖ."},
+  {t:"Du stellst den Schirm doppelt so weit weg.",n:{e:4},ok:"Die Maxima rücken auseinander, auf etwa den doppelten Abstand.",fb:"Die Winkel bleiben gleich, aber aₖ = e · tan αₖ wächst mit e."},
+  {t:"Du ersetzt den Doppelspalt durch ein Gitter mit derselben Gitterkonstante g.",n:{N:12},ok:"Die Maxima bleiben, wo sie sind, werden aber schmaler und heller.",fb:"Die Lage hängt nur von g und λ ab, nicht von der Zahl der Spalte."},
+  {t:"Du verdeckst einen der beiden Spalte.",n:{einzel:true},ok:"Die Streifen verschwinden, es bleibt ein breiter heller Fleck.",fb:"Mit nur einer Quelle gibt es keine zweite Welle, mit der sich das Licht auslöschen könnte."}];
+const ANTW_K7=["Die Maxima rücken zusammen.","Die Maxima rücken auseinander.","Die Maxima rücken zusammen, auf etwa den halben Abstand.","Die Maxima rücken auseinander, auf etwa den doppelten Abstand.","Die Maxima bleiben, wo sie sind, werden aber schmaler und heller.","Die Streifen verschwinden, es bleibt ein breiter heller Fleck.","Das Muster bleibt gleich, nur heller."];
+function wasTaskK7(it){ const v=Object.assign({lam:650e-9,g:.25e-3,e:2,N:2},it.v||{}), n=Object.assign({},v,it.n);
+  const falsch=shuffle(ANTW_K7.filter(a=>a!==it.ok&&!(it.ok.startsWith(a.slice(0,24))||a.startsWith(it.ok.slice(0,24))))).slice(0,3);
+  return mcTask({q:"Wie ändert sich das Muster auf dem Schirm?",badge:"Erst vorhersagen",opts:[{t:it.ok,ok:true}].concat(falsch.map(t=>({t,fb:it.fb}))),erkl:it.fb,
+    viz:api=>{ api.situation("Ein Laser beleuchtet einen Doppelspalt (g = 0,25 mm), der Schirm steht 2,0 m entfernt. "+it.t); const st=canvasFill(api.cv("b3 gross5")); let zeig=false;
+      loop(()=>{ buehne(st); const {ctx,w,h}=st; schirmK7(st,Object.assign({halb:.03,y:h*.16,hoehe:54},v)); label(ctx,"vorher",24,h*.16-8,B3.dim,"left",700,12);
+        if(zeig){ schirmK7(st,Object.assign({halb:.03,y:h*.56,hoehe:54},n)); label(ctx,"nachher",24,h*.56-8,B3.txt,"left",700,12); }
+        else label(ctx,"nachher: ?",w/2,h*.56+32,B3.dim,"center",700,16);
+        schild5(ctx,zeig?"gleicher Ausschnitt: ±3 cm um die Mitte":"Erst vorhersagen, dann zeigt sich das neue Muster.",w/2,h-10,B3.txt,12,"center"); });
+      return {reveal(){ zeig=true; }}; }}); }
+function laserL1(){ return pick(WAS_K7,PRO_LEVEL).map(wasTaskK7); }
+
+// Level 2 · Am Schirm messen: Abstand der beiden Maxima k. Ordnung ablesen, dann λ (exakt über tan und sin)
+const MESS_K7=[{N:600,nm:650,e:.8,k:1},{N:600,nm:532,e:1,k:1},{N:500,nm:650,e:1,k:1},{N:800,nm:532,e:.8,k:1},{N:1000,nm:405,e:.8,k:1},{N:300,nm:650,e:.8,k:2},{N:300,nm:532,e:1,k:2}];
+function messTaskK7(it){ const g=1e-3/it.N, lam=it.nm*1e-9, al=Math.asin(it.k*lam/g), a=it.e*Math.tan(al), d=2*a, aL=Math.round(d*200)/400;   // abgelesen auf 0,5 cm genau
+  const l=(aa,sinTan)=>g*(sinTan?aa/it.e:Math.sin(Math.atan(aa/it.e)))/it.k;
+  const opts=opts4([{t:nmK7(l(aL)),ok:true},{t:nmK7(l(2*aL)),fb:"Du hast den ganzen Abstand 2 · aₖ als aₖ genommen. aₖ wird von der Mitte aus gemessen."},{t:nmK7(l(aL,true)),fb:"Du hast sin αₖ = aₖ/e gesetzt. Bei großen Winkeln ist sin α ≠ tan α: Erst α über tan α = aₖ/e bestimmen."},
+    {t:nmK7(it.k===2?l(aL)*2:g*Math.sin(Math.atan(it.e/aL))),fb:it.k===2?"Es ist das 2. Maximum: g · sin α₂ = 2 · λ, also durch 2 teilen.":"tan α = Gegenkathete durch Ankathete: aₖ/e, nicht e/aₖ."}]);
+  return mcTask({q:`Lies den Abstand der beiden Maxima ${it.k}. Ordnung ab. Wie groß ist λ?`,badge:"Messen und rechnen",hint:"Erst aₖ (halber Abstand), dann tan αₖ = aₖ/e, dann λ = g · sin αₖ / k.",opts,
+    erkl:`Abgelesen: 2 · a${it.k===1?"₁":"₂"} ≈ ${cmK7(2*aL)}, also a${it.k===1?"₁":"₂"} ≈ ${cmK7(aL)}. tan α = ${fmt((aL*100).toFixed(1))} cm : ${fmt((it.e*100).toFixed(0))} cm ⇒ α ≈ ${fmt((Math.atan(aL/it.e)/DK7).toFixed(1))}°. g = 1 mm : ${it.N} ≈ ${fmt((g*1e6).toFixed(3))} µm. λ = g · sin α${it.k===2?" : 2":""} ≈ ${nmK7(l(aL))}.`,
+    viz:api=>{ api.situation(`Ein Laser fällt auf ein Gitter mit ${it.N} Linien pro Millimeter. Der Schirm steht e = ${fmt(it.e.toFixed(2))} m entfernt.`); const st=canvasFill(api.cv("b3 gross5"));
+      loop(()=>{ buehne(st); const {ctx,w,h}=st, halb=Math.max(.6,Math.ceil((a+.08)*10)/10), S=schirmK7(st,{e:it.e,g,lam,N:40,halb,lineal:"cm",y:h*.3,hoehe:80});
+        for(let k=-3;k<=3;k++){ const s=k*lam/g; if(Math.abs(s)>=1) continue; const x=S.X(it.e*Math.tan(Math.asin(s))); if(x<S.x0||x>S.x1) continue; label(ctx,"k = "+String(k).replace("-","−"),x,h*.3-8,k===it.k||k===-it.k?B3.mark:B3.dim,"center",700,11); }
+        label(ctx,"Schirm mit Lineal (cm), Nullpunkt in der Mitte",w/2,h*.3+130,B3.dim,"center",700,11); }); return {}; }}); }
+function laserL2(){ return pick(MESS_K7,PRO_LEVEL).map(messTaskK7); }
+
+// Level 3 · Gitter und Polarisation rechnen; falsche Antworten = typische Fehler
+const RECH_K7=[
+  ()=>({sit:"Ein Gitter hat 600 Linien pro Millimeter. Es wird mit rotem Laserlicht (λ = 650 nm) beleuchtet.",q:"Welches ist die höchste Ordnung, die auftritt?",opts:[{t:"k = 2",ok:true},{t:"k = 3",fb:"g/λ ≈ 2,56: k muss kleiner bleiben, also abrunden."},{t:"k = 5",fb:"Das ist die Zahl aller Maxima (2 · 2 + 1), nicht die höchste Ordnung."},{t:"k = 1",fb:"Auch k = 2 ist möglich: 2 · 650 nm = 1,3 µm < g ≈ 1,67 µm."}],erkl:"g = 1 mm : 600 ≈ 1,667 µm. sin αₖ = k · λ/g ≤ 1, also k ≤ g/λ = 1,667 µm : 0,650 µm ≈ 2,56. Höchste Ordnung: k = 2."}),
+  ()=>({sit:"Ein Gitter mit 300 Linien pro Millimeter wird mit grünem Laserlicht (λ = 532 nm) beleuchtet.",q:"Unter welchem Winkel liegt das Maximum 2. Ordnung?",opts:[{t:"α₂ ≈ 18,6°",ok:true},{t:"α₂ ≈ 9,2°",fb:"Das ist das 1. Maximum. Für k = 2 steht 2 · λ in der Formel."},{t:"α₂ ≈ 17,7°",fb:"sin α₂ = 0,319, also arcsin, nicht arctan."},{t:"α₂ ≈ 0,32°",fb:"0,319 ist sin α₂, nicht der Winkel selbst."}],erkl:"g = 1 mm : 300 ≈ 3,333 µm. sin α₂ = 2 · λ/g = 2 · 0,532 µm : 3,333 µm ≈ 0,319 ⇒ α₂ ≈ 18,6°."}),
+  ()=>({sit:"Ein grüner Laser (λ = 532 nm) beleuchtet ein Gitter mit 600 Linien pro Millimeter. Der Schirm steht e = 1,00 m entfernt.",q:"Wie weit liegt das 1. Maximum von der Mitte entfernt?",opts:[{t:"a₁ ≈ 33,7 cm",ok:true},{t:"a₁ ≈ 31,9 cm",fb:"Das ist e · sin α₁. Am Schirm gilt tan α₁ = a₁/e, also a₁ = e · tan α₁."},{t:"a₁ ≈ 67,4 cm",fb:"Das ist der Abstand vom linken zum rechten 1. Maximum."},{t:"a₁ ≈ 3,4 cm",fb:"Prüfe die Einheiten: e = 1,00 m = 100 cm."}],erkl:"sin α₁ = 0,532 µm : 1,667 µm ≈ 0,319 ⇒ α₁ ≈ 18,6°. a₁ = e · tan α₁ = 1,00 m · tan 18,6° ≈ 0,337 m."}),
+  ()=>({sit:"Ein roter Laser (λ = 650 nm) fällt auf ein unbekanntes Gitter. Auf dem Schirm in e = 1,00 m Entfernung liegt das 1. Maximum a₁ = 42 cm neben der Mitte.",q:"Wie viele Linien pro Millimeter hat das Gitter?",opts:[{t:"etwa 600",ok:true},{t:"etwa 650",fb:"Du hast sin α₁ = a₁/e gesetzt. Erst α₁ über tan α₁ = a₁/e bestimmen."},{t:"etwa 1000",fb:"a₁ = 42 cm ist schon der Abstand von der Mitte. Du hast mit 84 cm gerechnet."},{t:"etwa 1,7",fb:"1,7 µm ist die Gitterkonstante g. Die Zahl der Linien pro mm ist N = 1 mm : g."}],erkl:"tan α₁ = 0,42 m : 1,00 m ⇒ α₁ ≈ 22,8°. g = λ / sin α₁ = 650 nm : 0,387 ≈ 1,68 µm. N = 1 mm : 1,68 µm ≈ 600 Linien pro mm."}),
+  ()=>({sit:"Weißes Licht fällt auf ein Gitter. Auf dem Schirm entstehen neben der weißen Mitte farbige Streifen.",q:"Welche Farbe liegt im Spektrum 1. Ordnung am weitesten außen?",opts:[{t:"Rot",ok:true},{t:"Violett",fb:"Violett hat die kleinste Wellenlänge und den kleinsten Winkel: Es liegt innen."},{t:"Grün",fb:"Grün liegt in der Mitte des Spektrums."}],erkl:"sin α₁ = λ/g: Je größer λ, desto größer der Winkel. Rot hat die größte Wellenlänge im sichtbaren Licht und liegt außen."}),
+  ()=>({sit:"Hinter einem ersten Polarisationsfilter hat das Licht die Intensität I₀. Ein zweiter Filter ist um φ = 30° dagegen gedreht.",q:"Welcher Anteil kommt durch?",opts:[{t:"75 %",ok:true},{t:"87 %",fb:"cos 30° ≈ 0,87 ist der Anteil der Amplitude. Die Intensität geht mit cos²."},{t:"25 %",fb:"Das ist sin² 30°. Es gilt I = I₀ · cos² φ."},{t:"50 %",fb:"Die Hälfte kommt bei φ = 45° durch."}],erkl:"I = I₀ · cos² 30° = I₀ · 0,866² ≈ 0,75 · I₀ (Formelsammlung S. 36)."}),
+  ()=>({sit:"Zwei Polarisationsfilter stehen gekreuzt (φ = 90°), es ist dunkel. Nun stellst du einen dritten Filter dazwischen, um 45° gegen beide gedreht.",q:"Welcher Anteil von I₀ (Intensität hinter dem ersten Filter) kommt jetzt durch?",opts:[{t:"25 %",ok:true},{t:"0 %",fb:"Der mittlere Filter lässt Licht in 45°-Richtung durch. Gegen diese Richtung ist der letzte Filter nur um 45° gedreht."},{t:"50 %",fb:"Hinter dem mittleren Filter sind es 50 %, davon kommt am letzten Filter wieder nur die Hälfte durch."},{t:"12,5 %",fb:"I₀ ist schon die Intensität hinter dem ersten Filter. Es folgen nur zwei Schritte mit cos² 45°."}],erkl:"Erst 45° zum mittleren Filter: I₀ · cos² 45° = 0,5 · I₀. Dann 45° zum letzten Filter: 0,5 · I₀ · cos² 45° = 0,25 · I₀."}),
+  ()=>({sit:"Ein roter Laser (λ = 650 nm) beleuchtet einen Doppelspalt mit g = 0,25 mm. Der Schirm steht e = 2,0 m entfernt.",q:"Wie weit liegt das 1. Maximum von der Mitte entfernt?",opts:[{t:"a₁ ≈ 5,2 mm",ok:true},{t:"a₁ ≈ 10,4 mm",fb:"Das ist der Abstand vom linken zum rechten 1. Maximum."},{t:"a₁ ≈ 2,6 mm",fb:"e = 2,0 m nicht vergessen: a₁ = e · tan α₁."},{t:"a₁ ≈ 0,52 mm",fb:"Prüfe die Zehnerpotenzen: g = 0,25 mm = 2,5 · 10⁻⁴ m."}],erkl:"sin α₁ = λ/g = 650 · 10⁻⁹ m : 2,5 · 10⁻⁴ m = 0,0026 ⇒ α₁ ≈ 0,149°. a₁ = e · tan α₁ = 2,0 m · 0,0026 ≈ 5,2 mm."})];
+function laserL3(){ return pick(RECH_K7,PRO_LEVEL).map(f=>mcTask(f())); }
+/*K7-ENDE*/
 /* =====================================================================
    CHALLENGES
    ===================================================================== */
@@ -3876,6 +4417,25 @@ const CH = {
             {name:"λ aus dem Muster messen",info:"Winkel einer Knotenlinie messen, dann g · sin αₖ = (2k − 1) · λ/2.",make:karteL2},
             {name:"Was, wenn …?",info:"Frequenz, Abstand, Gegentakt: erst vorhersagen, dann ansehen.",make:()=>pick(C5_L3,PRO_LEVEL).map(wasWenn5)}]}
 /*K5-ENDE*/
+/*K6-ANFANG*/  ,
+  thomson:{titel:"Elektromagnetischer Schwingkreis", spiel:"Vorhersagen und rechnen", art:"Schwingkreis", kurz:"Ich kann mit T = 2π · √(L · C) vorhersagen und rechnen.",
+    intro:"Erst sagst du voraus, wie sich f oder T ändert, wenn L oder C sich ändern. Danach rechnest du mit der Thomson'schen Schwingungsgleichung. Zum Schluss verbindest du das Q-t-Diagramm mit der Energie in den Feldern.",
+    levels:[{name:"Was ändert sich?",info:"L oder C ändern sich: Wie ändern sich T und f?",make:thomsonL1},
+            {name:"Thomson-Gleichung",info:"f, C oder L berechnen: Radio, NFC-Karte, Kochfeld.",make:thomsonL2},
+            {name:"Energie im Schwingkreis",info:"Im Q-t-Diagramm den passenden Zeitpunkt antippen.",make:thomsonL3}]},
+  antenne:{titel:"Hertz'scher Dipol", spiel:"Antennenbauer", art:"Dipol und Empfang", kurz:"Ich kann Strom, Ladung und Länge eines Dipols bestimmen und seinen Empfang vorhersagen.",
+    intro:"Zuerst zeigst du am Stab, wo Strom und Ladung sitzen. Dann bestimmst du, wie lang eine Antenne für eine Frequenz sein muss. Zum Schluss sagst du voraus, wo ein Sender gut, schlecht oder gar nicht zu empfangen ist.",
+    levels:[{name:"Strom und Ladung",info:"Am Dipol antippen: Knoten und Bauch des Stroms, Ort der Ladung.",make:antenneL1},
+            {name:"Die richtige Länge",info:"ℓ = λ/2: Antennenlänge aus der Frequenz und umgekehrt.",make:antenneL2},
+            {name:"Empfang",info:"Welches Haus empfängt nichts? Wie hältst du die Antenne?",make:antenneL3}]}
+/*K6-ENDE*/
+/*K7-ANFANG*/  ,
+  laser:{titel:"Interferenz am Doppelspalt und Gitter", spiel:"Laserlabor", art:"Licht", kurz:"Ich kann Interferenzmuster vorhersagen, ausmessen und daraus λ bestimmen.",
+    intro:"Zuerst sagst du voraus, wie sich das Streifenmuster ändert. Dann misst du am Schirm und bestimmst die Wellenlänge eines Lasers. Zum Schluss rechnest du mit Gitter und Polarisationsfilter.",
+    levels:[{name:"Was ändert sich?",info:"λ, g, e oder Gitter statt Doppelspalt: Wohin wandern die Maxima?",make:laserL1},
+            {name:"Am Schirm messen",info:"Abstand der Maxima am Lineal ablesen, dann λ bestimmen.",make:laserL2},
+            {name:"Gitter und Polarisation",info:"Ordnungen, Winkel, Abstände und cos² φ berechnen.",make:laserL3}]}
+/*K7-ENDE*/
 };
 
 /* =====================================================================
@@ -3903,7 +4463,7 @@ function renderHome(){
   const brand=el("div",{class:"brand"});
   const logo=el("button",{class:"logo","aria-label":"Wellen-Werkstatt"},`<svg width="50" height="50" viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="12" fill="none" stroke="var(--line)" stroke-width="2"/><path d="M6 23 C 11 9, 16 9, 20 23 S 29 37, 33 23 S 39 13, 40 16" fill="none" stroke="var(--wave)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="23" r="3.6" fill="var(--mark)"/></svg>`);
   attachLogoHold(logo);
-  brand.append(logo,el("div",{},`<h1>Wellen-Werkstatt</h1><p>BPE 10 · Mechanische Wellen</p>`));
+  brand.append(logo,el("div",{},`<h1>Wellen-Werkstatt</h1><p>Mechanische und elektromagnetische Wellen</p>`));
   const tabs=el("nav",{class:"tabs","aria-label":"Kapitel"});
   if(teacher){ const tb=el("button",{class:"teacher"},"Lehrkraft-Modus: alles frei ✕"); tb.addEventListener("click",()=>{ teacher=false; renderHome(); }); tabs.appendChild(tb); }
   KAPITEL.forEach(k=>{ const b=el("button",{class:"tab","aria-pressed":String(k.id===aktK)},`<span class="nr">${k.nr}</span>${k.titel}`);
@@ -4569,7 +5129,126 @@ const HSK={
     g+=hsK(E1[0],E1[1],6,"#1f6fd1")+hsK(E2[0],E2[1],6,"#1f6fd1")+hsT(E1[0]-12,E1[1]+5,"E₁","gr","end")+hsT(E2[0]-12,E2[1]+5,"E₂","gr","end");
     g+=hsPf(id,x0-36,E1[1],x0-36,E2[1],"k","k",true)+hsT(x0-44,y0+5,"g","gr","end");
     g+=hsT(612,y0-6,"Δs = 0: Verstärkung","st","end")+hsT(612,22,"Knotenlinien","mt","end");
-    return hsSvg(id,640,260,g,"Interferenz zweier Kreiswellen"); }
+    return hsSvg(id,640,260,g,"Interferenz zweier Kreiswellen"); }/*K6-HEFT*/,
+  /* ---------- Kapitel 6 ---------- */
+  schwingkreis(){ const id="hk-sk", xc=70, xl=200, yo=40, yu=200, p1=106, p2=134; let g="";
+    const draht=d=>`<path d="${d}" fill="none" stroke="#1d2430" stroke-width="2.6" stroke-linejoin="round"/>`;
+    let sp=`M${xl} ${yo}V64`; for(let i=0;i<6;i++) sp+=`A8 8 0 0 1 ${xl} ${64+(i+1)*16}`;
+    g+=draht(`M${xc} ${p1}V${yo}H${xl}`)+draht(sp+`V${yu}H${xc}V${p2}`);
+    g+=`<ellipse cx="${xl+4}" cy="112" rx="34" ry="66" class="md"/>`;
+    g+=`<rect x="${xc-28}" y="${p1-4}" width="56" height="5" fill="#1d2430"/><rect x="${xc-28}" y="${p2-1}" width="56" height="5" fill="#1d2430"/>`;
+    [xc-16,xc,xc+16].forEach(x=>{ g+=hsPf(id,x,p1+4,x,p2-4,"b","pb"); });
+    g+=hsT(xc-17,p1-10,"+","gr")+hsT(xc+17,p1-10,"+","gr")+hsT(xc-17,p2+22,"−","gr")+hsT(xc+17,p2+22,"−","gr")+hsT(xc-40,124,"C","gr","end")+hsT(xl+46,112,"L","gr","start");
+    g+=hsT(xc+36,125,"E-Feld","bt","start")+hsT(xl+46,134,"B-Feld","mt","start");
+    const sp4=[["t = 0","Q maximal","I = 0",1,0],["t = T/4","Q = 0","I maximal",0,1],["t = T/2","Q umgepolt","I = 0",1,0],["t = 3T/4","Q = 0","I zurück",0,1]], y0=196, H=96;
+    sp4.forEach(([t,a,b,e,m],i)=>{ const x=338+i*82; g+=hsT(x,40,t,"gr")+hsT(x,60,a,"st")+hsT(x,76,b,"st");
+      if(e) g+=`<rect x="${x-24}" y="${y0-H}" width="20" height="${H}" fill="#1f6fd1"/>`; if(m) g+=`<rect x="${x+4}" y="${y0-H}" width="20" height="${H}" fill="#c46a00"/>`;
+      g+=hsL(x-32,y0,x+32,y0,"ax")+hsT(x-14,y0+18,"E","bt")+hsT(x+14,y0+18,"B","mt"); });
+    g+=hsT(462,236,"Energie im elektrischen (E) und im magnetischen Feld (B)","st");
+    return hsSvg(id,640,246,g,"Elektromagnetischer Schwingkreis"); },
+  aufbiegen(){ const id="hk-auf", T=62, U=192; let g="";
+    const draht=d=>`<path d="${d}" fill="none" stroke="#1d2430" stroke-width="2.6" stroke-linejoin="round"/>`, platte=(x,y,w)=>`<rect x="${x-w/2}" y="${y-2}" width="${w}" height="4.5" fill="#1d2430"/>`;
+    const spule=(x,y,n,h)=>{ let d=""; for(let i=0;i<n;i++) d+=`A${h/2} ${h/2} 0 0 1 ${x} ${y+(i+1)*h}`; return d; };
+    const feld=(cx,y1,y2,ks)=>ks.map(k=>`<path class="wb" d="M${cx-3} ${y1} C${cx-k} ${y1+18} ${cx-k} ${y2-18} ${cx-3} ${y2}"/><path class="wb" d="M${cx+3} ${y1} C${cx+k} ${y1+18} ${cx+k} ${y2-18} ${cx+3} ${y2}"/>`).join("");
+    g+=hsPf(id,30,26,612,26,"o","m")+hsT(321,18,"f steigt: L und C werden kleiner, das Feld greift in den Raum","mt");
+    { const cx=80, xa=cx-38, xb=cx+38; g+=draht(`M${xa} 116V${T}H${xb}V86${spule(xb,86,6,13)}V${U}H${xa}V132`)+platte(xa,116,34)+platte(xa,132,34)+hsPf(id,xa-8,119,xa-8,129,"b","pb")+hsPf(id,xa+8,119,xa+8,129,"b","pb"); }
+    { const cx=240, xa=cx-38, xb=cx+38; g+=draht(`M${xa} 119V${T}H${xb}V112${spule(xb,112,2,14)}V${U}H${xa}V129`)+platte(xa,119,18)+platte(xa,129,18); }
+    { const cx=400; g+=draht(`M${cx} ${T}V110A12 12 0 0 1 ${cx} 134V${U}`)+platte(cx,T,26)+platte(cx,U,26)+feld(cx,T+4,U-4,[46,80])+hsT(cx+20,T+4,"+","gr","start")+hsT(cx+20,U+4,"−","gr","start"); }
+    { const cx=560; g+=`<line x1="${cx}" y1="${T-6}" x2="${cx}" y2="${U+6}" stroke="#1d2430" stroke-width="4.5"/>`+feld(cx,T-2,U+2,[52,96])+hsT(cx+12,T-6,"+","gr","start")+hsT(cx+12,U+12,"−","gr","start"); }
+    [[80,"geschlossener","Schwingkreis"],[240,"weniger Windungen,","kleinere Platten"],[400,"Kondensator","aufgebogen"],[560,"Hertz'scher","Dipol"]].forEach(([x,a,b])=>{ g+=hsT(x,226,a,"gr")+hsT(x,244,b,"gr"); });
+    return hsSvg(id,640,254,g,"Vom Schwingkreis zum Dipol"); },
+  dipol(){ const id="hk-dip", x0=110, x1=530, y=130, u=x=>(x-x0)/(x1-x0); let g="";
+    g+=`<path d="${hsPfad(x=>y-70*Math.sin(Math.PI*u(x)),x0,x1)}Z" fill="#dfeafa"/><path d="M${x0} ${y}${hsPfad(x=>y+58*Math.abs(Math.cos(Math.PI*u(x))),x0,x1).replace("M","L")}L${x1} ${y}Z" fill="#fbe6cf"/>`;
+    g+=`<path class="w" d="${hsPfad(x=>y-70*Math.sin(Math.PI*u(x)),x0,x1)}"/><path class="m" stroke-width="2.6" d="${hsPfad(x=>y+58*Math.abs(Math.cos(Math.PI*u(x))),x0,x1)}"/>`;
+    g+=`<line x1="${x0}" y1="${y}" x2="314" y2="${y}" stroke="#1d2430" stroke-width="5"/><line x1="326" y1="${y}" x2="${x1}" y2="${y}" stroke="#1d2430" stroke-width="5"/>`;
+    g+=hsT(320,44,"Strom: Bauch in der Mitte","bt")+hsT(x0-8,y-8,"Knoten","bt","end")+hsT(x1+8,y-8,"Knoten","bt","start");
+    g+=hsT(320,214,"Ladung: an den Enden am größten","mt")+hsT(x0-8,y+30,"±","gr","end")+hsT(x1+8,y+30,"∓","gr","start");
+    g+=hsPf(id,x0,240,x1,240,"k","k",true)+hsT(320,260,"ℓ = λ/2","gr");
+    return hsSvg(id,640,268,g,"Strom und Ladung im Hertz'schen Dipol"); },
+  abloesung(){ const id="hk-abl", y1=95, y2=165; let g="";
+    const stab=(cx,o,u)=>`<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#1d2430" stroke-width="4.5"/>`+hsT(cx+9,y1-6,o,"gr","start")+hsT(cx+9,y2+18,u,"gr","start");
+    const bog=(cx,k,s)=>`<path class="wb" d="M${cx+3*s} ${y1+2} C${cx+k*s} ${y1-16} ${cx+k*s} ${y2+16} ${cx+3*s} ${y2-2}"/>`;
+    const pf=(x,ab)=>hsPf(id,x,ab?124:136,x,ab?136:124,"b","pb");
+    { const cx=110; [30,56,82].forEach(k=>{ g+=bog(cx,k,1)+bog(cx,k,-1); g+=pf(cx+.75*k,true)+pf(cx-.75*k,true); }); g+=stab(cx,"+","−"); }
+    { const cx=320; [1,-1].forEach(s=>{ g+=`<path class="wb" d="M${cx+3*s} ${y1+2} C${cx+14*s} ${y1+6} ${cx+16*s} 116 ${cx+20*s} 124 C${cx+28*s} 72 ${cx+80*s} 64 ${cx+82*s} 130 C${cx+80*s} 196 ${cx+28*s} 188 ${cx+20*s} 136 C${cx+16*s} 144 ${cx+14*s} ${y2-6} ${cx+3*s} ${y2-2}"/>`+pf(cx+82*s,true); }); g+=stab(cx,"+","−"); }
+    { const cx=530; [1,-1].forEach(s=>{ g+=bog(cx,30,s)+pf(cx+22*s,false); g+=`<ellipse cx="${cx+78*s}" cy="130" rx="20" ry="46" class="wb"/>`+pf(cx+98*s,true)+pf(cx+58*s,false)+hsPf(id,cx+66*s,72,cx+100*s,72,"o","m"); }); g+=stab(cx,"−","+")+hsT(cx+104,66,"c","mt","start")+hsT(cx-104,66,"c","mt","end"); }
+    [[110,"①","Ladungen an den Enden:","Feld zwischen + und −"],[320,"②","Die Ladungen wandern zurück:","Feldlinien schnüren sich ab"],[530,"③","umgepolt: geschlossene Feld-","linien lösen sich, laufen fort"]].forEach(([x,n,a,b])=>{ g+=hsT(x,214,n,"gr")+hsT(x,234,a,"st")+hsT(x,250,b,"st"); });
+    return hsSvg(id,640,258,g,"Das Feld löst sich vom Dipol ab"); },
+  nahfern(){ const id="hk-nf"; let g="";
+    const bild=(x0,ph,titel,unter)=>{ const w=250, y0=112, A=46, X=u=>x0+u*w; let s=hsPf(id,x0,y0,x0+w+16,y0,"k","ax")+hsT(x0+w+20,y0+5,"t","gr","start");
+      s+=`<path class="w" d="${hsPfad(x=>y0-A*Math.cos(2*Math.PI*1.5*(x-x0)/w),x0,X(1))}"/><path class="m" stroke-width="2.8" d="${hsPfad(x=>y0-.62*A*Math.cos(2*Math.PI*1.5*(x-x0)/w+ph),x0,X(1))}"/>`;
+      if(ph){ const a=X(.75/1.5), b=X(1/1.5); s+=hsL(b,y0-A-4,b,y0+A+4,"g")+hsPf(id,a,y0-A-12,b,y0-A-12,"k","k",true)+hsT((a+b)/2,y0-A-18,"T/4","gr"); }
+      return s+hsT(x0+w/2,20,titel,"gr")+hsT(x0+w/2,192,unter,"st"); };
+    g+=bild(40,Math.PI/2,"Nahfeld (r ≪ λ)","E und B um T/4 verschoben, wie Q und I")+bild(350,0,"Fernfeld (r ≳ λ/2)","E und B im Gleichtakt");
+    g+=hsT(196,222,"E","bt","end")+hsT(208,222,"und","st","start")+hsT(240,222,"B","mt","start");
+    return hsSvg(id,640,230,g,"Nahfeld und Fernfeld"); },
+  emwelle(){ const id="hk-emw", y=140, xa=50, xe=570, L=240, E=x=>80*Math.sin(2*Math.PI*(x-xa)/L), B=x=>75*Math.sin(2*Math.PI*(x-xa)/L); let g="";
+    for(let x=xa;x<=xe;x+=12){ g+=hsL(x,y,x,y-E(x),"wl")+`<line x1="${x}" y1="${y}" x2="${hsN(x-.28*B(x))}" y2="${hsN(y+.52*B(x))}" stroke="#f0c9a0" stroke-width="1.4"/>`; }
+    g+=hsPf(id,30,y,604,y,"k","ax")+hsT(612,y+5,"c","gr","start");
+    g+=`<path class="w" d="${hsPfad(x=>y-E(x),xa,xe)}"/><path class="m" stroke-width="2.8" d="M${[...Array(161)].map((_,i)=>{ const x=xa+(xe-xa)*i/160; return hsN(x-.28*B(x))+" "+hsN(y+.52*B(x)); }).join("L")}"/>`;
+    g+=hsT(110,48,"E","bt")+hsT(70,202,"B","mt");
+    g+=hsPf(id,110,28,350,28,"k","k",true)+hsT(230,20,"λ","gr");
+    g+=hsT(30,240,"E ⟂ B, beide ⟂ zur Ausbreitungsrichtung (c), E und B im Gleichtakt","st","start");
+    return hsSvg(id,640,250,g,"Elektromagnetische Welle"); },
+  emspektrum(){ const id="hk-spk", X=v=>30+(v-1)*29, y1=72, y2=108, lg=Math.log10(3e8); let g="";
+    g+=`<defs><linearGradient id="${id}-rb" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#d7263d"/><stop offset=".22" stop-color="#f28c28"/><stop offset=".4" stop-color="#f5d63d"/><stop offset=".58" stop-color="#3aa655"/><stop offset=".78" stop-color="#2a6fdb"/><stop offset="1" stop-color="#7b3fbf"/></linearGradient></defs>`;
+    [[1,4,"Wechselstrom","#eef1f5"],[4,9,"Radiowellen","#dfeafa"],[9,11.5,"Mikrowellen","#cfe0f7"],[11.5,14.58,"Infrarot","#f6dccb"],[14.9,16.5,"UV","#e6dcf4"],[16.5,19.5,"Röntgen","#dde3ea"],[19.5,21,"Gamma","#cfd6df"]].forEach(([a,b,t,f])=>{
+      g+=`<rect x="${hsN(X(a))}" y="${y1}" width="${hsN(X(b)-X(a))}" height="${y2-y1}" fill="${f}" stroke="#9aa5b5" stroke-width="1"/>`+`<text x="${hsN((X(a)+X(b))/2)}" y="${y1+22}" text-anchor="middle" style="font-size:11.5px;font-weight:700">${t}</text>`; });
+    g+=`<rect x="${hsN(X(14.58))}" y="${y1}" width="${hsN(X(14.9)-X(14.58))}" height="${y2-y1}" fill="url(#${id}-rb)"/>`;
+    for(let v=1;v<=21;v++) g+=hsL(X(v),y1-6,X(v),y1,"ax");
+    [[2,"10² Hz"],[6,"10⁶ Hz"],[10,"10¹⁰ Hz"],[14,"10¹⁴ Hz"],[18,"10¹⁸ Hz"]].forEach(([v,t])=>{ g+=hsT(X(v),y1-11,t,"st"); });
+    g+=hsT(30,30,"Frequenz f →","gr","start");
+    [[6,"1000 km"],[3,"1 km"],[0,"1 m"],[-3,"1 mm"],[-6,"1 µm"],[-9,"1 nm"],[-12,"1 pm"]].forEach(([e,t])=>{ const x=X(lg-e); g+=hsL(x,y2,x,y2+6,"ax")+hsT(x,y2+21,t,"st"); });
+    g+=hsT(30,y2+42,"← Wellenlänge λ","gr","start");
+    const a=X(14.58), b=X(14.9); g+=hsL(a,y2,330,158,"k")+hsL(b,y2,530,158,"k")+`<rect x="330" y="158" width="200" height="18" fill="url(#${id}-rb)"/>`;
+    g+=hsT(330,194,"rot · 780 nm","st","start")+hsT(530,194,"violett · 380 nm","st","end")+hsT(250,170,"sichtbares Licht","gr","end");
+    return hsSvg(id,640,204,g,"Das elektromagnetische Spektrum"); }
+/*K6-HEFT-ENDE*//*K7-HEFT*/,
+  /* ---------- Kapitel 7 ---------- */
+  dspaltaufbau(){ const id="hk-dsa", xs=210, xq=560, ym=130, ak=72; let g="";
+    g+=`<rect x="22" y="${ym-14}" width="76" height="28" rx="4" fill="#3d4757"/>`+`<text x="60" y="${ym+5}" text-anchor="middle" style="fill:#fff;font-weight:700">Laser</text>`;
+    g+=`<rect x="98" y="${ym-9}" width="${xs-98}" height="18" fill="#f6d2d6"/><line x1="98" y1="${ym}" x2="${xs}" y2="${ym}" stroke="#d7263d" stroke-width="2" opacity=".5"/>`;
+    g+=`<line x1="${xs}" y1="40" x2="${xs}" y2="${ym-16}" stroke="#1d2430" stroke-width="5"/><line x1="${xs}" y1="${ym-8}" x2="${xs}" y2="${ym+8}" stroke="#1d2430" stroke-width="5"/><line x1="${xs}" y1="${ym+16}" x2="${xs}" y2="220" stroke="#1d2430" stroke-width="5"/>`;
+    g+=hsPf(id,xs-16,ym-12,xs-16,ym+12,"k","k",true)+hsT(xs-26,ym+28,"g","gr","end");
+    g+=`<line x1="${xq}" y1="30" x2="${xq}" y2="230" stroke="#1d2430" stroke-width="3"/>`;
+    [-2,-1,0,1,2].forEach(k=>{ const y=ym-k*ak; if(y<34||y>226) return; g+=`<rect x="${xq-4}" y="${y-6}" width="8" height="12" rx="2" fill="#d7263d" opacity="${k?0.75:1}"/>`; });
+    g+=hsL(xs,ym,xq,ym,"g")+`<line x1="${xs}" y1="${ym}" x2="${xq}" y2="${ym-ak}" stroke="#d7263d" stroke-width="2"/>`;
+    const r=70, a=Math.atan(ak/(xq-xs)); g+=`<path class="m" d="M${xs+r} ${ym} A${r} ${r} 0 0 0 ${(xs+r*Math.cos(a)).toFixed(1)} ${(ym-r*Math.sin(a)).toFixed(1)}"/>`+hsT(xs+r+14,ym-6,"α<tspan baseline-shift=\"sub\" font-size=\"10\">k</tspan>","mt","start");
+    g+=hsPf(id,xq+22,ym,xq+22,ym-ak,"k","k",true)+hsT(xq+30,ym-ak/2+5,"a<tspan baseline-shift=\"sub\" font-size=\"10\">k</tspan>","gr","start");
+    g+=hsPf(id,xs,244,xq,244,"k","k",true)+hsT((xs+xq)/2,262,"e","gr");
+    g+=hsT(xs,26,"Doppelspalt","st")+hsT(xq,20,"Schirm","st")+hsT(xq-14,ym-ak-12,"k. Maximum","st","end")+hsT(xq-14,ym+20,"0. Ordnung","st","end");
+    return hsSvg(id,640,272,g,"Aufbau des Doppelspalt-Versuchs"); },
+  gittervergleich(){ const id="hk-gvg", X=u=>320+u*118, bild=(y0,N,titel)=>{ const H=70, I=u=>{ const s=Math.sin(Math.PI*u); if(Math.abs(s)<1e-6) return 1; const q=Math.sin(N*Math.PI*u)/(N*s); return q*q; };
+      let s=hsL(X(-2.5),y0,X(2.5),y0,"ax")+`<path d="${hsPfad(x=>y0-H*I((x-320)/118),X(-2.5),X(2.5),900)}L${X(2.5)} ${y0}L${X(-2.5)} ${y0}Z" fill="#f6d2d6"/><path d="${hsPfad(x=>y0-H*I((x-320)/118),X(-2.5),X(2.5),900)}" stroke="#d7263d" stroke-width="2.2" fill="none"/>`;
+      return s+hsT(X(-2.5),y0-H-6,titel,"gr","start"); };
+    let g=""; [-2,-1,0,1,2].forEach(k=>{ g+=hsL(X(k),24,X(k),226,"g")+hsT(X(k),246,k?String(Math.abs(k)):"0","st"); });
+    g+=bild(104,2,"Doppelspalt")+bild(216,8,"Gitter");
+    g+=hsT(X(2.5),268,"Ordnung k","st","end");
+    return hsSvg(id,640,276,g,"Doppelspalt und Gitter im Vergleich"); },
+  gitterweiss(){ const id="hk-gws", xm=320, s=500, y1=40, y2=86, A=l=>Math.asin(l/1.667), x=(l,sg)=>xm+sg*s*Math.tan(A(l)); let g="";
+    const stop=[[.38,"#7b3fbf"],[.45,"#2a4fdb"],[.49,"#2a9fd6"],[.53,"#3aa655"],[.58,"#f5d63d"],[.62,"#f28c28"],[.7,"#d7263d"],[.78,"#9c1b2b"]];
+    [1,-1].forEach(sg=>{ const xa=x(.38,sg), xb=x(.78,sg), gid=`${id}-rb${sg>0?"r":"l"}`;
+      g+=`<defs><linearGradient id="${gid}" x1="${hsN(xa)}" x2="${hsN(xb)}" gradientUnits="userSpaceOnUse">${stop.map(([l,c])=>`<stop offset="${((x(l,sg)-xa)/(xb-xa)).toFixed(3)}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`;
+      g+=`<rect x="${hsN(Math.min(xa,xb))}" y="${y1}" width="${hsN(Math.abs(xb-xa))}" height="${y2-y1}" fill="url(#${gid})"/>`;
+      g+=`<line x1="${xm}" y1="196" x2="${hsN(xa)}" y2="${y2}" stroke="#7b3fbf" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="${xm}" y1="196" x2="${hsN(xb)}" y2="${y2}" stroke="#d7263d" stroke-width="1.4" stroke-dasharray="4 3"/>`; });
+    g+=`<rect x="${xm-9}" y="${y1}" width="18" height="${y2-y1}" fill="#fff" stroke="#9aa5b5"/>`+`<line x1="${xm}" y1="196" x2="${xm}" y2="${y2}" stroke="#9aa5b5" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    g+=`<rect x="30" y="${y1-1}" width="580" height="${y2-y1+2}" fill="none" stroke="#3d4757" stroke-width="1.2"/>`;
+    g+=`<line x1="${xm-40}" y1="198" x2="${xm+40}" y2="198" stroke="#1d2430" stroke-width="4" stroke-dasharray="2 3"/>`+hsT(xm+50,203,"Gitter","st","start")+hsPf(id,xm,236,xm,204,"k","k")+hsT(xm+10,230,"weißes Licht","st","start");
+    g+=hsT(xm,y1-10,"0. Ordnung: weiß","st")+hsT(x(.58,1),y2+20,"1. Ordnung","st")+hsT(x(.58,-1),y2+20,"1. Ordnung","st");
+    g+=hsT(x(.38,1),y2+38,"violett","st")+hsT(x(.78,1),y2+38,"rot","st")+hsT(x(.38,-1),y2+38,"violett","st")+hsT(x(.78,-1),y2+38,"rot","st");
+    return hsSvg(id,640,244,g,"Spektren von weißem Licht am Gitter"); },
+  zweifilter(){ const id="hk-pf2", y=104, R=52; let g="";
+    const filter=(cx,th)=>{ let s=`<circle cx="${cx}" cy="${y}" r="${R}" fill="#eef2f7" stroke="#3d4757" stroke-width="1.6"/>`; const c=Math.cos(th), sn=Math.sin(th);
+      for(let d=-40;d<=40;d+=10){ const h=Math.sqrt(R*R-d*d)-3, mx=cx+d*c, my=y+d*sn; s+=`<line x1="${hsN(mx-h*sn)}" y1="${hsN(my+h*c)}" x2="${hsN(mx+h*sn)}" y2="${hsN(my-h*c)}" stroke="#5d6675" stroke-width="1.6"/>`; } return s; };
+    g+=`<line x1="20" y1="${y}" x2="620" y2="${y}" stroke="#e7a23c" stroke-width="3" opacity=".55"/>`;
+    [0,45,90,135].forEach(d=>{ const t=d*Math.PI/180; g+=hsPf(id,70-30*Math.cos(t),y-30*Math.sin(t),70+30*Math.cos(t),y+30*Math.sin(t),"b","pb",true); });
+    g+=filter(190,0)+hsPf(id,310,y+34,310,y-34,"b","pb",true);
+    const ph=60*Math.PI/180; g+=filter(430,ph);
+    g+=`<line x1="430" y1="${y}" x2="430" y2="${y-R-12}" class="g"/>`+`<path class="m" d="M430 ${y-R-6} A${R+6} ${R+6} 0 0 1 ${hsN(430+(R+6)*Math.sin(ph))} ${hsN(y-(R+6)*Math.cos(ph))}"/>`+hsT(452,y-R-12,"φ","mt","start");
+    const L=34*Math.cos(ph); g+=hsPf(id,560-L*Math.sin(ph),y+L*Math.cos(ph),560+L*Math.sin(ph),y-L*Math.cos(ph),"b","pb",true);
+    g+=hsT(70,y+62,"unpolarisiert","st")+hsT(190,y+76,"Filter 1","st")+hsT(310,y+62,"polarisiert, I₀","st")+hsT(430,y+76,"Filter 2","st")+hsT(565,y+62,"I = I₀ · cos² φ","st");
+    return hsSvg(id,640,196,g,"Zwei Polarisationsfilter"); }
+/*K7-HEFT-ENDE*/
 };
 /*HEFT-ENDE*/
 /*HEFT-ANFANG*/
@@ -4642,14 +5321,14 @@ function kartAbfrage(q,modus){ view(false); const quit=el("button",{class:"btn g
   zeig(); }
 
 /* ---------- Mindmap: großer Canvas, zoombar, Flug von Kapitel zu Kapitel ---------- */
-const MMFARBE={k1:"#1f6fd1",k2:"#0f8a7e",k3:"#7a4fc9",k4:"#c46a00",k5:"#0f7f9e"};
+const MMFARBE={k1:"#1f6fd1",k2:"#0f8a7e",k3:"#7a4fc9",k4:"#c46a00",k5:"#0f7f9e",k6:"#a63d6b",k7:"#b8860b"};
 function renderMindmap(){ view(true); const leiste=el("div",{class:"mmleiste"}); heftKopf("mindmap",leiste);
   const huelle=el("div",{class:"mm"}), welt=el("div",{class:"mmwelt"}), svg=document.createElementNS("http://www.w3.org/2000/svg","svg"); svg.setAttribute("class","mmlinien"); welt.appendChild(svg); huelle.appendChild(welt); app.appendChild(huelle);
   huelle.appendChild(el("p",{class:"mmtipp"},"Ziehen zum Verschieben, zwei Finger oder Mausrad zum Zoomen, Tippen auf einen Knoten fliegt dorthin."));
   heftLaden().then(H=>{ const da=H.filter(k=>k.abschnitte&&k.abschnitte.length), knoten=[], linien=[], N=da.length, cluster={};
     const add=(x,y,cls,html,ziel)=>{ const d=el("div",{class:"mmk "+cls},html); d.style.left=x+"px"; d.style.top=y+"px"; welt.appendChild(d); knoten.push({d,x,y}); if(ziel) d.addEventListener("click",e=>{ if(bewegt) return; e.stopPropagation(); ziel(); }); return d; };
-    add(0,0,"mmzentrum","<b>Mechanische Wellen</b><span>Wellen-Werkstatt · Heft</span>",()=>flieg(alles()));
-    da.forEach((k,ci)=>{ const K=KAPITEL.find(x=>x.id===k.kap)||{nr:ci+1,titel:""}, a=-Math.PI/2+ci*2*Math.PI/N+Math.PI/N, R=1550, cx=Math.cos(a)*R, cy=Math.sin(a)*R, farbe=MMFARBE[k.kap]||"#3d4757";
+    add(0,0,"mmzentrum","<b>Wellen</b><span>Wellen-Werkstatt · Heft</span>",()=>flieg(alles()));
+    da.forEach((k,ci)=>{ const K=KAPITEL.find(x=>x.id===k.kap)||{nr:ci+1,titel:""}, a=-Math.PI/2+ci*2*Math.PI/N+Math.PI/N, R=Math.max(1550,911/Math.sin(Math.PI/N)), cx=Math.cos(a)*R, cy=Math.sin(a)*R, farbe=MMFARBE[k.kap]||"#3d4757";
       const box={x0:cx,y0:cy,x1:cx,y1:cy}; const dehn=(x,y,w=180,h=90)=>{ box.x0=Math.min(box.x0,x-w); box.x1=Math.max(box.x1,x+w); box.y0=Math.min(box.y0,y-h); box.y1=Math.max(box.y1,y+h); };
       linien.push([0,0,cx,cy,farbe,7]);
       const kn=add(cx,cy,"mmkap",`<span class="mmnr" style="background:${farbe}">${K.nr}</span><b>${k.titel||K.titel}</b>`,()=>flieg(cluster[k.kap])); kn.style.setProperty("--f",farbe);
@@ -4744,7 +5423,7 @@ function renderAufgabe(id){ view(true);
 /*HEFT-ANFANG*/
 /* ---------- Ich-kann-Liste: alle Kapitel knapp auf einer A4-Seite, zum Ausdrucken und Ankreuzen ---------- */
 function ichKannBlatt(H){ const b=el("article",{class:"hblatt ikblatt"});
-  b.innerHTML=`<header class="hkopf"><span class="hknr">✓</span><div><span class="heye">Wellen-Werkstatt · Heft</span><h2>Ich-kann-Liste: Mechanische Wellen</h2></div></header>`;
+  b.innerHTML=`<header class="hkopf"><span class="hknr">✓</span><div><span class="heye">Wellen-Werkstatt · Heft</span><h2>Ich-kann-Liste: Wellen</h2></div></header>`;
   const tab=el("table",{class:"iktab"}); tab.innerHTML=`<thead><tr><th></th><th>sicher</th><th>geht so</th><th>noch nicht</th></tr></thead>`; const tb=el("tbody"); tab.appendChild(tb);
   H.filter(k=>(k.ichkann||[]).length).forEach(k=>{ const K=KAPITEL.find(x=>x.id===k.kap)||{nr:"",titel:""};
     tb.insertAdjacentHTML("beforeend",`<tr class="ikkap"><th colspan="4"><span class="hnr">${K.nr}</span>${K.titel} · Ich kann …</th></tr>`);
