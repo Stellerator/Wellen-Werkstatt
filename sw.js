@@ -1,25 +1,32 @@
-/* GT-Portal Service Worker – Version und Dateiliste (bei jeder Änderung VERSION erhöhen, sonst kommt das Update nicht auf die iPads) */
-const VERSION = '20261210-gtd01';
-const FILES = ["./","assets/apple-touch-icon.png","assets/icon-192.png","assets/icon-512.png","assets/standard-folien.svg","assets/standard-spiel.svg","assets/standard-zusammenfassung.svg","fonts/atkinson-hyperlegible-latin-400-normal.woff2","fonts/atkinson-hyperlegible-latin-700-normal.woff2","fonts/bricolage-grotesque-latin-600-normal.woff2","fonts/bricolage-grotesque-latin-800-normal.woff2","fonts/share-tech-mono-latin-400-normal.woff2","index.html","inhalte/crashtest/icon.svg","inhalte/crashtest/index.html","inhalte/kupplung/icon.svg","inhalte/kupplung/index.html","inhalte/redline/icon.svg","inhalte/redline/index.html","inhalte/rueckstoss/icon.svg","inhalte/rueckstoss/index.html","inhalte/term-inator/icon.svg","inhalte/term-inator/index.html","inhalte/strom-werkstatt/index.html","inhalte/strom-werkstatt/app.css","inhalte/strom-werkstatt/js/core.js","inhalte/strom-werkstatt/js/ka2.js","inhalte/strom-werkstatt/js/main.js","inhalte/strom-werkstatt/js/merkheft.js","inhalte/strom-werkstatt/js/probe.js","inhalte/strom-werkstatt/js/quiz.js","inhalte/strom-werkstatt/js/schaltung.js","inhalte/strom-werkstatt/kapitel/k1.js","inhalte/strom-werkstatt/fonts/atkinson-hyperlegible-latin-400-normal.woff2","inhalte/strom-werkstatt/fonts/atkinson-hyperlegible-latin-700-normal.woff2","inhalte/strom-werkstatt/fonts/bricolage-grotesque-latin-600-normal.woff2","inhalte/strom-werkstatt/fonts/bricolage-grotesque-latin-800-normal.woff2","inhalte/strom-werkstatt/fonts/share-tech-mono-latin-400-normal.woff2","manifest.webmanifest"];
-const CACHE = 'gt-' + VERSION;
-const KERN = ['./', 'index.html'];          // ohne diese Dateien kein Update – alles andere darf einzeln fehlen
+/* Wellen-Werkstatt · Service Worker: macht die App offline nutzbar.
+   Strategie: Netz zuerst (damit Updates sofort ankommen), bei Funkloch oder Zeitüberschreitung die gespeicherte Kopie.
+   Der Lernstand liegt im localStorage und wird hier nie angefasst. */
+const CACHE = "ww-cache-v1";
+const CORE = ["./", "index.html", "version.js", "heft.js", "aufgaben.js", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"];
+const key = u => { const x = new URL(u, self.location.href); return x.origin + x.pathname; };
 
-self.addEventListener('install', (e) => {
-  // 'reload' umgeht den HTTP-Cache des Servers (GitHub Pages cached ca. 10 Minuten), sonst gäbe es beim Update die alte Version.
-  // Fehlt eine einzelne Datei auf dem Server (z. B. nicht mit hochgeladen), läuft das Update trotzdem durch –
-  // die Datei wird dann beim Öffnen aus dem Netz geholt. Früher blieb die App in diesem Fall auf dem alten Stand hängen.
-  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(FILES.map((f) => fetch(new Request(f, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return c.put(f, r); })))
-    .then((rs) => {
-      const fehlt = FILES.filter((f, i) => rs[i].status === 'rejected');
-      if (fehlt.some((f) => KERN.includes(f))) throw new Error('Kerndatei fehlt: ' + fehlt.join(', '));
-      if (fehlt.length) return c.put('__fehlt.json', new Response(JSON.stringify(fehlt), { headers: { 'Content-Type': 'application/json' } }));
-    })));
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(p =>
+    fetch(new Request(p, {cache: "reload"})).then(r => { if (r.ok) return c.put(key(p), r); }).catch(() => {})))).then(() => self.skipWaiting()));
 });
-self.addEventListener('message', (e) => { if (e.data === 'skip') self.skipWaiting(); });
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('gt-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ww-cache-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((r) => r || fetch(e.request)));
+self.addEventListener("fetch", e => {
+  const r = e.request; if (r.method !== "GET") return;
+  const u = new URL(r.url); if (u.origin !== self.location.origin) return;
+  /* Wer ausdrücklich frisch vom Server lesen will (Update-Prüfung, Knopf „Aktualisieren“), bekommt nie die gespeicherte Kopie. */
+  if (r.mode !== "navigate" && (r.cache === "reload" || r.cache === "no-store")) return;
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const k = key(r.url);
+    const fromNet = fetch(r).then(res => { if (res && res.ok) cache.put(k, res.clone()); return res; });
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000));
+    try { return await Promise.race([fromNet, timeout]); }
+    catch (err) {
+      const hit = await cache.match(k) || (r.mode === "navigate" ? await cache.match(key("index.html")) : null);
+      if (hit) return hit;
+      return fromNet.catch(() => new Response("", {status: 504}));
+    }
+  })());
 });
